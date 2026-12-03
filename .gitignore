@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Raw datasets - do not upload original data by default
+data/raw/*
+!data/raw/.gitkeep
+
+# Generated temporary files
+*.log
+.ipynb_checkpoints/
