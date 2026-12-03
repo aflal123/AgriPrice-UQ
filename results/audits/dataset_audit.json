@@ -1,0 +1,253 @@
+{
+  "audit_version": "0.1.0",
+  "generated_at_utc": "2026-12-03T15:35:11.126733+00:00",
+  "source": "sri-lanka-weekly-vegetable-retail-farmer-price-dataset.csv",
+  "dimensions": {
+    "num_rows": 61152,
+    "num_columns": 16
+  },
+  "columns": [
+    {
+      "name": "Year_Week",
+      "dtype": "object"
+    },
+    {
+      "name": "year",
+      "dtype": "int64"
+    },
+    {
+      "name": "week",
+      "dtype": "object"
+    },
+    {
+      "name": "retail_market",
+      "dtype": "object"
+    },
+    {
+      "name": "code",
+      "dtype": "int64"
+    },
+    {
+      "name": "vegetable_type",
+      "dtype": "object"
+    },
+    {
+      "name": "no_of_holidays",
+      "dtype": "int64"
+    },
+    {
+      "name": "vegetable_zone",
+      "dtype": "object"
+    },
+    {
+      "name": "seasonality",
+      "dtype": "object"
+    },
+    {
+      "name": "lanka_auto_diesel_price",
+      "dtype": "float64"
+    },
+    {
+      "name": "mean_apparent_temperature",
+      "dtype": "float64"
+    },
+    {
+      "name": "rain_sum",
+      "dtype": "float64"
+    },
+    {
+      "name": "usd_exchange_rate",
+      "dtype": "float64"
+    },
+    {
+      "name": "mean_farmer_price",
+      "dtype": "float64"
+    },
+    {
+      "name": "retail_price",
+      "dtype": "float64"
+    },
+    {
+      "name": "Unnamed: 15",
+      "dtype": "float64"
+    }
+  ],
+  "missing_values": {
+    "total_missing_cells": 63509,
+    "total_missing_percentage": 6.4909,
+    "by_column": {
+      "Year_Week": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "year": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "week": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "retail_market": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "code": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "vegetable_type": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "no_of_holidays": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "vegetable_zone": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "seasonality": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "lanka_auto_diesel_price": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "mean_apparent_temperature": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "rain_sum": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "usd_exchange_rate": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "mean_farmer_price": {
+        "count": 2357,
+        "percentage": 3.8543
+      },
+      "retail_price": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "Unnamed: 15": {
+        "count": 61152,
+        "percentage": 100.0
+      }
+    }
+  },
+  "duplicates": {
+    "duplicate_row_count": 0,
+    "duplicate_row_percentage": 0.0,
+    "total_rows_in_duplicate_groups": 0,
+    "sample_duplicate_row_indices": []
+  },
+  "numerical_statistics": {
+    "year": {
+      "count": 61152,
+      "mean": 2016.0,
+      "std": 2.000016,
+      "min": 2013.0,
+      "q25": 2014.0,
+      "median": 2016.0,
+      "q75": 2018.0,
+      "max": 2019.0
+    },
+    "code": {
+      "count": 61152,
+      "mean": 315.166667,
+      "std": 10.589652,
+      "min": 302.0,
+      "q25": 304.75,
+      "median": 314.5,
+      "q75": 323.75,
+      "max": 331.0
+    },
+    "no_of_holidays": {
+      "count": 61152,
+      "mean": 0.478022,
+      "std": 0.664704,
+      "min": 0.0,
+      "q25": 0.0,
+      "median": 0.0,
+      "q75": 1.0,
+      "max": 3.0
+    },
+    "lanka_auto_diesel_price": {
+      "count": 61152,
+      "mean": 105.044313,
+      "std": 11.022114,
+      "min": 95.0,
+      "q25": 95.0,
+      "median": 103.145,
+      "q75": 118.0,
+      "max": 123.0
+    },
+    "mean_apparent_temperature": {
+      "count": 61152,
+      "mean": 27.65603,
+      "std": 3.614712,
+      "min": 14.82,
+      "q25": 25.0375,
+      "median": 28.42,
+      "q75": 30.45,
+      "max": 35.43
+    },
+    "rain_sum": {
+      "count": 61152,
+      "mean": 38.989881,
+      "std": 47.158595,
+      "min": 0.0,
+      "q25": 10.04,
+      "median": 25.025,
+      "q75": 51.6625,
+      "max": 540.47
+    },
+    "usd_exchange_rate": {
+      "count": 61152,
+      "mean": 147.972775,
+      "std": 17.279816,
+      "min": 125.45,
+      "q25": 131.22,
+      "median": 145.885,
+      "q75": 155.905,
+      "max": 182.94
+    },
+    "mean_farmer_price": {
+      "count": 58795,
+      "mean": 74.020521,
+      "std": 70.45804,
+      "min": 5.8,
+      "q25": 34.8,
+      "median": 54.14,
+      "q75": 87.0,
+      "max": 834.5
+    },
+    "retail_price": {
+      "count": 61152,
+      "mean": 147.437624,
+      "std": 104.748667,
+      "min": 22.5,
+      "q25": 88.0,
+      "median": 120.0,
+      "q75": 168.0,
+      "max": 1400.0
+    },
+    "Unnamed: 15": {
+      "count": 0,
+      "mean": null,
+      "std": null,
+      "min": null,
+      "q25": null,
+      "median": null,
+      "q75": null,
+      "max": null
+    }
+  }
+}
