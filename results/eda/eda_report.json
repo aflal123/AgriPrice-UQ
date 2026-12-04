@@ -1,0 +1,2404 @@
+{
+  "eda_version": "0.1.0",
+  "generated_at_utc": "2026-12-04T12:13:03.050117+00:00",
+  "source": {
+    "filename": "agricultural_prices_cleaned.csv",
+    "sha256": "c10d95dc8dabb6092383020ad7ab1a5e675112d1eb7058d4de7d4c338ffbab91",
+    "source_unmodified": true
+  },
+  "dataset_dimensions": {
+    "num_rows": 61152,
+    "num_columns": 19
+  },
+  "descriptive_statistics": {
+    "overall": {
+      "mean_farmer_price": {
+        "count": 58795,
+        "missing_count": 2357,
+        "mean": 74.0205,
+        "std": 70.458,
+        "cv_pct": 95.1872,
+        "min": 5.8,
+        "q25": 34.8,
+        "median": 54.14,
+        "q75": 87.0,
+        "max": 834.5,
+        "iqr": 52.2,
+        "skewness": 3.7281
+      },
+      "retail_price": {
+        "count": 61152,
+        "missing_count": 0,
+        "mean": 147.4376,
+        "std": 104.7487,
+        "cv_pct": 71.0461,
+        "min": 22.5,
+        "q25": 88.0,
+        "median": 120.0,
+        "q75": 168.0,
+        "max": 1400.0,
+        "iqr": 80.0,
+        "skewness": 3.5577
+      }
+    },
+    "by_vegetable": {
+      "mean_farmer_price": {
+        "ASH PLANTAINS": {
+          "count": 4898,
+          "missing_count": 198,
+          "mean": 46.9926,
+          "std": 13.0082,
+          "cv_pct": 27.6814,
+          "min": 12.4,
+          "q25": 38.2,
+          "median": 45.775,
+          "q75": 55.0,
+          "max": 104.0,
+          "iqr": 16.8,
+          "skewness": 0.5167
+        },
+        "BEETROOT": {
+          "count": 5096,
+          "missing_count": 0,
+          "mean": 60.8067,
+          "std": 34.0912,
+          "cv_pct": 56.0649,
+          "min": 14.8,
+          "q25": 36.6,
+          "median": 51.9,
+          "q75": 76.8,
+          "max": 199.0,
+          "iqr": 40.2,
+          "skewness": 1.1329
+        },
+        "BRINJALS": {
+          "count": 5096,
+          "missing_count": 0,
+          "mean": 53.1096,
+          "std": 32.4477,
+          "cv_pct": 61.0958,
+          "min": 7.0,
+          "q25": 30.09,
+          "median": 44.75,
+          "q75": 70.0,
+          "max": 333.0,
+          "iqr": 39.91,
+          "skewness": 1.662
+        },
+        "CABBAGE": {
+          "count": 5096,
+          "missing_count": 0,
+          "mean": 47.842,
+          "std": 29.1217,
+          "cv_pct": 60.8706,
+          "min": 7.2,
+          "q25": 25.2,
+          "median": 41.3,
+          "q75": 67.8,
+          "max": 130.5,
+          "iqr": 42.6,
+          "skewness": 0.6984
+        },
+        "CARROT": {
+          "count": 5096,
+          "missing_count": 0,
+          "mean": 100.9253,
+          "std": 53.9431,
+          "cv_pct": 53.4485,
+          "min": 26.5,
+          "q25": 59.0,
+          "median": 86.8,
+          "q75": 133.125,
+          "max": 306.0,
+          "iqr": 74.125,
+          "skewness": 0.9447
+        },
+        "GREEN BEANS": {
+          "count": 4586,
+          "missing_count": 510,
+          "mean": 105.0336,
+          "std": 48.5363,
+          "cv_pct": 46.2102,
+          "min": 22.0,
+          "q25": 70.0,
+          "median": 93.8,
+          "q75": 134.0,
+          "max": 304.0,
+          "iqr": 64.0,
+          "skewness": 0.8668
+        },
+        "GREEN CHILLIES": {
+          "count": 5084,
+          "missing_count": 12,
+          "mean": 198.1205,
+          "std": 148.6139,
+          "cv_pct": 75.0119,
+          "min": 20.4,
+          "q25": 84.38,
+          "median": 154.75,
+          "q75": 269.5,
+          "max": 834.5,
+          "iqr": 185.12,
+          "skewness": 1.312
+        },
+        "LADIES FINGERS": {
+          "count": 5034,
+          "missing_count": 62,
+          "mean": 47.4221,
+          "std": 22.689,
+          "cv_pct": 47.8448,
+          "min": 6.5,
+          "q25": 29.42,
+          "median": 43.81,
+          "q75": 61.575,
+          "max": 168.0,
+          "iqr": 32.155,
+          "skewness": 0.8767
+        },
+        "LEEKS": {
+          "count": 5096,
+          "missing_count": 0,
+          "mean": 72.7461,
+          "std": 51.4365,
+          "cv_pct": 70.7069,
+          "min": 7.6,
+          "q25": 33.0,
+          "median": 57.0,
+          "q75": 93.0,
+          "max": 307.0,
+          "iqr": 60.0,
+          "skewness": 1.4566
+        },
+        "PUMPKIN": {
+          "count": 5096,
+          "missing_count": 0,
+          "mean": 37.8207,
+          "std": 22.2326,
+          "cv_pct": 58.7842,
+          "min": 7.9,
+          "q25": 21.6,
+          "median": 31.725,
+          "q75": 47.5,
+          "max": 135.5,
+          "iqr": 25.9,
+          "skewness": 1.4302
+        },
+        "SNAKE GOURD": {
+          "count": 5075,
+          "missing_count": 21,
+          "mean": 53.2354,
+          "std": 24.517,
+          "cv_pct": 46.0539,
+          "min": 5.8,
+          "q25": 33.4,
+          "median": 50.0,
+          "q75": 69.81,
+          "max": 146.67,
+          "iqr": 36.41,
+          "skewness": 0.6763
+        },
+        "TOMATOES": {
+          "count": 3542,
+          "missing_count": 1554,
+          "mean": 62.6657,
+          "std": 42.5981,
+          "cv_pct": 67.9767,
+          "min": 8.8,
+          "q25": 30.0,
+          "median": 51.8,
+          "q75": 84.4,
+          "max": 246.0,
+          "iqr": 54.4,
+          "skewness": 1.3662
+        }
+      },
+      "retail_price": {
+        "ASH PLANTAINS": {
+          "count": 5096,
+          "missing_count": 0,
+          "mean": 101.9353,
+          "std": 26.5619,
+          "cv_pct": 26.0576,
+          "min": 25.0,
+          "q25": 81.7925,
+          "median": 104.0,
+          "q75": 120.0,
+          "max": 200.0,
+          "iqr": 38.2075,
+          "skewness": 0.212
+        },
+        "BEETROOT": {
+          "count": 5096,
+          "missing_count": 0,
+          "mean": 134.3522,
+          "std": 56.2059,
+          "cv_pct": 41.8348,
+          "min": 32.5,
+          "q25": 92.0,
+          "median": 122.0,
+          "q75": 166.0,
+          "max": 465.0,
+          "iqr": 74.0,
+          "skewness": 1.1598
+        },
+        "BRINJALS": {
+          "count": 5096,
+          "missing_count": 0,
+          "mean": 110.5007,
+          "std": 47.5572,
+          "cv_pct": 43.0379,
+          "min": 27.5,
+          "q25": 74.0,
+          "median": 104.0,
+          "q75": 136.3802,
+          "max": 448.0,
+          "iqr": 62.3802,
+          "skewness": 1.2685
+        },
+        "CABBAGE": {
+          "count": 5096,
+          "missing_count": 0,
+          "mean": 114.7115,
+          "std": 45.8878,
+          "cv_pct": 40.0028,
+          "min": 25.0,
+          "q25": 78.0,
+          "median": 108.0,
+          "q75": 148.0,
+          "max": 308.0,
+          "iqr": 70.0,
+          "skewness": 0.5464
+        },
+        "CARROT": {
+          "count": 5096,
+          "missing_count": 0,
+          "mean": 183.8814,
+          "std": 72.8932,
+          "cv_pct": 39.6414,
+          "min": 54.0,
+          "q25": 131.46,
+          "median": 165.355,
+          "q75": 225.0,
+          "max": 470.0,
+          "iqr": 93.54,
+          "skewness": 0.8747
+        },
+        "GREEN BEANS": {
+          "count": 5096,
+          "missing_count": 0,
+          "mean": 180.475,
+          "std": 66.6076,
+          "cv_pct": 36.9068,
+          "min": 45.0,
+          "q25": 132.0,
+          "median": 168.0,
+          "q75": 216.0,
+          "max": 500.0,
+          "iqr": 84.0,
+          "skewness": 0.9421
+        },
+        "GREEN CHILLIES": {
+          "count": 5096,
+          "missing_count": 0,
+          "mean": 357.1094,
+          "std": 209.6962,
+          "cv_pct": 58.7204,
+          "min": 70.0,
+          "q25": 190.0,
+          "median": 296.0,
+          "q75": 450.0,
+          "max": 1400.0,
+          "iqr": 260.0,
+          "skewness": 1.2131
+        },
+        "LADIES FINGERS": {
+          "count": 5096,
+          "missing_count": 0,
+          "mean": 107.2928,
+          "std": 35.1254,
+          "cv_pct": 32.7379,
+          "min": 35.0,
+          "q25": 78.7875,
+          "median": 108.0,
+          "q75": 130.0,
+          "max": 324.0,
+          "iqr": 51.2125,
+          "skewness": 0.6786
+        },
+        "LEEKS": {
+          "count": 5096,
+          "missing_count": 0,
+          "mean": 150.5074,
+          "std": 67.01,
+          "cv_pct": 44.5228,
+          "min": 44.0,
+          "q25": 104.0,
+          "median": 135.6517,
+          "q75": 184.0,
+          "max": 482.0,
+          "iqr": 80.0,
+          "skewness": 1.3341
+        },
+        "PUMPKIN": {
+          "count": 5096,
+          "missing_count": 0,
+          "mean": 88.5392,
+          "std": 31.534,
+          "cv_pct": 35.6158,
+          "min": 22.5,
+          "q25": 65.0,
+          "median": 84.0,
+          "q75": 108.0,
+          "max": 228.0,
+          "iqr": 43.0,
+          "skewness": 0.986
+        },
+        "SNAKE GOURD": {
+          "count": 5096,
+          "missing_count": 0,
+          "mean": 113.6782,
+          "std": 39.5834,
+          "cv_pct": 34.8205,
+          "min": 34.0,
+          "q25": 80.0,
+          "median": 112.0,
+          "q75": 143.33,
+          "max": 296.0,
+          "iqr": 63.33,
+          "skewness": 0.4621
+        },
+        "TOMATOES": {
+          "count": 5096,
+          "missing_count": 0,
+          "mean": 126.2683,
+          "std": 60.8532,
+          "cv_pct": 48.1935,
+          "min": 24.0,
+          "q25": 79.7825,
+          "median": 112.0,
+          "q75": 157.4125,
+          "max": 420.0,
+          "iqr": 77.63,
+          "skewness": 1.1432
+        }
+      }
+    },
+    "by_market": {
+      "mean_farmer_price": {
+        "Anuradhapura": {
+          "count": 3896,
+          "missing_count": 472,
+          "mean": 76.6667,
+          "std": 72.3996,
+          "cv_pct": 94.4342,
+          "min": 6.5,
+          "q25": 35.0,
+          "median": 56.5,
+          "q75": 90.0,
+          "max": 700.0,
+          "iqr": 55.0,
+          "skewness": 3.474
+        },
+        "Badulla": {
+          "count": 4317,
+          "missing_count": 51,
+          "mean": 71.9789,
+          "std": 67.2671,
+          "cv_pct": 93.4539,
+          "min": 5.8,
+          "q25": 34.9,
+          "median": 53.4,
+          "q75": 85.8,
+          "max": 796.0,
+          "iqr": 50.9,
+          "skewness": 3.9366
+        },
+        "Colombo": {
+          "count": 4317,
+          "missing_count": 51,
+          "mean": 71.603,
+          "std": 67.3889,
+          "cv_pct": 94.1146,
+          "min": 7.2,
+          "q25": 34.12,
+          "median": 52.6,
+          "q75": 85.0,
+          "max": 796.0,
+          "iqr": 50.88,
+          "skewness": 3.9308
+        },
+        "Dambulla": {
+          "count": 4317,
+          "missing_count": 51,
+          "mean": 72.7815,
+          "std": 68.596,
+          "cv_pct": 94.2493,
+          "min": 7.2,
+          "q25": 34.7,
+          "median": 53.7,
+          "q75": 85.8,
+          "max": 703.0,
+          "iqr": 51.1,
+          "skewness": 3.7664
+        },
+        "Embilipitiya": {
+          "count": 4106,
+          "missing_count": 262,
+          "mean": 76.4339,
+          "std": 74.6769,
+          "cv_pct": 97.7013,
+          "min": 7.2,
+          "q25": 35.2675,
+          "median": 54.5,
+          "q75": 88.0,
+          "max": 724.0,
+          "iqr": 52.7325,
+          "skewness": 3.5921
+        },
+        "Hambanthota": {
+          "count": 4106,
+          "missing_count": 262,
+          "mean": 76.4339,
+          "std": 74.6769,
+          "cv_pct": 97.7013,
+          "min": 7.2,
+          "q25": 35.2675,
+          "median": 54.5,
+          "q75": 88.0,
+          "max": 724.0,
+          "iqr": 52.7325,
+          "skewness": 3.5921
+        },
+        "Kaluthara": {
+          "count": 4317,
+          "missing_count": 51,
+          "mean": 74.8679,
+          "std": 71.3717,
+          "cv_pct": 95.3302,
+          "min": 7.2,
+          "q25": 36.0,
+          "median": 54.4,
+          "q75": 87.0,
+          "max": 834.5,
+          "iqr": 51.0,
+          "skewness": 3.9016
+        },
+        "Kandy": {
+          "count": 4317,
+          "missing_count": 51,
+          "mean": 72.7815,
+          "std": 68.596,
+          "cv_pct": 94.2493,
+          "min": 7.2,
+          "q25": 34.7,
+          "median": 53.7,
+          "q75": 85.8,
+          "max": 703.0,
+          "iqr": 51.1,
+          "skewness": 3.7664
+        },
+        "Kurunegala": {
+          "count": 4368,
+          "missing_count": 0,
+          "mean": 72.2788,
+          "std": 68.1878,
+          "cv_pct": 94.3399,
+          "min": 5.8,
+          "q25": 33.6,
+          "median": 52.95,
+          "q75": 85.25,
+          "max": 796.0,
+          "iqr": 51.65,
+          "skewness": 3.8005
+        },
+        "Mathara": {
+          "count": 4317,
+          "missing_count": 51,
+          "mean": 75.5534,
+          "std": 73.4836,
+          "cv_pct": 97.2604,
+          "min": 7.2,
+          "q25": 34.75,
+          "median": 54.0,
+          "q75": 87.8,
+          "max": 724.0,
+          "iqr": 53.05,
+          "skewness": 3.6241
+        },
+        "Meegoda": {
+          "count": 4317,
+          "missing_count": 51,
+          "mean": 71.603,
+          "std": 67.3889,
+          "cv_pct": 94.1146,
+          "min": 7.2,
+          "q25": 34.12,
+          "median": 52.6,
+          "q75": 85.0,
+          "max": 796.0,
+          "iqr": 50.88,
+          "skewness": 3.9308
+        },
+        "Nuwaraeliya": {
+          "count": 4262,
+          "missing_count": 106,
+          "mean": 72.052,
+          "std": 67.6602,
+          "cv_pct": 93.9047,
+          "min": 5.8,
+          "q25": 34.7,
+          "median": 53.4,
+          "q75": 86.175,
+          "max": 796.0,
+          "iqr": 51.475,
+          "skewness": 3.9125
+        },
+        "Puttalam": {
+          "count": 3942,
+          "missing_count": 426,
+          "mean": 75.4585,
+          "std": 72.2495,
+          "cv_pct": 95.7474,
+          "min": 7.6,
+          "q25": 34.0,
+          "median": 55.0,
+          "q75": 87.5,
+          "max": 700.0,
+          "iqr": 53.5,
+          "skewness": 3.5081
+        },
+        "Thambuththegama": {
+          "count": 3896,
+          "missing_count": 472,
+          "mean": 76.6667,
+          "std": 72.3996,
+          "cv_pct": 94.4342,
+          "min": 6.5,
+          "q25": 35.0,
+          "median": 56.5,
+          "q75": 90.0,
+          "max": 700.0,
+          "iqr": 55.0,
+          "skewness": 3.474
+        }
+      },
+      "retail_price": {
+        "Anuradhapura": {
+          "count": 4368,
+          "missing_count": 0,
+          "mean": 160.1024,
+          "std": 110.9471,
+          "cv_pct": 69.2976,
+          "min": 31.0,
+          "q25": 92.0,
+          "median": 128.0,
+          "q75": 188.0,
+          "max": 1080.0,
+          "iqr": 96.0,
+          "skewness": 3.1931
+        },
+        "Badulla": {
+          "count": 4368,
+          "missing_count": 0,
+          "mean": 143.0474,
+          "std": 96.9027,
+          "cv_pct": 67.7416,
+          "min": 34.0,
+          "q25": 88.0,
+          "median": 120.0,
+          "q75": 160.0,
+          "max": 920.0,
+          "iqr": 72.0,
+          "skewness": 3.3274
+        },
+        "Colombo": {
+          "count": 4368,
+          "missing_count": 0,
+          "mean": 161.4456,
+          "std": 99.662,
+          "cv_pct": 61.731,
+          "min": 62.44,
+          "q25": 108.2575,
+          "median": 135.66,
+          "q75": 180.495,
+          "max": 1172.06,
+          "iqr": 72.2375,
+          "skewness": 3.899
+        },
+        "Dambulla": {
+          "count": 4368,
+          "missing_count": 0,
+          "mean": 143.6048,
+          "std": 108.0279,
+          "cv_pct": 75.2258,
+          "min": 38.0,
+          "q25": 84.0,
+          "median": 114.0,
+          "q75": 160.0,
+          "max": 1140.0,
+          "iqr": 76.0,
+          "skewness": 3.5965
+        },
+        "Embilipitiya": {
+          "count": 4368,
+          "missing_count": 0,
+          "mean": 146.5402,
+          "std": 104.9659,
+          "cv_pct": 71.6294,
+          "min": 28.57,
+          "q25": 86.0,
+          "median": 114.0,
+          "q75": 168.615,
+          "max": 1140.0,
+          "iqr": 82.615,
+          "skewness": 3.4431
+        },
+        "Hambanthota": {
+          "count": 4368,
+          "missing_count": 0,
+          "mean": 135.9133,
+          "std": 104.6352,
+          "cv_pct": 76.9867,
+          "min": 22.5,
+          "q25": 72.5,
+          "median": 110.0,
+          "q75": 155.0,
+          "max": 900.0,
+          "iqr": 82.5,
+          "skewness": 3.1933
+        },
+        "Kaluthara": {
+          "count": 4368,
+          "missing_count": 0,
+          "mean": 154.3923,
+          "std": 106.5014,
+          "cv_pct": 68.981,
+          "min": 35.0,
+          "q25": 92.0,
+          "median": 128.0,
+          "q75": 172.0,
+          "max": 950.0,
+          "iqr": 80.0,
+          "skewness": 3.5477
+        },
+        "Kandy": {
+          "count": 4368,
+          "missing_count": 0,
+          "mean": 138.9933,
+          "std": 117.0237,
+          "cv_pct": 84.1938,
+          "min": 35.0,
+          "q25": 76.0,
+          "median": 110.0,
+          "q75": 156.0,
+          "max": 1160.0,
+          "iqr": 80.0,
+          "skewness": 3.9168
+        },
+        "Kurunegala": {
+          "count": 4368,
+          "missing_count": 0,
+          "mean": 158.2634,
+          "std": 104.3397,
+          "cv_pct": 65.9279,
+          "min": 41.67,
+          "q25": 104.0,
+          "median": 128.0,
+          "q75": 180.0,
+          "max": 1280.0,
+          "iqr": 76.0,
+          "skewness": 4.0861
+        },
+        "Mathara": {
+          "count": 4368,
+          "missing_count": 0,
+          "mean": 147.3823,
+          "std": 103.4342,
+          "cv_pct": 70.1809,
+          "min": 25.0,
+          "q25": 88.0,
+          "median": 122.5,
+          "q75": 168.0,
+          "max": 1000.0,
+          "iqr": 80.0,
+          "skewness": 3.4295
+        },
+        "Meegoda": {
+          "count": 4368,
+          "missing_count": 0,
+          "mean": 154.1476,
+          "std": 99.9082,
+          "cv_pct": 64.8133,
+          "min": 44.0,
+          "q25": 103.5,
+          "median": 130.0,
+          "q75": 172.0,
+          "max": 1160.0,
+          "iqr": 68.5,
+          "skewness": 3.9006
+        },
+        "Nuwaraeliya": {
+          "count": 4368,
+          "missing_count": 0,
+          "mean": 128.5462,
+          "std": 94.0258,
+          "cv_pct": 73.1456,
+          "min": 28.0,
+          "q25": 76.0,
+          "median": 96.0,
+          "q75": 146.0,
+          "max": 960.0,
+          "iqr": 70.0,
+          "skewness": 3.6963
+        },
+        "Puttalam": {
+          "count": 4368,
+          "missing_count": 0,
+          "mean": 156.6996,
+          "std": 107.2134,
+          "cv_pct": 68.4197,
+          "min": 28.0,
+          "q25": 96.0,
+          "median": 128.0,
+          "q75": 184.0,
+          "max": 1400.0,
+          "iqr": 88.0,
+          "skewness": 3.6879
+        },
+        "Thambuththegama": {
+          "count": 4368,
+          "missing_count": 0,
+          "mean": 135.0484,
+          "std": 100.1701,
+          "cv_pct": 74.1735,
+          "min": 27.5,
+          "q25": 75.0,
+          "median": 110.0,
+          "q75": 160.0,
+          "max": 1075.0,
+          "iqr": 85.0,
+          "skewness": 3.2337
+        }
+      }
+    },
+    "total_series_count": 168
+  },
+  "price_trends": {
+    "yearly_trends": [
+      {
+        "year": 2013,
+        "farmer_count": 8014,
+        "farmer_mean": 48.9891,
+        "farmer_median": 37.8,
+        "farmer_std": 36.4922,
+        "retail_count": 8736,
+        "retail_mean": 104.5653,
+        "retail_median": 88.0,
+        "retail_std": 55.5896,
+        "farmer_mean_yoy_pct": null,
+        "retail_mean_yoy_pct": null
+      },
+      {
+        "year": 2014,
+        "farmer_count": 8404,
+        "farmer_mean": 61.1004,
+        "farmer_median": 43.9,
+        "farmer_std": 61.5781,
+        "retail_count": 8736,
+        "retail_mean": 123.0384,
+        "retail_median": 96.0,
+        "retail_std": 91.6832,
+        "farmer_mean_yoy_pct": 24.7226,
+        "retail_mean_yoy_pct": 17.6666
+      },
+      {
+        "year": 2015,
+        "farmer_count": 8174,
+        "farmer_mean": 79.3435,
+        "farmer_median": 51.8,
+        "farmer_std": 90.1006,
+        "retail_count": 8736,
+        "retail_mean": 159.4048,
+        "retail_median": 124.0,
+        "retail_std": 129.7898,
+        "farmer_mean_yoy_pct": 29.8576,
+        "retail_mean_yoy_pct": 29.5569
+      },
+      {
+        "year": 2016,
+        "farmer_count": 8476,
+        "farmer_mean": 76.8556,
+        "farmer_median": 55.6,
+        "farmer_std": 73.7532,
+        "retail_count": 8736,
+        "retail_mean": 154.4704,
+        "retail_median": 124.0,
+        "retail_std": 115.8605,
+        "farmer_mean_yoy_pct": -3.1356,
+        "retail_mean_yoy_pct": -3.0955
+      },
+      {
+        "year": 2017,
+        "farmer_count": 8574,
+        "farmer_mean": 85.7797,
+        "farmer_median": 66.6,
+        "farmer_std": 74.9757,
+        "retail_count": 8736,
+        "retail_mean": 164.1959,
+        "retail_median": 137.5,
+        "retail_std": 110.3129,
+        "farmer_mean_yoy_pct": 11.6115,
+        "retail_mean_yoy_pct": 6.296
+      },
+      {
+        "year": 2018,
+        "farmer_count": 8595,
+        "farmer_mean": 85.1455,
+        "farmer_median": 65.84,
+        "farmer_std": 70.6229,
+        "retail_count": 8736,
+        "retail_mean": 166.0887,
+        "retail_median": 140.0,
+        "retail_std": 100.4759,
+        "farmer_mean_yoy_pct": -0.7394,
+        "retail_mean_yoy_pct": 1.1528
+      },
+      {
+        "year": 2019,
+        "farmer_count": 8558,
+        "farmer_mean": 79.3021,
+        "farmer_median": 58.0,
+        "farmer_std": 65.4205,
+        "retail_count": 8736,
+        "retail_mean": 160.2999,
+        "retail_median": 132.0,
+        "retail_std": 96.7654,
+        "farmer_mean_yoy_pct": -6.8628,
+        "retail_mean_yoy_pct": -3.4854
+      }
+    ],
+    "weekly_periods_count": 364
+  },
+  "seasonality": {
+    "weekly_seasonal_profile": [
+      {
+        "week_number": 1,
+        "farmer_mean": 88.3309,
+        "farmer_median": 63.33,
+        "retail_mean": 169.6462,
+        "retail_median": 135.0
+      },
+      {
+        "week_number": 2,
+        "farmer_mean": 85.4194,
+        "farmer_median": 67.5,
+        "retail_mean": 172.1348,
+        "retail_median": 139.745
+      },
+      {
+        "week_number": 3,
+        "farmer_mean": 85.5022,
+        "farmer_median": 62.0,
+        "retail_mean": 167.2835,
+        "retail_median": 134.0
+      },
+      {
+        "week_number": 4,
+        "farmer_mean": 78.4951,
+        "farmer_median": 57.0,
+        "retail_mean": 160.0134,
+        "retail_median": 124.5
+      },
+      {
+        "week_number": 5,
+        "farmer_mean": 69.1923,
+        "farmer_median": 51.9,
+        "retail_mean": 145.8634,
+        "retail_median": 118.2903
+      },
+      {
+        "week_number": 6,
+        "farmer_mean": 63.3859,
+        "farmer_median": 49.45,
+        "retail_mean": 133.6819,
+        "retail_median": 112.0
+      },
+      {
+        "week_number": 7,
+        "farmer_mean": 66.436,
+        "farmer_median": 50.38,
+        "retail_mean": 133.5581,
+        "retail_median": 112.0
+      },
+      {
+        "week_number": 8,
+        "farmer_mean": 61.3578,
+        "farmer_median": 50.4,
+        "retail_mean": 128.8071,
+        "retail_median": 112.0
+      },
+      {
+        "week_number": 9,
+        "farmer_mean": 57.1619,
+        "farmer_median": 48.2,
+        "retail_mean": 124.0845,
+        "retail_median": 110.0
+      },
+      {
+        "week_number": 10,
+        "farmer_mean": 52.4388,
+        "farmer_median": 42.9,
+        "retail_mean": 117.7262,
+        "retail_median": 105.0
+      },
+      {
+        "week_number": 11,
+        "farmer_mean": 48.251,
+        "farmer_median": 42.4,
+        "retail_mean": 113.8891,
+        "retail_median": 104.0
+      },
+      {
+        "week_number": 12,
+        "farmer_mean": 49.0753,
+        "farmer_median": 43.54,
+        "retail_mean": 111.147,
+        "retail_median": 100.0
+      },
+      {
+        "week_number": 13,
+        "farmer_mean": 50.7562,
+        "farmer_median": 43.33,
+        "retail_mean": 110.0209,
+        "retail_median": 96.46
+      },
+      {
+        "week_number": 14,
+        "farmer_mean": 50.631,
+        "farmer_median": 41.0,
+        "retail_mean": 111.2116,
+        "retail_median": 96.0
+      },
+      {
+        "week_number": 15,
+        "farmer_mean": 52.9559,
+        "farmer_median": 43.0,
+        "retail_mean": 119.979,
+        "retail_median": 104.0
+      },
+      {
+        "week_number": 16,
+        "farmer_mean": 50.0416,
+        "farmer_median": 40.0,
+        "retail_mean": 119.3848,
+        "retail_median": 104.0
+      },
+      {
+        "week_number": 17,
+        "farmer_mean": 51.0845,
+        "farmer_median": 41.95,
+        "retail_mean": 116.8213,
+        "retail_median": 106.67
+      },
+      {
+        "week_number": 18,
+        "farmer_mean": 56.9479,
+        "farmer_median": 46.94,
+        "retail_mean": 123.0782,
+        "retail_median": 112.0
+      },
+      {
+        "week_number": 19,
+        "farmer_mean": 62.4276,
+        "farmer_median": 58.0,
+        "retail_mean": 131.9163,
+        "retail_median": 124.0
+      },
+      {
+        "week_number": 20,
+        "farmer_mean": 73.5033,
+        "farmer_median": 61.4,
+        "retail_mean": 144.7473,
+        "retail_median": 131.695
+      },
+      {
+        "week_number": 21,
+        "farmer_mean": 81.5458,
+        "farmer_median": 64.4,
+        "retail_mean": 155.7905,
+        "retail_median": 140.0
+      },
+      {
+        "week_number": 22,
+        "farmer_mean": 85.1946,
+        "farmer_median": 66.8,
+        "retail_mean": 162.3729,
+        "retail_median": 140.0
+      },
+      {
+        "week_number": 23,
+        "farmer_mean": 92.1871,
+        "farmer_median": 69.1,
+        "retail_mean": 169.1608,
+        "retail_median": 144.0
+      },
+      {
+        "week_number": 24,
+        "farmer_mean": 101.0442,
+        "farmer_median": 74.72,
+        "retail_mean": 180.0888,
+        "retail_median": 152.0
+      },
+      {
+        "week_number": 25,
+        "farmer_mean": 99.1022,
+        "farmer_median": 74.425,
+        "retail_mean": 181.7536,
+        "retail_median": 150.0
+      },
+      {
+        "week_number": 26,
+        "farmer_mean": 102.1292,
+        "farmer_median": 72.0,
+        "retail_mean": 185.8689,
+        "retail_median": 148.0
+      },
+      {
+        "week_number": 27,
+        "farmer_mean": 96.1968,
+        "farmer_median": 64.0,
+        "retail_mean": 181.2567,
+        "retail_median": 144.0
+      },
+      {
+        "week_number": 28,
+        "farmer_mean": 98.1427,
+        "farmer_median": 66.5,
+        "retail_mean": 178.5137,
+        "retail_median": 139.785
+      },
+      {
+        "week_number": 29,
+        "farmer_mean": 89.7265,
+        "farmer_median": 65.15,
+        "retail_mean": 169.0074,
+        "retail_median": 134.0
+      },
+      {
+        "week_number": 30,
+        "farmer_mean": 84.9221,
+        "farmer_median": 60.0,
+        "retail_mean": 162.8934,
+        "retail_median": 128.0
+      },
+      {
+        "week_number": 31,
+        "farmer_mean": 75.842,
+        "farmer_median": 55.0,
+        "retail_mean": 150.3629,
+        "retail_median": 120.0
+      },
+      {
+        "week_number": 32,
+        "farmer_mean": 64.0987,
+        "farmer_median": 49.15,
+        "retail_mean": 137.8444,
+        "retail_median": 113.33
+      },
+      {
+        "week_number": 33,
+        "farmer_mean": 59.973,
+        "farmer_median": 44.8,
+        "retail_mean": 131.1118,
+        "retail_median": 112.0
+      },
+      {
+        "week_number": 34,
+        "farmer_mean": 55.9189,
+        "farmer_median": 42.0,
+        "retail_mean": 124.5112,
+        "retail_median": 108.0
+      },
+      {
+        "week_number": 35,
+        "farmer_mean": 58.2617,
+        "farmer_median": 43.8,
+        "retail_mean": 121.4922,
+        "retail_median": 106.225
+      },
+      {
+        "week_number": 36,
+        "farmer_mean": 52.2556,
+        "farmer_median": 41.8,
+        "retail_mean": 118.4954,
+        "retail_median": 104.5
+      },
+      {
+        "week_number": 37,
+        "farmer_mean": 56.0326,
+        "farmer_median": 44.46,
+        "retail_mean": 120.5235,
+        "retail_median": 108.0
+      },
+      {
+        "week_number": 38,
+        "farmer_mean": 54.4488,
+        "farmer_median": 43.7,
+        "retail_mean": 119.4934,
+        "retail_median": 108.0
+      },
+      {
+        "week_number": 39,
+        "farmer_mean": 55.495,
+        "farmer_median": 44.0,
+        "retail_mean": 120.9954,
+        "retail_median": 110.0
+      },
+      {
+        "week_number": 40,
+        "farmer_mean": 58.617,
+        "farmer_median": 45.54,
+        "retail_mean": 124.1376,
+        "retail_median": 110.0
+      },
+      {
+        "week_number": 41,
+        "farmer_mean": 61.4619,
+        "farmer_median": 48.45,
+        "retail_mean": 127.9855,
+        "retail_median": 112.0
+      },
+      {
+        "week_number": 42,
+        "farmer_mean": 66.4491,
+        "farmer_median": 53.6,
+        "retail_mean": 134.5635,
+        "retail_median": 116.0
+      },
+      {
+        "week_number": 43,
+        "farmer_mean": 74.2674,
+        "farmer_median": 57.75,
+        "retail_mean": 145.8012,
+        "retail_median": 128.0
+      },
+      {
+        "week_number": 44,
+        "farmer_mean": 76.723,
+        "farmer_median": 62.0,
+        "retail_mean": 152.0674,
+        "retail_median": 135.0
+      },
+      {
+        "week_number": 45,
+        "farmer_mean": 86.2128,
+        "farmer_median": 65.0,
+        "retail_mean": 162.6362,
+        "retail_median": 137.25
+      },
+      {
+        "week_number": 46,
+        "farmer_mean": 93.8996,
+        "farmer_median": 65.5,
+        "retail_mean": 173.4368,
+        "retail_median": 141.14
+      },
+      {
+        "week_number": 47,
+        "farmer_mean": 90.4237,
+        "farmer_median": 63.75,
+        "retail_mean": 172.3704,
+        "retail_median": 142.25
+      },
+      {
+        "week_number": 48,
+        "farmer_mean": 101.253,
+        "farmer_median": 70.0,
+        "retail_mean": 179.0807,
+        "retail_median": 145.75
+      },
+      {
+        "week_number": 49,
+        "farmer_mean": 97.8991,
+        "farmer_median": 69.2,
+        "retail_mean": 182.3086,
+        "retail_median": 150.75
+      },
+      {
+        "week_number": 50,
+        "farmer_mean": 106.0092,
+        "farmer_median": 78.33,
+        "retail_mean": 188.9659,
+        "retail_median": 154.0
+      },
+      {
+        "week_number": 51,
+        "farmer_mean": 108.3513,
+        "farmer_median": 75.0,
+        "retail_mean": 192.959,
+        "retail_median": 156.0
+      },
+      {
+        "week_number": 52,
+        "farmer_mean": 111.3174,
+        "farmer_median": 82.5,
+        "retail_mean": 203.912,
+        "retail_median": 164.0
+      }
+    ],
+    "agricultural_season_comparison": [
+      {
+        "seasonality": "Maha Season",
+        "row_count": 36456,
+        "farmer_count": 35077,
+        "farmer_mean": 73.1319,
+        "farmer_median": 53.2,
+        "retail_mean": 146.0994,
+        "retail_median": 118.7771
+      },
+      {
+        "seasonality": "Yala Season",
+        "row_count": 24696,
+        "farmer_count": 23718,
+        "farmer_mean": 75.3347,
+        "farmer_median": 55.3,
+        "retail_mean": 149.4131,
+        "retail_median": 124.0
+      }
+    ],
+    "year_by_season_comparison": [
+      {
+        "year": 2013,
+        "seasonality": "Maha Season",
+        "farmer_mean": 48.7975,
+        "retail_mean": 104.2165,
+        "retail_median": 87.2717
+      },
+      {
+        "year": 2013,
+        "seasonality": "Yala Season",
+        "farmer_mean": 49.2803,
+        "retail_mean": 105.0802,
+        "retail_median": 92.0
+      },
+      {
+        "year": 2014,
+        "seasonality": "Maha Season",
+        "farmer_mean": 56.6131,
+        "retail_mean": 115.2699,
+        "retail_median": 94.0
+      },
+      {
+        "year": 2014,
+        "seasonality": "Yala Season",
+        "farmer_mean": 67.7571,
+        "retail_mean": 134.5062,
+        "retail_median": 108.0
+      },
+      {
+        "year": 2015,
+        "seasonality": "Maha Season",
+        "farmer_mean": 93.0352,
+        "retail_mean": 179.226,
+        "retail_median": 140.0
+      },
+      {
+        "year": 2015,
+        "seasonality": "Yala Season",
+        "farmer_mean": 59.3663,
+        "retail_mean": 130.1448,
+        "retail_median": 110.0
+      },
+      {
+        "year": 2016,
+        "seasonality": "Maha Season",
+        "farmer_mean": 65.3154,
+        "retail_mean": 137.9354,
+        "retail_median": 114.2401
+      },
+      {
+        "year": 2016,
+        "seasonality": "Yala Season",
+        "farmer_mean": 93.8911,
+        "retail_mean": 178.8791,
+        "retail_median": 146.0
+      },
+      {
+        "year": 2017,
+        "seasonality": "Maha Season",
+        "farmer_mean": 83.67,
+        "retail_mean": 160.7112,
+        "retail_median": 130.0
+      },
+      {
+        "year": 2017,
+        "seasonality": "Yala Season",
+        "farmer_mean": 88.8904,
+        "retail_mean": 169.34,
+        "retail_median": 144.0
+      },
+      {
+        "year": 2018,
+        "seasonality": "Maha Season",
+        "farmer_mean": 80.336,
+        "retail_mean": 160.003,
+        "retail_median": 136.67
+      },
+      {
+        "year": 2018,
+        "seasonality": "Yala Season",
+        "farmer_mean": 92.2249,
+        "retail_mean": 175.0725,
+        "retail_median": 146.0
+      },
+      {
+        "year": 2019,
+        "seasonality": "Maha Season",
+        "farmer_mean": 83.5017,
+        "retail_mean": 165.3336,
+        "retail_median": 135.825
+      },
+      {
+        "year": 2019,
+        "seasonality": "Yala Season",
+        "farmer_mean": 73.1293,
+        "retail_mean": 152.8692,
+        "retail_median": 126.67
+      }
+    ],
+    "monthly_from_iso_proxy_available": true,
+    "monthly_from_iso_proxy": [
+      {
+        "month_from_iso_week_start": 1,
+        "row_count": 5040,
+        "farmer_mean": 81.1119,
+        "farmer_median": 58.8,
+        "retail_mean": 163.211,
+        "retail_median": 128.0
+      },
+      {
+        "month_from_iso_week_start": 2,
+        "row_count": 4872,
+        "farmer_mean": 63.1052,
+        "farmer_median": 50.0,
+        "retail_mean": 131.7075,
+        "retail_median": 112.0
+      },
+      {
+        "month_from_iso_week_start": 3,
+        "row_count": 5040,
+        "farmer_mean": 49.4424,
+        "farmer_median": 42.2,
+        "retail_mean": 111.9035,
+        "retail_median": 100.0
+      },
+      {
+        "month_from_iso_week_start": 4,
+        "row_count": 5208,
+        "farmer_mean": 51.9397,
+        "farmer_median": 41.95,
+        "retail_mean": 118.0874,
+        "retail_median": 106.0
+      },
+      {
+        "month_from_iso_week_start": 5,
+        "row_count": 5040,
+        "farmer_mean": 75.304,
+        "farmer_median": 62.2,
+        "retail_mean": 148.2928,
+        "retail_median": 133.4667
+      },
+      {
+        "month_from_iso_week_start": 6,
+        "row_count": 5040,
+        "farmer_mean": 98.0807,
+        "farmer_median": 71.8,
+        "retail_mean": 178.7498,
+        "retail_median": 148.0
+      },
+      {
+        "month_from_iso_week_start": 7,
+        "row_count": 5376,
+        "farmer_mean": 89.1694,
+        "farmer_median": 61.0,
+        "retail_mean": 168.363,
+        "retail_median": 134.0
+      },
+      {
+        "month_from_iso_week_start": 8,
+        "row_count": 5040,
+        "farmer_mean": 59.5398,
+        "farmer_median": 44.7,
+        "retail_mean": 129.0443,
+        "retail_median": 110.0
+      },
+      {
+        "month_from_iso_week_start": 9,
+        "row_count": 5208,
+        "farmer_mean": 54.9536,
+        "farmer_median": 43.7,
+        "retail_mean": 119.9362,
+        "retail_median": 108.0
+      },
+      {
+        "month_from_iso_week_start": 10,
+        "row_count": 5208,
+        "farmer_mean": 69.2879,
+        "farmer_median": 55.0,
+        "retail_mean": 139.5497,
+        "retail_median": 120.0
+      },
+      {
+        "month_from_iso_week_start": 11,
+        "row_count": 4872,
+        "farmer_mean": 94.338,
+        "farmer_median": 66.95,
+        "retail_mean": 174.1785,
+        "retail_median": 144.0
+      },
+      {
+        "month_from_iso_week_start": 12,
+        "row_count": 5208,
+        "farmer_mean": 101.829,
+        "farmer_median": 73.825,
+        "retail_mean": 186.0701,
+        "retail_median": 152.0
+      }
+    ],
+    "monthly_caveat": "Monthly aggregates are derived from week_start_date (ISO-8601 Monday proxy) and represent approximate calendar months for weekly periods."
+  },
+  "volatility": {
+    "rolling_window_weeks": 4,
+    "by_vegetable": [
+      {
+        "vegetable_type": "GREEN CHILLIES",
+        "farmer_std": 148.6139,
+        "farmer_cv_pct": 75.0119,
+        "farmer_mean_rolling_std": 45.942,
+        "retail_std": 209.6962,
+        "retail_cv_pct": 58.7204,
+        "retail_mean_rolling_std": 60.1485,
+        "retail_max_rolling_std": 356.7913
+      },
+      {
+        "vegetable_type": "TOMATOES",
+        "farmer_std": 42.5981,
+        "farmer_cv_pct": 67.9767,
+        "farmer_mean_rolling_std": 15.9517,
+        "retail_std": 60.8532,
+        "retail_cv_pct": 48.1935,
+        "retail_mean_rolling_std": 20.0979,
+        "retail_max_rolling_std": 133.1503
+      },
+      {
+        "vegetable_type": "LEEKS",
+        "farmer_std": 51.4365,
+        "farmer_cv_pct": 70.7069,
+        "farmer_mean_rolling_std": 11.6357,
+        "retail_std": 67.01,
+        "retail_cv_pct": 44.5228,
+        "retail_mean_rolling_std": 15.4841,
+        "retail_max_rolling_std": 113.2313
+      },
+      {
+        "vegetable_type": "BRINJALS",
+        "farmer_std": 32.4477,
+        "farmer_cv_pct": 61.0958,
+        "farmer_mean_rolling_std": 11.4689,
+        "retail_std": 47.5572,
+        "retail_cv_pct": 43.0379,
+        "retail_mean_rolling_std": 14.8858,
+        "retail_max_rolling_std": 134.3366
+      },
+      {
+        "vegetable_type": "BEETROOT",
+        "farmer_std": 34.0912,
+        "farmer_cv_pct": 56.0649,
+        "farmer_mean_rolling_std": 9.7826,
+        "retail_std": 56.2059,
+        "retail_cv_pct": 41.8348,
+        "retail_mean_rolling_std": 15.8003,
+        "retail_max_rolling_std": 121.2875
+      },
+      {
+        "vegetable_type": "CABBAGE",
+        "farmer_std": 29.1217,
+        "farmer_cv_pct": 60.8706,
+        "farmer_mean_rolling_std": 8.7909,
+        "retail_std": 45.8878,
+        "retail_cv_pct": 40.0028,
+        "retail_mean_rolling_std": 12.3645,
+        "retail_max_rolling_std": 73.8828
+      },
+      {
+        "vegetable_type": "CARROT",
+        "farmer_std": 53.9431,
+        "farmer_cv_pct": 53.4485,
+        "farmer_mean_rolling_std": 17.3684,
+        "retail_std": 72.8932,
+        "retail_cv_pct": 39.6414,
+        "retail_mean_rolling_std": 20.8705,
+        "retail_max_rolling_std": 108.8286
+      },
+      {
+        "vegetable_type": "GREEN BEANS",
+        "farmer_std": 48.5363,
+        "farmer_cv_pct": 46.2102,
+        "farmer_mean_rolling_std": 21.973,
+        "retail_std": 66.6076,
+        "retail_cv_pct": 36.9068,
+        "retail_mean_rolling_std": 26.0657,
+        "retail_max_rolling_std": 158.194
+      },
+      {
+        "vegetable_type": "PUMPKIN",
+        "farmer_std": 22.2326,
+        "farmer_cv_pct": 58.7842,
+        "farmer_mean_rolling_std": 6.4899,
+        "retail_std": 31.534,
+        "retail_cv_pct": 35.6158,
+        "retail_mean_rolling_std": 8.6968,
+        "retail_max_rolling_std": 74.0
+      },
+      {
+        "vegetable_type": "SNAKE GOURD",
+        "farmer_std": 24.517,
+        "farmer_cv_pct": 46.0539,
+        "farmer_mean_rolling_std": 7.8839,
+        "retail_std": 39.5834,
+        "retail_cv_pct": 34.8205,
+        "retail_mean_rolling_std": 10.78,
+        "retail_max_rolling_std": 66.0908
+      },
+      {
+        "vegetable_type": "LADIES FINGERS",
+        "farmer_std": 22.689,
+        "farmer_cv_pct": 47.8448,
+        "farmer_mean_rolling_std": 7.964,
+        "retail_std": 35.1254,
+        "retail_cv_pct": 32.7379,
+        "retail_mean_rolling_std": 10.5975,
+        "retail_max_rolling_std": 87.818
+      },
+      {
+        "vegetable_type": "ASH PLANTAINS",
+        "farmer_std": 13.0082,
+        "farmer_cv_pct": 27.6814,
+        "farmer_mean_rolling_std": 3.5162,
+        "retail_std": 26.5619,
+        "retail_cv_pct": 26.0576,
+        "retail_mean_rolling_std": 5.6135,
+        "retail_max_rolling_std": 46.188
+      }
+    ],
+    "by_market": [
+      {
+        "retail_market": "Kandy",
+        "farmer_std": 68.596,
+        "farmer_cv_pct": 94.2493,
+        "farmer_mean_rolling_std": 13.8125,
+        "retail_std": 117.0237,
+        "retail_cv_pct": 84.1938,
+        "retail_mean_rolling_std": 19.7769,
+        "retail_max_rolling_std": 311.2705
+      },
+      {
+        "retail_market": "Hambanthota",
+        "farmer_std": 74.6769,
+        "farmer_cv_pct": 97.7013,
+        "farmer_mean_rolling_std": 13.5453,
+        "retail_std": 104.6352,
+        "retail_cv_pct": 76.9867,
+        "retail_mean_rolling_std": 19.4568,
+        "retail_max_rolling_std": 263.1445
+      },
+      {
+        "retail_market": "Dambulla",
+        "farmer_std": 68.596,
+        "farmer_cv_pct": 94.2493,
+        "farmer_mean_rolling_std": 13.8125,
+        "retail_std": 108.0279,
+        "retail_cv_pct": 75.2258,
+        "retail_mean_rolling_std": 19.2033,
+        "retail_max_rolling_std": 268.4443
+      },
+      {
+        "retail_market": "Thambuththegama",
+        "farmer_std": 72.3996,
+        "farmer_cv_pct": 94.4342,
+        "farmer_mean_rolling_std": 14.2767,
+        "retail_std": 100.1701,
+        "retail_cv_pct": 74.1735,
+        "retail_mean_rolling_std": 17.1522,
+        "retail_max_rolling_std": 242.3922
+      },
+      {
+        "retail_market": "Nuwaraeliya",
+        "farmer_std": 67.6602,
+        "farmer_cv_pct": 93.9047,
+        "farmer_mean_rolling_std": 14.0117,
+        "retail_std": 94.0258,
+        "retail_cv_pct": 73.1456,
+        "retail_mean_rolling_std": 15.8035,
+        "retail_max_rolling_std": 229.5467
+      },
+      {
+        "retail_market": "Embilipitiya",
+        "farmer_std": 74.6769,
+        "farmer_cv_pct": 97.7013,
+        "farmer_mean_rolling_std": 13.5453,
+        "retail_std": 104.9659,
+        "retail_cv_pct": 71.6294,
+        "retail_mean_rolling_std": 20.4772,
+        "retail_max_rolling_std": 311.052
+      },
+      {
+        "retail_market": "Mathara",
+        "farmer_std": 73.4836,
+        "farmer_cv_pct": 97.2604,
+        "farmer_mean_rolling_std": 13.6668,
+        "retail_std": 103.4342,
+        "retail_cv_pct": 70.1809,
+        "retail_mean_rolling_std": 17.915,
+        "retail_max_rolling_std": 271.4496
+      },
+      {
+        "retail_market": "Anuradhapura",
+        "farmer_std": 72.3996,
+        "farmer_cv_pct": 94.4342,
+        "farmer_mean_rolling_std": 14.2767,
+        "retail_std": 110.9471,
+        "retail_cv_pct": 69.2976,
+        "retail_mean_rolling_std": 20.1616,
+        "retail_max_rolling_std": 328.0847
+      },
+      {
+        "retail_market": "Kaluthara",
+        "farmer_std": 71.3717,
+        "farmer_cv_pct": 95.3302,
+        "farmer_mean_rolling_std": 13.949,
+        "retail_std": 106.5014,
+        "retail_cv_pct": 68.981,
+        "retail_mean_rolling_std": 19.3802,
+        "retail_max_rolling_std": 241.663
+      },
+      {
+        "retail_market": "Puttalam",
+        "farmer_std": 72.2495,
+        "farmer_cv_pct": 95.7474,
+        "farmer_mean_rolling_std": 14.0758,
+        "retail_std": 107.2134,
+        "retail_cv_pct": 68.4197,
+        "retail_mean_rolling_std": 19.0774,
+        "retail_max_rolling_std": 356.7913
+      },
+      {
+        "retail_market": "Badulla",
+        "farmer_std": 67.2671,
+        "farmer_cv_pct": 93.4539,
+        "farmer_mean_rolling_std": 14.0387,
+        "retail_std": 96.9027,
+        "retail_cv_pct": 67.7416,
+        "retail_mean_rolling_std": 17.9738,
+        "retail_max_rolling_std": 288.6965
+      },
+      {
+        "retail_market": "Kurunegala",
+        "farmer_std": 68.1878,
+        "farmer_cv_pct": 94.3399,
+        "farmer_mean_rolling_std": 14.5796,
+        "retail_std": 104.3397,
+        "retail_cv_pct": 65.9279,
+        "retail_mean_rolling_std": 17.6224,
+        "retail_max_rolling_std": 295.5644
+      },
+      {
+        "retail_market": "Meegoda",
+        "farmer_std": 67.3889,
+        "farmer_cv_pct": 94.1146,
+        "farmer_mean_rolling_std": 14.0077,
+        "retail_std": 99.9082,
+        "retail_cv_pct": 64.8133,
+        "retail_mean_rolling_std": 17.8122,
+        "retail_max_rolling_std": 291.4531
+      },
+      {
+        "retail_market": "Colombo",
+        "farmer_std": 67.3889,
+        "farmer_cv_pct": 94.1146,
+        "farmer_mean_rolling_std": 14.0077,
+        "retail_std": 99.662,
+        "retail_cv_pct": 61.731,
+        "retail_mean_rolling_std": 16.4936,
+        "retail_max_rolling_std": 299.8843
+      }
+    ]
+  },
+  "farmer_retail_relationships": {
+    "paired_observations_count": 58795,
+    "unpaired_missing_farmer_count": 2357,
+    "spread_statistics": {
+      "count": 58795,
+      "missing_count": 0,
+      "mean": 74.1665,
+      "std": 48.3417,
+      "cv_pct": 65.18,
+      "min": -282.6667,
+      "q25": 46.2,
+      "median": 64.9,
+      "q75": 88.0,
+      "max": 790.0,
+      "iqr": 41.8,
+      "skewness": 3.1039
+    },
+    "ratio_statistics": {
+      "count": 58795,
+      "missing_count": 0,
+      "mean": 2.4149,
+      "std": 1.014,
+      "cv_pct": 41.9902,
+      "min": 0.5352,
+      "q25": 1.7699,
+      "median": 2.1705,
+      "q75": 2.7751,
+      "max": 17.9271,
+      "iqr": 1.0052,
+      "skewness": 2.5467
+    },
+    "invalid_ratio_non_positive_farmer_count": 0,
+    "overall_correlation": {
+      "pearson_r": 0.9271,
+      "spearman_rho": 0.8605,
+      "causality_note": "Correlation measures linear/monotonic association only and does not establish causality."
+    },
+    "correlation_by_vegetable": [
+      {
+        "vegetable_type": "ASH PLANTAINS",
+        "paired_count": 4898,
+        "mean_spread": 56.0124,
+        "median_spread": 55.0,
+        "pearson_r": 0.6614,
+        "spearman_rho": 0.6304
+      },
+      {
+        "vegetable_type": "BEETROOT",
+        "paired_count": 5096,
+        "mean_spread": 73.5455,
+        "median_spread": 68.6,
+        "pearson_r": 0.8288,
+        "spearman_rho": 0.802
+      },
+      {
+        "vegetable_type": "BRINJALS",
+        "paired_count": 5096,
+        "mean_spread": 57.3911,
+        "median_spread": 54.5,
+        "pearson_r": 0.8434,
+        "spearman_rho": 0.8282
+      },
+      {
+        "vegetable_type": "CABBAGE",
+        "paired_count": 5096,
+        "mean_spread": 66.8695,
+        "median_spread": 64.685,
+        "pearson_r": 0.8263,
+        "spearman_rho": 0.8187
+      },
+      {
+        "vegetable_type": "CARROT",
+        "paired_count": 5096,
+        "mean_spread": 82.9562,
+        "median_spread": 79.5,
+        "pearson_r": 0.8805,
+        "spearman_rho": 0.8626
+      },
+      {
+        "vegetable_type": "GREEN BEANS",
+        "paired_count": 4586,
+        "mean_spread": 77.3409,
+        "median_spread": 73.33,
+        "pearson_r": 0.824,
+        "spearman_rho": 0.8094
+      },
+      {
+        "vegetable_type": "GREEN CHILLIES",
+        "paired_count": 5084,
+        "mean_spread": 158.4284,
+        "median_spread": 139.0,
+        "pearson_r": 0.9095,
+        "spearman_rho": 0.8925
+      },
+      {
+        "vegetable_type": "LADIES FINGERS",
+        "paired_count": 5034,
+        "mean_spread": 60.4339,
+        "median_spread": 58.325,
+        "pearson_r": 0.7719,
+        "spearman_rho": 0.7502
+      },
+      {
+        "vegetable_type": "LEEKS",
+        "paired_count": 5096,
+        "mean_spread": 77.7613,
+        "median_spread": 75.0,
+        "pearson_r": 0.9044,
+        "spearman_rho": 0.8486
+      },
+      {
+        "vegetable_type": "PUMPKIN",
+        "paired_count": 5096,
+        "mean_spread": 50.7185,
+        "median_spread": 48.67,
+        "pearson_r": 0.7805,
+        "spearman_rho": 0.7439
+      },
+      {
+        "vegetable_type": "SNAKE GOURD",
+        "paired_count": 5075,
+        "mean_spread": 60.6286,
+        "median_spread": 58.4,
+        "pearson_r": 0.7698,
+        "spearman_rho": 0.7759
+      },
+      {
+        "vegetable_type": "TOMATOES",
+        "paired_count": 3542,
+        "mean_spread": 64.5738,
+        "median_spread": 60.795,
+        "pearson_r": 0.8714,
+        "spearman_rho": 0.848
+      }
+    ],
+    "correlation_by_market": [
+      {
+        "retail_market": "Anuradhapura",
+        "paired_count": 3896,
+        "mean_spread": 87.3356,
+        "median_spread": 74.1,
+        "pearson_r": 0.9412,
+        "spearman_rho": 0.8899
+      },
+      {
+        "retail_market": "Badulla",
+        "paired_count": 4317,
+        "mean_spread": 71.162,
+        "median_spread": 63.0,
+        "pearson_r": 0.8707,
+        "spearman_rho": 0.821
+      },
+      {
+        "retail_market": "Colombo",
+        "paired_count": 4317,
+        "mean_spread": 89.7551,
+        "median_spread": 81.08,
+        "pearson_r": 0.9546,
+        "spearman_rho": 0.9156
+      },
+      {
+        "retail_market": "Dambulla",
+        "paired_count": 4317,
+        "mean_spread": 70.5745,
+        "median_spread": 58.6,
+        "pearson_r": 0.9491,
+        "spearman_rho": 0.9272
+      },
+      {
+        "retail_market": "Embilipitiya",
+        "paired_count": 4106,
+        "mean_spread": 71.5336,
+        "median_spread": 62.5,
+        "pearson_r": 0.9534,
+        "spearman_rho": 0.9104
+      },
+      {
+        "retail_market": "Hambanthota",
+        "paired_count": 4106,
+        "mean_spread": 61.2455,
+        "median_spread": 51.915,
+        "pearson_r": 0.9356,
+        "spearman_rho": 0.8908
+      },
+      {
+        "retail_market": "Kaluthara",
+        "paired_count": 4317,
+        "mean_spread": 79.2362,
+        "median_spread": 69.2,
+        "pearson_r": 0.9355,
+        "spearman_rho": 0.8783
+      },
+      {
+        "retail_market": "Kandy",
+        "paired_count": 4317,
+        "mean_spread": 65.9935,
+        "median_spread": 51.0,
+        "pearson_r": 0.9526,
+        "spearman_rho": 0.919
+      },
+      {
+        "retail_market": "Kurunegala",
+        "paired_count": 4368,
+        "mean_spread": 85.9846,
+        "median_spread": 74.7935,
+        "pearson_r": 0.9193,
+        "spearman_rho": 0.842
+      },
+      {
+        "retail_market": "Mathara",
+        "paired_count": 4317,
+        "mean_spread": 71.5814,
+        "median_spread": 63.55,
+        "pearson_r": 0.9255,
+        "spearman_rho": 0.8365
+      },
+      {
+        "retail_market": "Meegoda",
+        "paired_count": 4317,
+        "mean_spread": 82.3533,
+        "median_spread": 75.8,
+        "pearson_r": 0.9553,
+        "spearman_rho": 0.902
+      },
+      {
+        "retail_market": "Nuwaraeliya",
+        "paired_count": 4262,
+        "mean_spread": 56.5472,
+        "median_spread": 46.3,
+        "pearson_r": 0.9197,
+        "spearman_rho": 0.8752
+      },
+      {
+        "retail_market": "Puttalam",
+        "paired_count": 3942,
+        "mean_spread": 83.6786,
+        "median_spread": 75.67,
+        "pearson_r": 0.9352,
+        "spearman_rho": 0.8717
+      },
+      {
+        "retail_market": "Thambuththegama",
+        "paired_count": 3896,
+        "mean_spread": 61.0571,
+        "median_spread": 52.64,
+        "pearson_r": 0.9054,
+        "spearman_rho": 0.8573
+      }
+    ],
+    "farmer_exceeds_retail": {
+      "count": 252,
+      "percentage_of_paired": 0.4286,
+      "by_vegetable_type": {
+        "GREEN CHILLIES": 65,
+        "GREEN BEANS": 46,
+        "TOMATOES": 30,
+        "CARROT": 28,
+        "BRINJALS": 27,
+        "SNAKE GOURD": 19,
+        "PUMPKIN": 16,
+        "CABBAGE": 7,
+        "BEETROOT": 6,
+        "LADIES FINGERS": 4,
+        "LEEKS": 4
+      },
+      "by_retail_market": {
+        "Badulla": 62,
+        "Thambuththegama": 47,
+        "Mathara": 40,
+        "Nuwaraeliya": 29,
+        "Hambanthota": 19,
+        "Kandy": 10,
+        "Puttalam": 10,
+        "Kaluthara": 9,
+        "Anuradhapura": 8,
+        "Kurunegala": 7,
+        "Dambulla": 4,
+        "Colombo": 3,
+        "Embilipitiya": 2,
+        "Meegoda": 2
+      },
+      "by_year": {
+        "2013": 51,
+        "2014": 37,
+        "2015": 60,
+        "2016": 49,
+        "2017": 24,
+        "2018": 11,
+        "2019": 20
+      },
+      "min_negative_spread": -282.6667,
+      "median_negative_spread": -12.45
+    }
+  },
+  "outliers": {
+    "method": "Tukey IQR (1.5 * IQR)",
+    "observations_removed": 0,
+    "note": "Outliers are flagged diagnostically only and retained intact.",
+    "global": {
+      "mean_farmer_price": {
+        "observed_count": 58795,
+        "q25": 34.8,
+        "q75": 87.0,
+        "iqr": 52.2,
+        "lower_fence": -43.5,
+        "upper_fence": 165.3,
+        "outlier_count": 4394,
+        "outlier_percentage": 7.4734,
+        "low_outlier_count": 0,
+        "high_outlier_count": 4394
+      },
+      "retail_price": {
+        "observed_count": 61152,
+        "q25": 88.0,
+        "q75": 168.0,
+        "iqr": 80.0,
+        "lower_fence": -32.0,
+        "upper_fence": 288.0,
+        "outlier_count": 4157,
+        "outlier_percentage": 6.7978,
+        "low_outlier_count": 0,
+        "high_outlier_count": 4157
+      }
+    },
+    "within_vegetable": {
+      "mean_farmer_price": [
+        {
+          "vegetable_type": "ASH PLANTAINS",
+          "observed_count": 4898,
+          "q25": 38.2,
+          "q75": 55.0,
+          "iqr": 16.8,
+          "lower_fence": 13.0,
+          "upper_fence": 80.2,
+          "outlier_count": 55,
+          "outlier_percentage": 1.1229,
+          "low_outlier_count": 3,
+          "high_outlier_count": 52,
+          "max_observed": 104.0
+        },
+        {
+          "vegetable_type": "BEETROOT",
+          "observed_count": 5096,
+          "q25": 36.6,
+          "q75": 76.8,
+          "iqr": 40.2,
+          "lower_fence": -23.7,
+          "upper_fence": 137.1,
+          "outlier_count": 150,
+          "outlier_percentage": 2.9435,
+          "low_outlier_count": 0,
+          "high_outlier_count": 150,
+          "max_observed": 199.0
+        },
+        {
+          "vegetable_type": "BRINJALS",
+          "observed_count": 5096,
+          "q25": 30.09,
+          "q75": 70.0,
+          "iqr": 39.91,
+          "lower_fence": -29.775,
+          "upper_fence": 129.865,
+          "outlier_count": 154,
+          "outlier_percentage": 3.022,
+          "low_outlier_count": 0,
+          "high_outlier_count": 154,
+          "max_observed": 333.0
+        },
+        {
+          "vegetable_type": "CABBAGE",
+          "observed_count": 5096,
+          "q25": 25.2,
+          "q75": 67.8,
+          "iqr": 42.6,
+          "lower_fence": -38.7,
+          "upper_fence": 131.7,
+          "outlier_count": 0,
+          "outlier_percentage": 0.0,
+          "low_outlier_count": 0,
+          "high_outlier_count": 0,
+          "max_observed": 130.5
+        },
+        {
+          "vegetable_type": "CARROT",
+          "observed_count": 5096,
+          "q25": 59.0,
+          "q75": 133.125,
+          "iqr": 74.125,
+          "lower_fence": -52.1875,
+          "upper_fence": 244.3125,
+          "outlier_count": 62,
+          "outlier_percentage": 1.2166,
+          "low_outlier_count": 0,
+          "high_outlier_count": 62,
+          "max_observed": 306.0
+        },
+        {
+          "vegetable_type": "GREEN BEANS",
+          "observed_count": 4586,
+          "q25": 70.0,
+          "q75": 134.0,
+          "iqr": 64.0,
+          "lower_fence": -26.0,
+          "upper_fence": 230.0,
+          "outlier_count": 90,
+          "outlier_percentage": 1.9625,
+          "low_outlier_count": 0,
+          "high_outlier_count": 90,
+          "max_observed": 304.0
+        },
+        {
+          "vegetable_type": "GREEN CHILLIES",
+          "observed_count": 5084,
+          "q25": 84.38,
+          "q75": 269.5,
+          "iqr": 185.12,
+          "lower_fence": -193.3,
+          "upper_fence": 547.18,
+          "outlier_count": 203,
+          "outlier_percentage": 3.9929,
+          "low_outlier_count": 0,
+          "high_outlier_count": 203,
+          "max_observed": 834.5
+        },
+        {
+          "vegetable_type": "LADIES FINGERS",
+          "observed_count": 5034,
+          "q25": 29.42,
+          "q75": 61.575,
+          "iqr": 32.155,
+          "lower_fence": -18.8125,
+          "upper_fence": 109.8075,
+          "outlier_count": 54,
+          "outlier_percentage": 1.0727,
+          "low_outlier_count": 0,
+          "high_outlier_count": 54,
+          "max_observed": 168.0
+        },
+        {
+          "vegetable_type": "LEEKS",
+          "observed_count": 5096,
+          "q25": 33.0,
+          "q75": 93.0,
+          "iqr": 60.0,
+          "lower_fence": -57.0,
+          "upper_fence": 183.0,
+          "outlier_count": 234,
+          "outlier_percentage": 4.5918,
+          "low_outlier_count": 0,
+          "high_outlier_count": 234,
+          "max_observed": 307.0
+        },
+        {
+          "vegetable_type": "PUMPKIN",
+          "observed_count": 5096,
+          "q25": 21.6,
+          "q75": 47.5,
+          "iqr": 25.9,
+          "lower_fence": -17.25,
+          "upper_fence": 86.35,
+          "outlier_count": 257,
+          "outlier_percentage": 5.0432,
+          "low_outlier_count": 0,
+          "high_outlier_count": 257,
+          "max_observed": 135.5
+        },
+        {
+          "vegetable_type": "SNAKE GOURD",
+          "observed_count": 5075,
+          "q25": 33.4,
+          "q75": 69.81,
+          "iqr": 36.41,
+          "lower_fence": -21.215,
+          "upper_fence": 124.425,
+          "outlier_count": 41,
+          "outlier_percentage": 0.8079,
+          "low_outlier_count": 0,
+          "high_outlier_count": 41,
+          "max_observed": 146.67
+        },
+        {
+          "vegetable_type": "TOMATOES",
+          "observed_count": 3542,
+          "q25": 30.0,
+          "q75": 84.4,
+          "iqr": 54.4,
+          "lower_fence": -51.6,
+          "upper_fence": 166.0,
+          "outlier_count": 116,
+          "outlier_percentage": 3.275,
+          "low_outlier_count": 0,
+          "high_outlier_count": 116,
+          "max_observed": 246.0
+        }
+      ],
+      "retail_price": [
+        {
+          "vegetable_type": "ASH PLANTAINS",
+          "observed_count": 5096,
+          "q25": 81.7925,
+          "q75": 120.0,
+          "iqr": 38.2075,
+          "lower_fence": 24.4812,
+          "upper_fence": 177.3113,
+          "outlier_count": 19,
+          "outlier_percentage": 0.3728,
+          "low_outlier_count": 0,
+          "high_outlier_count": 19,
+          "max_observed": 200.0
+        },
+        {
+          "vegetable_type": "BEETROOT",
+          "observed_count": 5096,
+          "q25": 92.0,
+          "q75": 166.0,
+          "iqr": 74.0,
+          "lower_fence": -19.0,
+          "upper_fence": 277.0,
+          "outlier_count": 110,
+          "outlier_percentage": 2.1586,
+          "low_outlier_count": 0,
+          "high_outlier_count": 110,
+          "max_observed": 465.0
+        },
+        {
+          "vegetable_type": "BRINJALS",
+          "observed_count": 5096,
+          "q25": 74.0,
+          "q75": 136.3802,
+          "iqr": 62.3802,
+          "lower_fence": -19.5703,
+          "upper_fence": 229.9506,
+          "outlier_count": 100,
+          "outlier_percentage": 1.9623,
+          "low_outlier_count": 0,
+          "high_outlier_count": 100,
+          "max_observed": 448.0
+        },
+        {
+          "vegetable_type": "CABBAGE",
+          "observed_count": 5096,
+          "q25": 78.0,
+          "q75": 148.0,
+          "iqr": 70.0,
+          "lower_fence": -27.0,
+          "upper_fence": 253.0,
+          "outlier_count": 8,
+          "outlier_percentage": 0.157,
+          "low_outlier_count": 0,
+          "high_outlier_count": 8,
+          "max_observed": 308.0
+        },
+        {
+          "vegetable_type": "CARROT",
+          "observed_count": 5096,
+          "q25": 131.46,
+          "q75": 225.0,
+          "iqr": 93.54,
+          "lower_fence": -8.85,
+          "upper_fence": 365.31,
+          "outlier_count": 107,
+          "outlier_percentage": 2.0997,
+          "low_outlier_count": 0,
+          "high_outlier_count": 107,
+          "max_observed": 470.0
+        },
+        {
+          "vegetable_type": "GREEN BEANS",
+          "observed_count": 5096,
+          "q25": 132.0,
+          "q75": 216.0,
+          "iqr": 84.0,
+          "lower_fence": 6.0,
+          "upper_fence": 342.0,
+          "outlier_count": 122,
+          "outlier_percentage": 2.394,
+          "low_outlier_count": 0,
+          "high_outlier_count": 122,
+          "max_observed": 500.0
+        },
+        {
+          "vegetable_type": "GREEN CHILLIES",
+          "observed_count": 5096,
+          "q25": 190.0,
+          "q75": 450.0,
+          "iqr": 260.0,
+          "lower_fence": -200.0,
+          "upper_fence": 840.0,
+          "outlier_count": 196,
+          "outlier_percentage": 3.8462,
+          "low_outlier_count": 0,
+          "high_outlier_count": 196,
+          "max_observed": 1400.0
+        },
+        {
+          "vegetable_type": "LADIES FINGERS",
+          "observed_count": 5096,
+          "q25": 78.7875,
+          "q75": 130.0,
+          "iqr": 51.2125,
+          "lower_fence": 1.9687,
+          "upper_fence": 206.8188,
+          "outlier_count": 52,
+          "outlier_percentage": 1.0204,
+          "low_outlier_count": 0,
+          "high_outlier_count": 52,
+          "max_observed": 324.0
+        },
+        {
+          "vegetable_type": "LEEKS",
+          "observed_count": 5096,
+          "q25": 104.0,
+          "q75": 184.0,
+          "iqr": 80.0,
+          "lower_fence": -16.0,
+          "upper_fence": 304.0,
+          "outlier_count": 186,
+          "outlier_percentage": 3.6499,
+          "low_outlier_count": 0,
+          "high_outlier_count": 186,
+          "max_observed": 482.0
+        },
+        {
+          "vegetable_type": "PUMPKIN",
+          "observed_count": 5096,
+          "q25": 65.0,
+          "q75": 108.0,
+          "iqr": 43.0,
+          "lower_fence": 0.5,
+          "upper_fence": 172.5,
+          "outlier_count": 93,
+          "outlier_percentage": 1.825,
+          "low_outlier_count": 0,
+          "high_outlier_count": 93,
+          "max_observed": 228.0
+        },
+        {
+          "vegetable_type": "SNAKE GOURD",
+          "observed_count": 5096,
+          "q25": 80.0,
+          "q75": 143.33,
+          "iqr": 63.33,
+          "lower_fence": -14.995,
+          "upper_fence": 238.325,
+          "outlier_count": 8,
+          "outlier_percentage": 0.157,
+          "low_outlier_count": 0,
+          "high_outlier_count": 8,
+          "max_observed": 296.0
+        },
+        {
+          "vegetable_type": "TOMATOES",
+          "observed_count": 5096,
+          "q25": 79.7825,
+          "q75": 157.4125,
+          "iqr": 77.63,
+          "lower_fence": -36.6625,
+          "upper_fence": 273.8575,
+          "outlier_count": 148,
+          "outlier_percentage": 2.9042,
+          "low_outlier_count": 0,
+          "high_outlier_count": 148,
+          "max_observed": 420.0
+        }
+      ]
+    }
+  }
+}
