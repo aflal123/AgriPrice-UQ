@@ -1,0 +1,487 @@
+{
+  "panel_analysis_version": "0.1.0",
+  "generated_at_utc": "2026-12-04T11:49:34.624939+00:00",
+  "source": {
+    "filename": "agricultural_prices_cleaned.csv",
+    "sha256": "c10d95dc8dabb6092383020ad7ab1a5e675112d1eb7058d4de7d4c338ffbab91",
+    "source_unmodified": true
+  },
+  "dataset_dimensions": {
+    "num_rows": 61152,
+    "num_columns": 19
+  },
+  "panel_dimensions": {
+    "num_unique_vegetables": 12,
+    "num_unique_markets": 14,
+    "observed_series_count": 168,
+    "theoretical_cartesian_combinations": 168,
+    "unobserved_cartesian_combinations_count": 0,
+    "observations_per_series": {
+      "min": 364,
+      "max": 364,
+      "mean": 364.0,
+      "median": 364.0
+    },
+    "expected_weekly_periods": 364,
+    "observed_weekly_periods": 364,
+    "vegetables": [
+      "ASH PLANTAINS",
+      "BEETROOT",
+      "BRINJALS",
+      "CABBAGE",
+      "CARROT",
+      "GREEN BEANS",
+      "GREEN CHILLIES",
+      "LADIES FINGERS",
+      "LEEKS",
+      "PUMPKIN",
+      "SNAKE GOURD",
+      "TOMATOES"
+    ],
+    "markets": [
+      "Anuradhapura",
+      "Badulla",
+      "Colombo",
+      "Dambulla",
+      "Embilipitiya",
+      "Hambanthota",
+      "Kaluthara",
+      "Kandy",
+      "Kurunegala",
+      "Mathara",
+      "Meegoda",
+      "Nuwaraeliya",
+      "Puttalam",
+      "Thambuththegama"
+    ]
+  },
+  "coverage_statistics": {
+    "total_series": 168,
+    "expected_weekly_observations_per_series": 364,
+    "fully_complete_continuous_series_count": 168,
+    "series_with_missing_periods_count": 0,
+    "series_with_duplicate_periods_count": 0,
+    "coverage_percentage_stats": {
+      "min": 100.0,
+      "max": 100.0,
+      "mean": 100.0,
+      "median": 100.0
+    },
+    "incomplete_or_duplicated_series": []
+  },
+  "duplicate_key_findings": {
+    "key_columns": [
+      "year_week",
+      "retail_market",
+      "vegetable_type"
+    ],
+    "duplicate_count": 0,
+    "duplicate_percentage": 0.0,
+    "sample_duplicates": []
+  },
+  "farmer_price_availability": {
+    "target_column": "mean_farmer_price",
+    "total_observations": 61152,
+    "available_observations": 58795,
+    "missing_observations": 2357,
+    "missing_percentage": 3.8543,
+    "availability_percentage": 96.1457,
+    "series_counts_by_eligibility": {
+      "complete_target_observations": 141,
+      "partially_missing_target_observations": 22,
+      "highly_incomplete_target_observations": 3,
+      "completely_missing_target_observations": 2
+    },
+    "missing_by_vegetable_type": {
+      "TOMATOES": 1554,
+      "GREEN BEANS": 510,
+      "ASH PLANTAINS": 198,
+      "LADIES FINGERS": 62,
+      "SNAKE GOURD": 21,
+      "GREEN CHILLIES": 12
+    },
+    "missing_by_retail_market": {
+      "Anuradhapura": 472,
+      "Thambuththegama": 472,
+      "Puttalam": 426,
+      "Embilipitiya": 262,
+      "Hambanthota": 262,
+      "Nuwaraeliya": 106,
+      "Badulla": 51,
+      "Colombo": 51,
+      "Dambulla": 51,
+      "Kaluthara": 51,
+      "Kandy": 51,
+      "Mathara": 51,
+      "Meegoda": 51
+    },
+    "missing_by_year": {
+      "2013": 722,
+      "2015": 562,
+      "2014": 332,
+      "2016": 260,
+      "2019": 178,
+      "2017": 162,
+      "2018": 141
+    },
+    "completely_missing_series": [
+      {
+        "vegetable_type": "TOMATOES",
+        "retail_market": "Anuradhapura",
+        "total_observations": 364,
+        "missing_observations": 364
+      },
+      {
+        "vegetable_type": "TOMATOES",
+        "retail_market": "Thambuththegama",
+        "total_observations": 364,
+        "missing_observations": 364
+      }
+    ],
+    "highly_incomplete_series": [
+      {
+        "vegetable_type": "TOMATOES",
+        "retail_market": "Puttalam",
+        "total_observations": 364,
+        "available_observations": 15,
+        "missing_observations": 349,
+        "missing_percentage": 95.8791,
+        "first_observed_period": "2018-W11",
+        "last_observed_period": "2018-W25",
+        "longest_consecutive_missing_observations": 270
+      },
+      {
+        "vegetable_type": "TOMATOES",
+        "retail_market": "Embilipitiya",
+        "total_observations": 364,
+        "available_observations": 153,
+        "missing_observations": 211,
+        "missing_percentage": 57.967,
+        "first_observed_period": "2017-W04",
+        "last_observed_period": "2019-W52",
+        "longest_consecutive_missing_observations": 211
+      },
+      {
+        "vegetable_type": "TOMATOES",
+        "retail_market": "Hambanthota",
+        "total_observations": 364,
+        "available_observations": 153,
+        "missing_observations": 211,
+        "missing_percentage": 57.967,
+        "first_observed_period": "2017-W04",
+        "last_observed_period": "2019-W52",
+        "longest_consecutive_missing_observations": 211
+      }
+    ],
+    "partially_missing_series": [
+      {
+        "vegetable_type": "ASH PLANTAINS",
+        "retail_market": "Anuradhapura",
+        "total_observations": 364,
+        "available_observations": 298,
+        "missing_observations": 66,
+        "missing_percentage": 18.1319,
+        "longest_consecutive_missing_observations": 44
+      },
+      {
+        "vegetable_type": "ASH PLANTAINS",
+        "retail_market": "Puttalam",
+        "total_observations": 364,
+        "available_observations": 298,
+        "missing_observations": 66,
+        "missing_percentage": 18.1319,
+        "longest_consecutive_missing_observations": 44
+      },
+      {
+        "vegetable_type": "ASH PLANTAINS",
+        "retail_market": "Thambuththegama",
+        "total_observations": 364,
+        "available_observations": 298,
+        "missing_observations": 66,
+        "missing_percentage": 18.1319,
+        "longest_consecutive_missing_observations": 44
+      },
+      {
+        "vegetable_type": "TOMATOES",
+        "retail_market": "Nuwaraeliya",
+        "total_observations": 364,
+        "available_observations": 309,
+        "missing_observations": 55,
+        "missing_percentage": 15.1099,
+        "longest_consecutive_missing_observations": 26
+      },
+      {
+        "vegetable_type": "GREEN BEANS",
+        "retail_market": "Badulla",
+        "total_observations": 364,
+        "available_observations": 313,
+        "missing_observations": 51,
+        "missing_percentage": 14.011,
+        "longest_consecutive_missing_observations": 25
+      },
+      {
+        "vegetable_type": "GREEN BEANS",
+        "retail_market": "Colombo",
+        "total_observations": 364,
+        "available_observations": 313,
+        "missing_observations": 51,
+        "missing_percentage": 14.011,
+        "longest_consecutive_missing_observations": 25
+      },
+      {
+        "vegetable_type": "GREEN BEANS",
+        "retail_market": "Dambulla",
+        "total_observations": 364,
+        "available_observations": 313,
+        "missing_observations": 51,
+        "missing_percentage": 14.011,
+        "longest_consecutive_missing_observations": 25
+      },
+      {
+        "vegetable_type": "GREEN BEANS",
+        "retail_market": "Embilipitiya",
+        "total_observations": 364,
+        "available_observations": 313,
+        "missing_observations": 51,
+        "missing_percentage": 14.011,
+        "longest_consecutive_missing_observations": 25
+      },
+      {
+        "vegetable_type": "GREEN BEANS",
+        "retail_market": "Hambanthota",
+        "total_observations": 364,
+        "available_observations": 313,
+        "missing_observations": 51,
+        "missing_percentage": 14.011,
+        "longest_consecutive_missing_observations": 25
+      },
+      {
+        "vegetable_type": "GREEN BEANS",
+        "retail_market": "Kaluthara",
+        "total_observations": 364,
+        "available_observations": 313,
+        "missing_observations": 51,
+        "missing_percentage": 14.011,
+        "longest_consecutive_missing_observations": 25
+      },
+      {
+        "vegetable_type": "GREEN BEANS",
+        "retail_market": "Kandy",
+        "total_observations": 364,
+        "available_observations": 313,
+        "missing_observations": 51,
+        "missing_percentage": 14.011,
+        "longest_consecutive_missing_observations": 25
+      },
+      {
+        "vegetable_type": "GREEN BEANS",
+        "retail_market": "Mathara",
+        "total_observations": 364,
+        "available_observations": 313,
+        "missing_observations": 51,
+        "missing_percentage": 14.011,
+        "longest_consecutive_missing_observations": 25
+      },
+      {
+        "vegetable_type": "GREEN BEANS",
+        "retail_market": "Meegoda",
+        "total_observations": 364,
+        "available_observations": 313,
+        "missing_observations": 51,
+        "missing_percentage": 14.011,
+        "longest_consecutive_missing_observations": 25
+      },
+      {
+        "vegetable_type": "GREEN BEANS",
+        "retail_market": "Nuwaraeliya",
+        "total_observations": 364,
+        "available_observations": 313,
+        "missing_observations": 51,
+        "missing_percentage": 14.011,
+        "longest_consecutive_missing_observations": 25
+      },
+      {
+        "vegetable_type": "LADIES FINGERS",
+        "retail_market": "Anuradhapura",
+        "total_observations": 364,
+        "available_observations": 333,
+        "missing_observations": 31,
+        "missing_percentage": 8.5165,
+        "longest_consecutive_missing_observations": 28
+      },
+      {
+        "vegetable_type": "LADIES FINGERS",
+        "retail_market": "Thambuththegama",
+        "total_observations": 364,
+        "available_observations": 333,
+        "missing_observations": 31,
+        "missing_percentage": 8.5165,
+        "longest_consecutive_missing_observations": 28
+      },
+      {
+        "vegetable_type": "SNAKE GOURD",
+        "retail_market": "Anuradhapura",
+        "total_observations": 364,
+        "available_observations": 357,
+        "missing_observations": 7,
+        "missing_percentage": 1.9231,
+        "longest_consecutive_missing_observations": 7
+      },
+      {
+        "vegetable_type": "SNAKE GOURD",
+        "retail_market": "Puttalam",
+        "total_observations": 364,
+        "available_observations": 357,
+        "missing_observations": 7,
+        "missing_percentage": 1.9231,
+        "longest_consecutive_missing_observations": 7
+      },
+      {
+        "vegetable_type": "SNAKE GOURD",
+        "retail_market": "Thambuththegama",
+        "total_observations": 364,
+        "available_observations": 357,
+        "missing_observations": 7,
+        "missing_percentage": 1.9231,
+        "longest_consecutive_missing_observations": 7
+      },
+      {
+        "vegetable_type": "GREEN CHILLIES",
+        "retail_market": "Anuradhapura",
+        "total_observations": 364,
+        "available_observations": 360,
+        "missing_observations": 4,
+        "missing_percentage": 1.0989,
+        "longest_consecutive_missing_observations": 4
+      },
+      {
+        "vegetable_type": "GREEN CHILLIES",
+        "retail_market": "Puttalam",
+        "total_observations": 364,
+        "available_observations": 360,
+        "missing_observations": 4,
+        "missing_percentage": 1.0989,
+        "longest_consecutive_missing_observations": 4
+      },
+      {
+        "vegetable_type": "GREEN CHILLIES",
+        "retail_market": "Thambuththegama",
+        "total_observations": 364,
+        "available_observations": 360,
+        "missing_observations": 4,
+        "missing_percentage": 1.0989,
+        "longest_consecutive_missing_observations": 4
+      }
+    ]
+  },
+  "retail_price_availability": {
+    "target_column": "retail_price",
+    "total_observations": 61152,
+    "available_observations": 61152,
+    "missing_observations": 0,
+    "missing_percentage": 0.0,
+    "availability_percentage": 100.0,
+    "series_counts_by_eligibility": {
+      "complete_target_observations": 168,
+      "partially_missing_target_observations": 0,
+      "highly_incomplete_target_observations": 0,
+      "completely_missing_target_observations": 0
+    },
+    "missing_by_vegetable_type": {},
+    "missing_by_retail_market": {},
+    "missing_by_year": {},
+    "completely_missing_series": [],
+    "highly_incomplete_series": [],
+    "partially_missing_series": []
+  },
+  "incomplete_series": {
+    "structurally_incomplete_or_duplicated_series": [],
+    "farmer_price_completely_missing_series": [
+      {
+        "vegetable_type": "TOMATOES",
+        "retail_market": "Anuradhapura",
+        "total_observations": 364,
+        "missing_observations": 364
+      },
+      {
+        "vegetable_type": "TOMATOES",
+        "retail_market": "Thambuththegama",
+        "total_observations": 364,
+        "missing_observations": 364
+      }
+    ],
+    "farmer_price_highly_incomplete_series": [
+      {
+        "vegetable_type": "TOMATOES",
+        "retail_market": "Puttalam",
+        "total_observations": 364,
+        "available_observations": 15,
+        "missing_observations": 349,
+        "missing_percentage": 95.8791,
+        "first_observed_period": "2018-W11",
+        "last_observed_period": "2018-W25",
+        "longest_consecutive_missing_observations": 270
+      },
+      {
+        "vegetable_type": "TOMATOES",
+        "retail_market": "Embilipitiya",
+        "total_observations": 364,
+        "available_observations": 153,
+        "missing_observations": 211,
+        "missing_percentage": 57.967,
+        "first_observed_period": "2017-W04",
+        "last_observed_period": "2019-W52",
+        "longest_consecutive_missing_observations": 211
+      },
+      {
+        "vegetable_type": "TOMATOES",
+        "retail_market": "Hambanthota",
+        "total_observations": 364,
+        "available_observations": 153,
+        "missing_observations": 211,
+        "missing_percentage": 57.967,
+        "first_observed_period": "2017-W04",
+        "last_observed_period": "2019-W52",
+        "longest_consecutive_missing_observations": 211
+      }
+    ],
+    "retail_price_completely_missing_series": [],
+    "retail_price_highly_incomplete_series": []
+  },
+  "research_eligibility_classifications": {
+    "diagnostic_only": true,
+    "thresholds": {
+      "complete_missing_pct": 0.0,
+      "partial_missing_pct_range": "(0.0, 50.0)",
+      "highly_incomplete_missing_pct_range": "[50.0, 100.0)",
+      "completely_missing_pct": 100.0
+    },
+    "mean_farmer_price_series_counts": {
+      "complete_target_observations": 141,
+      "partially_missing_target_observations": 22,
+      "highly_incomplete_target_observations": 3,
+      "completely_missing_target_observations": 2
+    },
+    "retail_price_series_counts": {
+      "complete_target_observations": 168,
+      "partially_missing_target_observations": 0,
+      "highly_incomplete_target_observations": 0,
+      "completely_missing_target_observations": 0
+    },
+    "structurally_continuous_and_both_targets_complete_count": 141,
+    "note": "Classifications are strictly diagnostic indicators of observed target and panel availability. They do not automatically exclude any series or establish suitability for forecasting without stationarity, regime, and error evaluation."
+  },
+  "methodological_assumptions": [
+    "Observed (vegetable_type, retail_market) series are evaluated as observed in the dataset without assuming every theoretical Cartesian market-vegetable pair must exist.",
+    "Structural panel completeness (presence of weekly rows) is strictly distinguished from target-variable availability within present rows (non-null mean_farmer_price or retail_price).",
+    "Farmer prices (mean_farmer_price) and retail prices (retail_price) are analyzed independently without cross-imputation or modification.",
+    "Longest consecutive missing target runs are computed over sorted weekly observations only when a series has zero duplicate periods and zero internal structural gaps.",
+    "Expected weekly periods follow the dataset's 52-week-per-year (w1..w52) sequential convention validated in Temporal Analysis Increment 1."
+  ],
+  "validation_results": {
+    "status": "passed",
+    "panel_identifiers_valid": true,
+    "targets_numeric_finite_valid": true,
+    "duplicate_panel_keys_found": 0
+  }
+}

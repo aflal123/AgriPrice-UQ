@@ -1,0 +1,169 @@
+vegetable_type,retail_market,total_observations,available_observations,missing_observations,missing_percentage,availability_percentage,first_observed_period,last_observed_period,longest_consecutive_missing_observations,longest_missing_measurable,is_completely_missing,is_partially_observed,eligibility_category
+ASH PLANTAINS,Anuradhapura,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+ASH PLANTAINS,Badulla,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+ASH PLANTAINS,Colombo,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+ASH PLANTAINS,Dambulla,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+ASH PLANTAINS,Embilipitiya,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+ASH PLANTAINS,Hambanthota,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+ASH PLANTAINS,Kaluthara,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+ASH PLANTAINS,Kandy,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+ASH PLANTAINS,Kurunegala,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+ASH PLANTAINS,Mathara,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+ASH PLANTAINS,Meegoda,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+ASH PLANTAINS,Nuwaraeliya,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+ASH PLANTAINS,Puttalam,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+ASH PLANTAINS,Thambuththegama,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+BEETROOT,Anuradhapura,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+BEETROOT,Badulla,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+BEETROOT,Colombo,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+BEETROOT,Dambulla,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+BEETROOT,Embilipitiya,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+BEETROOT,Hambanthota,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+BEETROOT,Kaluthara,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+BEETROOT,Kandy,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+BEETROOT,Kurunegala,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+BEETROOT,Mathara,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+BEETROOT,Meegoda,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+BEETROOT,Nuwaraeliya,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+BEETROOT,Puttalam,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+BEETROOT,Thambuththegama,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+BRINJALS,Anuradhapura,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+BRINJALS,Badulla,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+BRINJALS,Colombo,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+BRINJALS,Dambulla,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+BRINJALS,Embilipitiya,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+BRINJALS,Hambanthota,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+BRINJALS,Kaluthara,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+BRINJALS,Kandy,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+BRINJALS,Kurunegala,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+BRINJALS,Mathara,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+BRINJALS,Meegoda,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+BRINJALS,Nuwaraeliya,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+BRINJALS,Puttalam,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+BRINJALS,Thambuththegama,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+CABBAGE,Anuradhapura,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+CABBAGE,Badulla,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+CABBAGE,Colombo,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+CABBAGE,Dambulla,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+CABBAGE,Embilipitiya,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+CABBAGE,Hambanthota,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+CABBAGE,Kaluthara,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+CABBAGE,Kandy,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+CABBAGE,Kurunegala,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+CABBAGE,Mathara,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+CABBAGE,Meegoda,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+CABBAGE,Nuwaraeliya,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+CABBAGE,Puttalam,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+CABBAGE,Thambuththegama,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+CARROT,Anuradhapura,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+CARROT,Badulla,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+CARROT,Colombo,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+CARROT,Dambulla,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+CARROT,Embilipitiya,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+CARROT,Hambanthota,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+CARROT,Kaluthara,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+CARROT,Kandy,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+CARROT,Kurunegala,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+CARROT,Mathara,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+CARROT,Meegoda,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+CARROT,Nuwaraeliya,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+CARROT,Puttalam,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+CARROT,Thambuththegama,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+GREEN BEANS,Anuradhapura,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+GREEN BEANS,Badulla,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+GREEN BEANS,Colombo,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+GREEN BEANS,Dambulla,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+GREEN BEANS,Embilipitiya,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+GREEN BEANS,Hambanthota,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+GREEN BEANS,Kaluthara,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+GREEN BEANS,Kandy,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+GREEN BEANS,Kurunegala,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+GREEN BEANS,Mathara,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+GREEN BEANS,Meegoda,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+GREEN BEANS,Nuwaraeliya,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+GREEN BEANS,Puttalam,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+GREEN BEANS,Thambuththegama,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+GREEN CHILLIES,Anuradhapura,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+GREEN CHILLIES,Badulla,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+GREEN CHILLIES,Colombo,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+GREEN CHILLIES,Dambulla,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+GREEN CHILLIES,Embilipitiya,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+GREEN CHILLIES,Hambanthota,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+GREEN CHILLIES,Kaluthara,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+GREEN CHILLIES,Kandy,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+GREEN CHILLIES,Kurunegala,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+GREEN CHILLIES,Mathara,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+GREEN CHILLIES,Meegoda,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+GREEN CHILLIES,Nuwaraeliya,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+GREEN CHILLIES,Puttalam,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+GREEN CHILLIES,Thambuththegama,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+LADIES FINGERS,Anuradhapura,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+LADIES FINGERS,Badulla,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+LADIES FINGERS,Colombo,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+LADIES FINGERS,Dambulla,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+LADIES FINGERS,Embilipitiya,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+LADIES FINGERS,Hambanthota,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+LADIES FINGERS,Kaluthara,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+LADIES FINGERS,Kandy,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+LADIES FINGERS,Kurunegala,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+LADIES FINGERS,Mathara,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+LADIES FINGERS,Meegoda,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+LADIES FINGERS,Nuwaraeliya,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+LADIES FINGERS,Puttalam,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+LADIES FINGERS,Thambuththegama,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+LEEKS,Anuradhapura,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+LEEKS,Badulla,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+LEEKS,Colombo,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+LEEKS,Dambulla,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+LEEKS,Embilipitiya,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+LEEKS,Hambanthota,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+LEEKS,Kaluthara,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+LEEKS,Kandy,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+LEEKS,Kurunegala,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+LEEKS,Mathara,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+LEEKS,Meegoda,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+LEEKS,Nuwaraeliya,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+LEEKS,Puttalam,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+LEEKS,Thambuththegama,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+PUMPKIN,Anuradhapura,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+PUMPKIN,Badulla,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+PUMPKIN,Colombo,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+PUMPKIN,Dambulla,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+PUMPKIN,Embilipitiya,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+PUMPKIN,Hambanthota,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+PUMPKIN,Kaluthara,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+PUMPKIN,Kandy,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+PUMPKIN,Kurunegala,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+PUMPKIN,Mathara,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+PUMPKIN,Meegoda,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+PUMPKIN,Nuwaraeliya,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+PUMPKIN,Puttalam,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+PUMPKIN,Thambuththegama,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+SNAKE GOURD,Anuradhapura,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+SNAKE GOURD,Badulla,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+SNAKE GOURD,Colombo,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+SNAKE GOURD,Dambulla,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+SNAKE GOURD,Embilipitiya,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+SNAKE GOURD,Hambanthota,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+SNAKE GOURD,Kaluthara,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+SNAKE GOURD,Kandy,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+SNAKE GOURD,Kurunegala,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+SNAKE GOURD,Mathara,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+SNAKE GOURD,Meegoda,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+SNAKE GOURD,Nuwaraeliya,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+SNAKE GOURD,Puttalam,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+SNAKE GOURD,Thambuththegama,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+TOMATOES,Anuradhapura,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+TOMATOES,Badulla,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+TOMATOES,Colombo,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+TOMATOES,Dambulla,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+TOMATOES,Embilipitiya,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+TOMATOES,Hambanthota,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+TOMATOES,Kaluthara,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+TOMATOES,Kandy,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+TOMATOES,Kurunegala,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+TOMATOES,Mathara,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+TOMATOES,Meegoda,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+TOMATOES,Nuwaraeliya,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+TOMATOES,Puttalam,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
+TOMATOES,Thambuththegama,364,364,0,0.0,100.0,2013-W01,2019-W52,0,True,False,False,complete_target_observations
