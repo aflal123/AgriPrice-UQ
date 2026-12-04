@@ -22,10 +22,6 @@ env/
 .env.*
 !.env.example
 
-# Raw datasets - do not upload original data by default
-data/raw/*
-!data/raw/.gitkeep
-
 # Generated temporary files
 *.log
 .ipynb_checkpoints/

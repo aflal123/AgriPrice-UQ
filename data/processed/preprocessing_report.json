@@ -1,0 +1,612 @@
+{
+  "preprocessing_version": "0.1.0",
+  "generated_at_utc": "2026-12-04T06:07:05.806539+00:00",
+  "source": {
+    "filename": "sri-lanka-weekly-vegetable-retail-farmer-price-dataset.csv",
+    "sha256_before": "bf41410af704319d87edd0f06528337a0ae6ea7e6e9bc4848be4840109679578",
+    "raw_dimensions": {
+      "num_rows": 61152,
+      "num_columns": 16
+    },
+    "sha256_after": "bf41410af704319d87edd0f06528337a0ae6ea7e6e9bc4848be4840109679578",
+    "source_unmodified": true
+  },
+  "cleaning": {
+    "dropped_empty_columns": [
+      "Unnamed: 15"
+    ],
+    "categorical_whitespace_fixes": {
+      "retail_market": 0,
+      "vegetable_type": 0,
+      "vegetable_zone": 0,
+      "seasonality": 0
+    },
+    "duplicate_panel_keys": {
+      "key_columns": [
+        "Year_Week",
+        "retail_market",
+        "vegetable_type"
+      ],
+      "duplicate_panel_key_count": 0,
+      "duplicate_panel_key_percentage": 0.0,
+      "sample_duplicate_keys": []
+    },
+    "temporal_validation": {
+      "min_year": 2013,
+      "max_year": 2019,
+      "min_week_number": 1,
+      "max_week_number": 52,
+      "unique_year_weeks": 364,
+      "min_week_start_date": "2012-12-31",
+      "max_week_start_date": "2019-12-23",
+      "invalid_or_inconsistent_rows": 0
+    },
+    "numerical_plausibility_flags": {
+      "non_positive_mean_farmer_price_count": 0,
+      "non_positive_retail_price_count": 0,
+      "farmer_exceeds_retail_price_count": 252,
+      "farmer_equals_retail_price_count": 7,
+      "negative_rain_sum_count": 0,
+      "negative_no_of_holidays_count": 0,
+      "non_positive_diesel_price_count": 0,
+      "non_positive_usd_exchange_rate_count": 0
+    }
+  },
+  "missingness_analysis": {
+    "by_column": {
+      "Year_Week": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "year": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "week": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "retail_market": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "code": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "vegetable_type": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "no_of_holidays": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "vegetable_zone": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "seasonality": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "lanka_auto_diesel_price": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "mean_apparent_temperature": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "rain_sum": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "usd_exchange_rate": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "mean_farmer_price": {
+        "count": 2357,
+        "percentage": 3.8543
+      },
+      "retail_price": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "week_number": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "year_week": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "week_start_date": {
+        "count": 0,
+        "percentage": 0.0
+      }
+    },
+    "target_column": "mean_farmer_price",
+    "target_missing_count": 2357,
+    "target_missing_percentage": 3.8543,
+    "by_vegetable_type": {
+      "TOMATOES": 1554,
+      "GREEN BEANS": 510,
+      "ASH PLANTAINS": 198,
+      "LADIES FINGERS": 62,
+      "SNAKE GOURD": 21,
+      "GREEN CHILLIES": 12
+    },
+    "by_retail_market": {
+      "Anuradhapura": 472,
+      "Thambuththegama": 472,
+      "Puttalam": 426,
+      "Embilipitiya": 262,
+      "Hambanthota": 262,
+      "Nuwaraeliya": 106,
+      "Badulla": 51,
+      "Colombo": 51,
+      "Dambulla": 51,
+      "Kaluthara": 51,
+      "Kandy": 51,
+      "Mathara": 51,
+      "Meegoda": 51
+    },
+    "by_year": {
+      "2013": 722,
+      "2015": 562,
+      "2014": 332,
+      "2016": 260,
+      "2019": 178,
+      "2017": 162,
+      "2018": 141
+    },
+    "by_week": {
+      "36": 67,
+      "35": 67,
+      "42": 59,
+      "27": 56,
+      "28": 56,
+      "29": 56,
+      "30": 56,
+      "31": 56,
+      "32": 56,
+      "33": 56,
+      "34": 56,
+      "37": 56,
+      "38": 56,
+      "39": 56,
+      "40": 56,
+      "41": 56,
+      "26": 56,
+      "43": 51,
+      "44": 51,
+      "45": 48,
+      "46": 48,
+      "24": 47,
+      "2": 45,
+      "1": 45,
+      "23": 45,
+      "22": 45,
+      "21": 45,
+      "25": 44,
+      "50": 42,
+      "49": 42,
+      "48": 42,
+      "47": 42,
+      "9": 40,
+      "10": 40,
+      "11": 39,
+      "14": 37,
+      "12": 37,
+      "15": 37,
+      "13": 37,
+      "17": 35,
+      "8": 35,
+      "20": 35,
+      "19": 35,
+      "18": 35,
+      "16": 34,
+      "3": 34,
+      "5": 32,
+      "4": 32,
+      "6": 32,
+      "7": 32,
+      "51": 31,
+      "52": 29
+    },
+    "fully_missing_series_count": 2,
+    "fully_missing_series": [
+      {
+        "retail_market": "Anuradhapura",
+        "vegetable_type": "TOMATOES",
+        "total_rows": 364,
+        "missing_rows": 364
+      },
+      {
+        "retail_market": "Thambuththegama",
+        "vegetable_type": "TOMATOES",
+        "total_rows": 364,
+        "missing_rows": 364
+      }
+    ],
+    "partially_missing_series_count": 25,
+    "partially_missing_series": [
+      {
+        "retail_market": "Puttalam",
+        "vegetable_type": "TOMATOES",
+        "total_rows": 364,
+        "missing_rows": 349,
+        "missing_percentage": 95.8791
+      },
+      {
+        "retail_market": "Embilipitiya",
+        "vegetable_type": "TOMATOES",
+        "total_rows": 364,
+        "missing_rows": 211,
+        "missing_percentage": 57.967
+      },
+      {
+        "retail_market": "Hambanthota",
+        "vegetable_type": "TOMATOES",
+        "total_rows": 364,
+        "missing_rows": 211,
+        "missing_percentage": 57.967
+      },
+      {
+        "retail_market": "Anuradhapura",
+        "vegetable_type": "ASH PLANTAINS",
+        "total_rows": 364,
+        "missing_rows": 66,
+        "missing_percentage": 18.1319
+      },
+      {
+        "retail_market": "Thambuththegama",
+        "vegetable_type": "ASH PLANTAINS",
+        "total_rows": 364,
+        "missing_rows": 66,
+        "missing_percentage": 18.1319
+      },
+      {
+        "retail_market": "Puttalam",
+        "vegetable_type": "ASH PLANTAINS",
+        "total_rows": 364,
+        "missing_rows": 66,
+        "missing_percentage": 18.1319
+      },
+      {
+        "retail_market": "Nuwaraeliya",
+        "vegetable_type": "TOMATOES",
+        "total_rows": 364,
+        "missing_rows": 55,
+        "missing_percentage": 15.1099
+      },
+      {
+        "retail_market": "Kaluthara",
+        "vegetable_type": "GREEN BEANS",
+        "total_rows": 364,
+        "missing_rows": 51,
+        "missing_percentage": 14.011
+      },
+      {
+        "retail_market": "Nuwaraeliya",
+        "vegetable_type": "GREEN BEANS",
+        "total_rows": 364,
+        "missing_rows": 51,
+        "missing_percentage": 14.011
+      },
+      {
+        "retail_market": "Meegoda",
+        "vegetable_type": "GREEN BEANS",
+        "total_rows": 364,
+        "missing_rows": 51,
+        "missing_percentage": 14.011
+      },
+      {
+        "retail_market": "Mathara",
+        "vegetable_type": "GREEN BEANS",
+        "total_rows": 364,
+        "missing_rows": 51,
+        "missing_percentage": 14.011
+      },
+      {
+        "retail_market": "Kandy",
+        "vegetable_type": "GREEN BEANS",
+        "total_rows": 364,
+        "missing_rows": 51,
+        "missing_percentage": 14.011
+      },
+      {
+        "retail_market": "Hambanthota",
+        "vegetable_type": "GREEN BEANS",
+        "total_rows": 364,
+        "missing_rows": 51,
+        "missing_percentage": 14.011
+      },
+      {
+        "retail_market": "Embilipitiya",
+        "vegetable_type": "GREEN BEANS",
+        "total_rows": 364,
+        "missing_rows": 51,
+        "missing_percentage": 14.011
+      },
+      {
+        "retail_market": "Dambulla",
+        "vegetable_type": "GREEN BEANS",
+        "total_rows": 364,
+        "missing_rows": 51,
+        "missing_percentage": 14.011
+      },
+      {
+        "retail_market": "Colombo",
+        "vegetable_type": "GREEN BEANS",
+        "total_rows": 364,
+        "missing_rows": 51,
+        "missing_percentage": 14.011
+      },
+      {
+        "retail_market": "Badulla",
+        "vegetable_type": "GREEN BEANS",
+        "total_rows": 364,
+        "missing_rows": 51,
+        "missing_percentage": 14.011
+      },
+      {
+        "retail_market": "Anuradhapura",
+        "vegetable_type": "LADIES FINGERS",
+        "total_rows": 364,
+        "missing_rows": 31,
+        "missing_percentage": 8.5165
+      },
+      {
+        "retail_market": "Thambuththegama",
+        "vegetable_type": "LADIES FINGERS",
+        "total_rows": 364,
+        "missing_rows": 31,
+        "missing_percentage": 8.5165
+      },
+      {
+        "retail_market": "Puttalam",
+        "vegetable_type": "SNAKE GOURD",
+        "total_rows": 364,
+        "missing_rows": 7,
+        "missing_percentage": 1.9231
+      },
+      {
+        "retail_market": "Anuradhapura",
+        "vegetable_type": "SNAKE GOURD",
+        "total_rows": 364,
+        "missing_rows": 7,
+        "missing_percentage": 1.9231
+      },
+      {
+        "retail_market": "Thambuththegama",
+        "vegetable_type": "SNAKE GOURD",
+        "total_rows": 364,
+        "missing_rows": 7,
+        "missing_percentage": 1.9231
+      },
+      {
+        "retail_market": "Anuradhapura",
+        "vegetable_type": "GREEN CHILLIES",
+        "total_rows": 364,
+        "missing_rows": 4,
+        "missing_percentage": 1.0989
+      },
+      {
+        "retail_market": "Puttalam",
+        "vegetable_type": "GREEN CHILLIES",
+        "total_rows": 364,
+        "missing_rows": 4,
+        "missing_percentage": 1.0989
+      },
+      {
+        "retail_market": "Thambuththegama",
+        "vegetable_type": "GREEN CHILLIES",
+        "total_rows": 364,
+        "missing_rows": 4,
+        "missing_percentage": 1.0989
+      }
+    ]
+  },
+  "missing_value_handling": {
+    "target_column": "mean_farmer_price",
+    "imputed_indicator_column": "mean_farmer_price_is_imputed",
+    "method": "preserve",
+    "max_ffill_gap": null,
+    "missing_before": 2357,
+    "missing_after": 2357,
+    "num_imputed": 0,
+    "num_excluded": 0,
+    "justification": "Conservative default: preserves original missingness without imputation because missingness is systematic (e.g., series with 100% missing farmer prices) and avoids introducing synthetic bias or data leakage prior to train/validation splitting.",
+    "affected_observations": {
+      "by_vegetable_type": {
+        "TOMATOES": 1554,
+        "GREEN BEANS": 510,
+        "ASH PLANTAINS": 198,
+        "LADIES FINGERS": 62,
+        "SNAKE GOURD": 21,
+        "GREEN CHILLIES": 12
+      },
+      "by_retail_market": {
+        "Anuradhapura": 472,
+        "Thambuththegama": 472,
+        "Puttalam": 426,
+        "Embilipitiya": 262,
+        "Hambanthota": 262,
+        "Nuwaraeliya": 106,
+        "Badulla": 51,
+        "Colombo": 51,
+        "Dambulla": 51,
+        "Kaluthara": 51,
+        "Kandy": 51,
+        "Mathara": 51,
+        "Meegoda": 51
+      }
+    }
+  },
+  "validation": {
+    "status": "passed",
+    "rows_before_processing": 61152,
+    "rows_after_processing": 61152,
+    "columns_after_processing": 19,
+    "duplicate_panel_keys_after_processing": 0,
+    "missing_counts_after_processing": {
+      "Year_Week": 0,
+      "year": 0,
+      "week": 0,
+      "retail_market": 0,
+      "code": 0,
+      "vegetable_type": 0,
+      "no_of_holidays": 0,
+      "vegetable_zone": 0,
+      "seasonality": 0,
+      "lanka_auto_diesel_price": 0,
+      "mean_apparent_temperature": 0,
+      "rain_sum": 0,
+      "usd_exchange_rate": 0,
+      "mean_farmer_price": 2357,
+      "retail_price": 0,
+      "week_number": 0,
+      "year_week": 0,
+      "week_start_date": 0,
+      "mean_farmer_price_is_imputed": 0
+    },
+    "dtypes_after_processing": {
+      "Year_Week": "string",
+      "year": "int64",
+      "week": "string",
+      "retail_market": "string",
+      "code": "int64",
+      "vegetable_type": "string",
+      "no_of_holidays": "int64",
+      "vegetable_zone": "string",
+      "seasonality": "string",
+      "lanka_auto_diesel_price": "float64",
+      "mean_apparent_temperature": "float64",
+      "rain_sum": "float64",
+      "usd_exchange_rate": "float64",
+      "mean_farmer_price": "float64",
+      "retail_price": "float64",
+      "week_number": "int64",
+      "year_week": "string",
+      "week_start_date": "string",
+      "mean_farmer_price_is_imputed": "bool"
+    },
+    "price_summary_after_processing": {
+      "mean_farmer_price": {
+        "count": 58795,
+        "min": 5.8,
+        "max": 834.5
+      },
+      "retail_price": {
+        "count": 61152,
+        "min": 22.5,
+        "max": 1400.0
+      }
+    }
+  },
+  "processing_log": [
+    {
+      "step_order": 1,
+      "stage": "ingestion",
+      "action": "validate_raw_input",
+      "details": "Loaded raw dataset 'sri-lanka-weekly-vegetable-retail-farmer-price-dataset.csv'.",
+      "rows_before": 61152,
+      "rows_after": 61152,
+      "columns_before": 16,
+      "columns_after": 16
+    },
+    {
+      "step_order": 2,
+      "stage": "cleaning",
+      "action": "drop_empty_unnamed_columns",
+      "details": "Removed completely empty column(s) ['Unnamed: 15'] (100% missing).",
+      "rows_before": 61152,
+      "rows_after": 61152,
+      "columns_before": 16,
+      "columns_after": 15
+    },
+    {
+      "step_order": 3,
+      "stage": "transformation",
+      "action": "standardize_categorical_columns",
+      "details": "Trimmed/normalized whitespace across ['retail_market', 'vegetable_type', 'vegetable_zone', 'seasonality']; values modified=0.",
+      "rows_before": 61152,
+      "rows_after": 61152,
+      "columns_before": 15,
+      "columns_after": 15
+    },
+    {
+      "step_order": 4,
+      "stage": "transformation",
+      "action": "enforce_numerical_dtypes",
+      "details": "Validated int64 columns ['year', 'code', 'no_of_holidays'] and float64 columns ['lanka_auto_diesel_price', 'mean_apparent_temperature', 'rain_sum', 'usd_exchange_rate', 'mean_farmer_price', 'retail_price'].",
+      "rows_before": 61152,
+      "rows_after": 61152,
+      "columns_before": 15,
+      "columns_after": 15
+    },
+    {
+      "step_order": 5,
+      "stage": "validation_and_transformation",
+      "action": "validate_and_derive_temporal_columns",
+      "details": "Validated year, week, and Year_Week consistency; added week_number, year_week, and week_start_date.",
+      "rows_before": 61152,
+      "rows_after": 61152,
+      "columns_before": 15,
+      "columns_after": 18
+    },
+    {
+      "step_order": 6,
+      "stage": "validation",
+      "action": "detect_duplicate_panel_keys",
+      "details": "Checked uniqueness of panel key ['Year_Week', 'retail_market', 'vegetable_type']: 0 duplicate key row(s) found.",
+      "rows_before": 61152,
+      "rows_after": 61152,
+      "columns_before": 18,
+      "columns_after": 18
+    },
+    {
+      "step_order": 7,
+      "stage": "validation",
+      "action": "inspect_numerical_plausibility",
+      "details": "Checked price and covariate plausibility without removing rows: non_positive_farmer=0, non_positive_retail=0, farmer_gt_retail=252.",
+      "rows_before": 61152,
+      "rows_after": 61152,
+      "columns_before": 18,
+      "columns_after": 18
+    },
+    {
+      "step_order": 8,
+      "stage": "transformation",
+      "action": "sort_panel_chronologically",
+      "details": "Sorted dataset deterministically by ['vegetable_type', 'retail_market', 'year', 'week_number'].",
+      "rows_before": 61152,
+      "rows_after": 61152,
+      "columns_before": 18,
+      "columns_after": 18
+    },
+    {
+      "step_order": 9,
+      "stage": "missing_value_handling",
+      "action": "apply_missing_strategy_preserve",
+      "details": "Strategy='preserve' on 'mean_farmer_price': missing_before=2357, missing_after=2357, imputed=0, excluded=0.",
+      "rows_before": 61152,
+      "rows_after": 61152,
+      "columns_before": 18,
+      "columns_after": 19
+    },
+    {
+      "step_order": 10,
+      "stage": "post_validation",
+      "action": "validate_processed_dataframe",
+      "details": "All post-processing validation checks passed (rows=61152, cols=19).",
+      "rows_before": 61152,
+      "rows_after": 61152,
+      "columns_before": 19,
+      "columns_after": 19
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+step_order,stage,action,details,rows_before,rows_after,columns_before,columns_after
+1,ingestion,validate_raw_input,Loaded raw dataset 'sri-lanka-weekly-vegetable-retail-farmer-price-dataset.csv'.,61152,61152,16,16
+2,cleaning,drop_empty_unnamed_columns,Removed completely empty column(s) ['Unnamed: 15'] (100% missing).,61152,61152,16,15
+3,transformation,standardize_categorical_columns,"Trimmed/normalized whitespace across ['retail_market', 'vegetable_type', 'vegetable_zone', 'seasonality']; values modified=0.",61152,61152,15,15
+4,transformation,enforce_numerical_dtypes,"Validated int64 columns ['year', 'code', 'no_of_holidays'] and float64 columns ['lanka_auto_diesel_price', 'mean_apparent_temperature', 'rain_sum', 'usd_exchange_rate', 'mean_farmer_price', 'retail_price'].",61152,61152,15,15
+5,validation_and_transformation,validate_and_derive_temporal_columns,"Validated year, week, and Year_Week consistency; added week_number, year_week, and week_start_date.",61152,61152,15,18
+6,validation,detect_duplicate_panel_keys,"Checked uniqueness of panel key ['Year_Week', 'retail_market', 'vegetable_type']: 0 duplicate key row(s) found.",61152,61152,18,18
+7,validation,inspect_numerical_plausibility,"Checked price and covariate plausibility without removing rows: non_positive_farmer=0, non_positive_retail=0, farmer_gt_retail=252.",61152,61152,18,18
+8,transformation,sort_panel_chronologically,"Sorted dataset deterministically by ['vegetable_type', 'retail_market', 'year', 'week_number'].",61152,61152,18,18
+9,missing_value_handling,apply_missing_strategy_preserve,"Strategy='preserve' on 'mean_farmer_price': missing_before=2357, missing_after=2357, imputed=0, excluded=0.",61152,61152,18,19
+10,post_validation,validate_processed_dataframe,"All post-processing validation checks passed (rows=61152, cols=19).",61152,61152,19,19

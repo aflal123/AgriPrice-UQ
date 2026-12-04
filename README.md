@@ -56,3 +56,19 @@ Optional flags:
 ```bash
 pytest
 ```
+
+## Milestone 3: Data Preprocessing Pipeline
+
+The reusable preprocessing module (`src/agriprice_uq/data/preprocessing.py`) and CLI script (`experiments/run_preprocessing.py`) validate, clean, and structure the raw dataset without modifying `data/raw/`.
+
+```bash
+python experiments/run_preprocessing.py \
+  --input data/raw/sri-lanka-weekly-vegetable-retail-farmer-price-dataset.csv \
+  --output-dir data/processed \
+  --missing-strategy preserve
+```
+
+Generated artefacts under `data/processed/`:
+- `agricultural_prices_cleaned.csv` — cleaned and chronologically sorted panel (`61,152` rows × `19` columns)
+- `preprocessing_report.json` — full validation, missingness analysis, plausibility flags, and checksums
+- `preprocessing_log.csv` — step-by-step transformation log
