@@ -15,6 +15,7 @@ from agriprice_uq.data import (
     EmptyDatasetError,
     InvalidDatasetError,
     PREPROCESSING_VERSION,
+    apply_missing_value_strategy,
     compute_file_sha256,
     preprocess_dataframe,
     run_preprocessing_pipeline,
@@ -151,6 +152,13 @@ def test_duplicate_panel_keys_and_invalid_dates_raise_errors(tmp_path: Path) -> 
     with pytest.raises(InvalidDatasetError, match="duplicate panel keys"):
         preprocess_dataframe(dup_df)
 
+    # Duplicate panel key via case difference ("2013-w1" vs "2013-W1")
+    dup_case_df = base_df.copy()
+    dup_case_df.loc[0, "Year_Week"] = "2013-W1"
+    dup_case_df.loc[0, "week"] = "W1"
+    with pytest.raises(InvalidDatasetError, match="duplicate panel keys"):
+        preprocess_dataframe(dup_case_df)
+
     # Inconsistent Year_Week vs (year, week)
     bad_yw_df = base_df.copy()
     bad_yw_df.loc[0, "Year_Week"] = "2014-w10"
@@ -198,6 +206,34 @@ def test_dtype_and_invalid_input_validation(tmp_path: Path) -> None:
 
     with pytest.raises(InvalidDatasetError, match="max_ffill_gap"):
         preprocess_dataframe(base_df, missing_strategy="group_ffill", max_ffill_gap=0)
+
+    # Empty/whitespace-only or missing categorical key must fail explicitly
+    empty_cat_df = base_df.copy()
+    empty_cat_df.loc[0, "retail_market"] = "   "
+    with pytest.raises(InvalidDatasetError, match="empty/whitespace-only"):
+        preprocess_dataframe(empty_cat_df)
+
+    missing_cat_df = base_df.copy()
+    missing_cat_df.loc[0, "vegetable_type"] = None
+    with pytest.raises(InvalidDatasetError, match="missing values"):
+        preprocess_dataframe(missing_cat_df)
+
+    # Standalone group_ffill on an unsorted DataFrame must still avoid future leakage
+    unsorted_df = pd.DataFrame(
+        {
+            "vegetable_type": ["TOMATOES", "TOMATOES", "TOMATOES"],
+            "retail_market": ["Colombo", "Colombo", "Colombo"],
+            "year": [2013, 2013, 2013],
+            "week_number": [3, 1, 2],
+            "mean_farmer_price": [float("nan"), float("nan"), 80.0],
+        }
+    )
+    ffill_standalone, _ = apply_missing_value_strategy(
+        unsorted_df, strategy="group_ffill"
+    )
+    # Row at week 3 gets 80.0 from week 2; row at week 1 stays NaN (never backfilled from week 2).
+    assert ffill_standalone.loc[0, "mean_farmer_price"] == pytest.approx(80.0)
+    assert pd.isna(ffill_standalone.loc[1, "mean_farmer_price"])
 
     # Empty DataFrame and missing CSV
     with pytest.raises(InvalidDatasetError, match="empty DataFrame"):

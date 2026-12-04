@@ -1,6 +1,6 @@
 {
   "preprocessing_version": "0.1.0",
-  "generated_at_utc": "2026-12-04T06:07:05.806539+00:00",
+  "generated_at_utc": "2026-12-04T06:32:40.617939+00:00",
   "source": {
     "filename": "sri-lanka-weekly-vegetable-retail-farmer-price-dataset.csv",
     "sha256_before": "bf41410af704319d87edd0f06528337a0ae6ea7e6e9bc4848be4840109679578",
@@ -23,7 +23,7 @@
     },
     "duplicate_panel_keys": {
       "key_columns": [
-        "Year_Week",
+        "year_week",
         "retail_market",
         "vegetable_type"
       ],
@@ -39,6 +39,11 @@
       "unique_year_weeks": 364,
       "min_week_start_date": "2012-12-31",
       "max_week_start_date": "2019-12-23",
+      "week_start_date_step_days_counts": {
+        "7": 362,
+        "14": 1
+      },
+      "calendar_proxy_note": "week_start_date is derived as the ISO-8601 Monday for (year, week_number). Because ISO years such as 2015 contain 53 weeks while the raw dataset encodes weeks w1..w52 per year, year boundaries after 53-week ISO years exhibit a 14-day step in week_start_date.",
       "invalid_or_inconsistent_rows": 0
     },
     "numerical_plausibility_flags": {
@@ -562,7 +567,7 @@
       "step_order": 6,
       "stage": "validation",
       "action": "detect_duplicate_panel_keys",
-      "details": "Checked uniqueness of panel key ['Year_Week', 'retail_market', 'vegetable_type']: 0 duplicate key row(s) found.",
+      "details": "Checked uniqueness of panel key ['year_week', 'retail_market', 'vegetable_type']: 0 duplicate key row(s) found.",
       "rows_before": 61152,
       "rows_after": 61152,
       "columns_before": 18,

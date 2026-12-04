@@ -18,7 +18,7 @@ Implemented capabilities:
 
 ## Real-Data Audit Evidence
 
-An initial structural audit (`Dataset Audit v0.1`) has been executed on the public Sri Lankan vegetable price dataset (`teamSynapse/sri-lanka-weekly-vegetable-retail-farmer-price-dataset` on Hugging Face). Per repository data-management rules, raw dataset files in `data/raw/` are excluded from version control via `.gitignore`, while the generated audit artefacts are preserved under `results/audits/`:
+An initial structural audit (`Dataset Audit v0.1`) has been executed on the public Sri Lankan vegetable price dataset (`teamSynapse/sri-lanka-weekly-vegetable-retail-farmer-price-dataset` on Hugging Face, stored under `data/raw/`), with generated audit artefacts saved under `results/audits/`:
 
 - `results/audits/dataset_audit.json` — machine-readable JSON audit report (`61,152` rows × `16` columns, `0` duplicate rows)
 - `results/audits/dataset_summary.md` — structured summary of schema, missingness, numerical statistics, provenance, and limitations
@@ -37,7 +37,7 @@ pip install -e ".[dev]"
 
 ## Running the Dataset Audit
 
-Place the dataset CSV in `data/raw/` (ignored by git) and run:
+Using the dataset CSV in `data/raw/`:
 
 ```bash
 python experiments/run_dataset_audit.py \
@@ -70,5 +70,10 @@ python experiments/run_preprocessing.py \
 
 Generated artefacts under `data/processed/`:
 - `agricultural_prices_cleaned.csv` — cleaned and chronologically sorted panel (`61,152` rows × `19` columns)
-- `preprocessing_report.json` — full validation, missingness analysis, plausibility flags, and checksums
+- `preprocessing_report.json` — full validation, missingness analysis, temporal step diagnostics, plausibility flags, and raw SHA-256 checksums
 - `preprocessing_log.csv` — step-by-step transformation log
+
+Key preprocessing decisions & caveats:
+- Default missing-value strategy is `preserve` (no imputation), retaining all `2,357` missing `mean_farmer_price` entries because missingness is systematic (including two 100%-missing series: `Anuradhapura`–`TOMATOES` and `Thambuththegama`–`TOMATOES`) and avoiding future-to-past data leakage.
+- `week_start_date` is derived as the ISO-8601 Monday for `(year, week_number)`, which exhibits a 14-day step between `2015-w52` (`2015-12-21`) and `2016-w1` (`2016-01-04`) because ISO year 2015 has 53 weeks while the raw CSV encodes `w1`–`w52` per year.
+- `252` observations where `mean_farmer_price > retail_price` are flagged in `preprocessing_report.json` and retained without modification for domain investigation.

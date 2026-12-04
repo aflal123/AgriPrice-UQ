@@ -62,7 +62,8 @@ CATEGORICAL_COLUMNS: tuple[str, ...] = (
     "vegetable_zone",
     "seasonality",
 )
-PANEL_KEY_COLUMNS: tuple[str, ...] = ("Year_Week", "retail_market", "vegetable_type")
+PANEL_KEY_COLUMNS: tuple[str, ...] = ("year_week", "retail_market", "vegetable_type")
+RAW_PANEL_KEY_COLUMNS: tuple[str, ...] = ("Year_Week", "retail_market", "vegetable_type")
 WEEK_PATTERN = re.compile(r"^[wW]([1-9]|[1-4][0-9]|5[0-3])$")
 YEAR_WEEK_PATTERN = re.compile(r"^(\d{4})-[wW]([1-9]|[1-4][0-9]|5[0-3])$")
 
@@ -210,17 +211,22 @@ def standardize_categorical_columns(
         if col not in out_df.columns:
             continue
         series = out_df[col]
-        non_null_mask = series.notna()
+        if series.isna().any():
+            raise InvalidDatasetError(
+                f"Categorical column '{col}' contains missing values."
+            )
         cleaned = (
-            series[non_null_mask]
-            .astype(str)
+            series.astype(str)
             .str.strip()
             .str.replace(r"\s+", " ", regex=True)
         )
-        changed = int((series[non_null_mask].astype(str) != cleaned).sum())
+        if (cleaned == "").any():
+            raise InvalidDatasetError(
+                f"Categorical column '{col}' contains empty/whitespace-only values."
+            )
+        changed = int((series.astype(str) != cleaned).sum())
         modified_counts[col] = changed
-        out_df.loc[non_null_mask, col] = cleaned
-        out_df[col] = out_df[col].astype("string")
+        out_df[col] = cleaned.astype("string")
 
     if logger is not None:
         total_changed = sum(modified_counts.values())
@@ -366,6 +372,15 @@ def validate_and_derive_temporal_columns(
         dtype="string",
     )
 
+    unique_dates = pd.to_datetime(
+        out_df["week_start_date"].drop_duplicates()
+    ).sort_values()
+    step_days = unique_dates.diff().dropna().dt.days.astype(int)
+    step_day_counts = {
+        str(int(days)): int(count)
+        for days, count in step_days.value_counts().sort_index().items()
+    }
+
     temporal_summary = {
         "min_year": int(years.min()),
         "max_year": int(years.max()),
@@ -374,6 +389,13 @@ def validate_and_derive_temporal_columns(
         "unique_year_weeks": int(out_df["year_week"].nunique()),
         "min_week_start_date": str(out_df["week_start_date"].min()),
         "max_week_start_date": str(out_df["week_start_date"].max()),
+        "week_start_date_step_days_counts": step_day_counts,
+        "calendar_proxy_note": (
+            "week_start_date is derived as the ISO-8601 Monday for (year, week_number). "
+            "Because ISO years such as 2015 contain 53 weeks while the raw dataset "
+            "encodes weeks w1..w52 per year, year boundaries after 53-week ISO years "
+            "exhibit a 14-day step in week_start_date."
+        ),
         "invalid_or_inconsistent_rows": 0,
     }
 
@@ -396,22 +418,25 @@ def validate_and_derive_temporal_columns(
 
 def detect_duplicate_panel_keys(
     df: pd.DataFrame,
-    key_columns: tuple[str, ...] = PANEL_KEY_COLUMNS,
+    key_columns: tuple[str, ...] | None = None,
     logger: ProcessingLogger | None = None,
 ) -> dict[str, Any]:
     """Detect duplicate panel keys without silently dropping any observations."""
-    for col in key_columns:
+    resolved_keys = key_columns or (
+        PANEL_KEY_COLUMNS if "year_week" in df.columns else RAW_PANEL_KEY_COLUMNS
+    )
+    for col in resolved_keys:
         if col not in df.columns:
             raise InvalidDatasetError(f"Panel key column '{col}' not found.")
 
-    dup_mask = df.duplicated(subset=list(key_columns), keep="first")
+    dup_mask = df.duplicated(subset=list(resolved_keys), keep="first")
     dup_count = int(dup_mask.sum())
     sample_duplicates = (
-        df.loc[dup_mask, list(key_columns)].head(10).to_dict(orient="records")
+        df.loc[dup_mask, list(resolved_keys)].head(10).to_dict(orient="records")
     )
 
     result = {
-        "key_columns": list(key_columns),
+        "key_columns": list(resolved_keys),
         "duplicate_panel_key_count": dup_count,
         "duplicate_panel_key_percentage": round((dup_count / len(df)) * 100.0, 4),
         "sample_duplicate_keys": sample_duplicates,
@@ -422,7 +447,7 @@ def detect_duplicate_panel_keys(
             stage="validation",
             action="detect_duplicate_panel_keys",
             details=(
-                f"Checked uniqueness of panel key {list(key_columns)}: "
+                f"Checked uniqueness of panel key {list(resolved_keys)}: "
                 f"{dup_count} duplicate key row(s) found."
             ),
             rows_before=df.shape[0],
@@ -640,9 +665,24 @@ def apply_missing_value_strategy(
             "train/validation splitting."
         )
     elif strategy == "group_ffill":
-        filled = out_df.groupby(
-            ["vegetable_type", "retail_market"], sort=False, observed=True
-        )[target_column].ffill(limit=max_ffill_gap)
+        for req_col in ("vegetable_type", "retail_market", "year", "week_number"):
+            if req_col not in out_df.columns:
+                raise InvalidDatasetError(
+                    f"Column '{req_col}' is required for chronological group_ffill."
+                )
+        # Sort chronologically internally before forward-filling so standalone calls
+        # cannot accidentally leak future observations into earlier weeks.
+        ordered = out_df.sort_values(
+            ["vegetable_type", "retail_market", "year", "week_number"],
+            kind="mergesort",
+        )
+        filled = (
+            ordered.groupby(
+                ["vegetable_type", "retail_market"], sort=False, observed=True
+            )[target_column]
+            .ffill(limit=max_ffill_gap)
+            .reindex(out_df.index)
+        )
         imputed_mask = before_missing_mask & filled.notna()
         out_df[target_column] = filled
         out_df[imputed_flag_col] = imputed_mask
