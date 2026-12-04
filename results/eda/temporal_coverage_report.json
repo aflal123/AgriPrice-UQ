@@ -1,0 +1,233 @@
+{
+  "temporal_analysis_version": "0.1.0",
+  "generated_at_utc": "2026-12-04T06:44:24.760007+00:00",
+  "source": {
+    "filename": "agricultural_prices_cleaned.csv",
+    "sha256": "c10d95dc8dabb6092383020ad7ab1a5e675112d1eb7058d4de7d4c338ffbab91",
+    "source_unmodified": true
+  },
+  "dimensions": {
+    "num_rows": 61152,
+    "num_columns": 19
+  },
+  "year_coverage": {
+    "min_year": 2013,
+    "max_year": 2019,
+    "num_years_spanned": 7,
+    "observed_years": [
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019
+    ]
+  },
+  "observed_weekly_period_count": 364,
+  "expected_full_grid_periods_count": 364,
+  "period_coverage_percentage": 100.0,
+  "observations_per_year": {
+    "2013": 8736,
+    "2014": 8736,
+    "2015": 8736,
+    "2016": 8736,
+    "2017": 8736,
+    "2018": 8736,
+    "2019": 8736
+  },
+  "unique_weeks_per_year": {
+    "2013": 52,
+    "2014": 52,
+    "2015": 52,
+    "2016": 52,
+    "2017": 52,
+    "2018": 52,
+    "2019": 52
+  },
+  "observations_per_encoded_week": {
+    "1": 1176,
+    "2": 1176,
+    "3": 1176,
+    "4": 1176,
+    "5": 1176,
+    "6": 1176,
+    "7": 1176,
+    "8": 1176,
+    "9": 1176,
+    "10": 1176,
+    "11": 1176,
+    "12": 1176,
+    "13": 1176,
+    "14": 1176,
+    "15": 1176,
+    "16": 1176,
+    "17": 1176,
+    "18": 1176,
+    "19": 1176,
+    "20": 1176,
+    "21": 1176,
+    "22": 1176,
+    "23": 1176,
+    "24": 1176,
+    "25": 1176,
+    "26": 1176,
+    "27": 1176,
+    "28": 1176,
+    "29": 1176,
+    "30": 1176,
+    "31": 1176,
+    "32": 1176,
+    "33": 1176,
+    "34": 1176,
+    "35": 1176,
+    "36": 1176,
+    "37": 1176,
+    "38": 1176,
+    "39": 1176,
+    "40": 1176,
+    "41": 1176,
+    "42": 1176,
+    "43": 1176,
+    "44": 1176,
+    "45": 1176,
+    "46": 1176,
+    "47": 1176,
+    "48": 1176,
+    "49": 1176,
+    "50": 1176,
+    "51": 1176,
+    "52": 1176
+  },
+  "missing_weekly_periods": {
+    "count": 0,
+    "periods": []
+  },
+  "duplicate_weekly_periods": {
+    "periods_with_multiple_observations_count": 364,
+    "observations_per_period_min": 168,
+    "observations_per_period_max": 168,
+    "within_series_or_unkeyed_duplicate_count": 0,
+    "duplicate_detection_scope": "within_(year_week, retail_market, vegetable_type)",
+    "sample_duplicates": []
+  },
+  "sequential_index_validation": {
+    "formula": "(year - 2013) * 52 + (week_number - 1)",
+    "base_year": 2013,
+    "max_year": 2019,
+    "weeks_per_year": 52,
+    "observed_period_count": 364,
+    "expected_contiguous_period_count": 364,
+    "min_sequential_index": 0,
+    "max_sequential_index": 363,
+    "missing_sequential_indices_count": 0,
+    "missing_sequential_indices": [],
+    "consecutive_step_counts": {
+      "1": 363
+    },
+    "is_strictly_contiguous": true
+  },
+  "year_boundary_transitions": {
+    "count": 6,
+    "transitions": [
+      {
+        "from_year_week": "2013-W52",
+        "to_year_week": "2014-W01",
+        "from_calendar_date": "2013-12-23",
+        "to_calendar_date": "2013-12-30",
+        "sequential_step": 1,
+        "calendar_days_diff": 7,
+        "matches_uniform_7_day_step": true
+      },
+      {
+        "from_year_week": "2014-W52",
+        "to_year_week": "2015-W01",
+        "from_calendar_date": "2014-12-22",
+        "to_calendar_date": "2014-12-29",
+        "sequential_step": 1,
+        "calendar_days_diff": 7,
+        "matches_uniform_7_day_step": true
+      },
+      {
+        "from_year_week": "2015-W52",
+        "to_year_week": "2016-W01",
+        "from_calendar_date": "2015-12-21",
+        "to_calendar_date": "2016-01-04",
+        "sequential_step": 1,
+        "calendar_days_diff": 14,
+        "matches_uniform_7_day_step": false
+      },
+      {
+        "from_year_week": "2016-W52",
+        "to_year_week": "2017-W01",
+        "from_calendar_date": "2016-12-26",
+        "to_calendar_date": "2017-01-02",
+        "sequential_step": 1,
+        "calendar_days_diff": 7,
+        "matches_uniform_7_day_step": true
+      },
+      {
+        "from_year_week": "2017-W52",
+        "to_year_week": "2018-W01",
+        "from_calendar_date": "2017-12-25",
+        "to_calendar_date": "2018-01-01",
+        "sequential_step": 1,
+        "calendar_days_diff": 7,
+        "matches_uniform_7_day_step": true
+      },
+      {
+        "from_year_week": "2018-W52",
+        "to_year_week": "2019-W01",
+        "from_calendar_date": "2018-12-24",
+        "to_calendar_date": "2018-12-31",
+        "sequential_step": 1,
+        "calendar_days_diff": 7,
+        "matches_uniform_7_day_step": true
+      }
+    ],
+    "sequential_gaps_count": 0,
+    "sequential_gaps": []
+  },
+  "calendar_date_intervals": {
+    "calendar_source": "observed_week_start_date",
+    "step_day_counts": {
+      "7": 362,
+      "14": 1
+    },
+    "irregular_calendar_transitions_count": 1,
+    "irregular_calendar_transitions": [
+      {
+        "from_year_week": "2015-W52",
+        "to_year_week": "2016-W01",
+        "from_calendar_date": "2015-12-21",
+        "to_calendar_date": "2016-01-04",
+        "sequential_step": 1,
+        "calendar_days_diff": 14,
+        "explanation": "Sequential encoded index advances by 1 week, whereas derived ISO-8601 calendar Mondays differ by 14 days because the preceding ISO year contains 53 weeks (W53 skipped)."
+      }
+    ]
+  },
+  "validation_status": {
+    "status": "passed",
+    "validated_rows": 61152,
+    "weeks_per_year_convention": 52,
+    "sort_keys": [
+      "vegetable_type",
+      "retail_market",
+      "year",
+      "week_number"
+    ],
+    "reproducible_chronological_sort": true,
+    "input_ordering": {
+      "scope": "within_(vegetable_type, retail_market)_series",
+      "is_chronologically_ordered": true,
+      "out_of_order_transitions": 0
+    }
+  },
+  "research_assumptions_and_limitations": [
+    "Source dataset encodes exactly 52 weekly slots (w1..w52) per year from 2013 to 2019; no observations are fabricated or inserted for ISO-8601 week 53.",
+    "Analytical sequential indexing uses (year - base_year) * 52 + (week_number - 1) so forecasting lags operate on consecutive encoded weekly periods rather than assuming uniform 7-day spacing in derived ISO week_start_date values.",
+    "Derived week_start_date values are ISO-8601 Monday proxy dates and exhibit a 14-day jump across the 2015->2016 boundary (2015-12-21 to 2016-01-04) due to ISO week 2015-W53.",
+    "Increment 1 evaluates temporal coverage and period continuity only; panel completeness across markets/commodities, price missingness, and volatility/regime dynamics are out of scope for this report."
+  ]
+}
