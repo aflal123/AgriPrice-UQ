@@ -9,6 +9,7 @@ description = "Reusable Regime-Aware, Uncertainty-Calibrated and Explainable Fra
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "matplotlib>=3.8",
     "pandas>=2.2,<3.0",
 ]
 
