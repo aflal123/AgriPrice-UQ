@@ -1,0 +1,554 @@
+{
+  "experiment_id": "E1_baseline_forecasting",
+  "generated_at_utc": "2026-12-04T13:39:21.922994+00:00",
+  "source": {
+    "filename": "agricultural_prices_cleaned.csv",
+    "sha256": "c10d95dc8dabb6092383020ad7ab1a5e675112d1eb7058d4de7d4c338ffbab91",
+    "source_unmodified": true
+  },
+  "evaluation_mode": "expanding_window",
+  "seasonal_period": 52,
+  "horizon": 4,
+  "origin_step": 4,
+  "train_range": {
+    "start": 0,
+    "end": 259,
+    "length": 260
+  },
+  "validation_range": {
+    "start": 260,
+    "end": 311,
+    "length": 52
+  },
+  "test_range": {
+    "start": 312,
+    "end": 363,
+    "length": 52
+  },
+  "validation_origins": [
+    {
+      "origin": 259,
+      "targets": [
+        260,
+        261,
+        262,
+        263
+      ]
+    },
+    {
+      "origin": 263,
+      "targets": [
+        264,
+        265,
+        266,
+        267
+      ]
+    },
+    {
+      "origin": 267,
+      "targets": [
+        268,
+        269,
+        270,
+        271
+      ]
+    },
+    {
+      "origin": 271,
+      "targets": [
+        272,
+        273,
+        274,
+        275
+      ]
+    },
+    {
+      "origin": 275,
+      "targets": [
+        276,
+        277,
+        278,
+        279
+      ]
+    },
+    {
+      "origin": 279,
+      "targets": [
+        280,
+        281,
+        282,
+        283
+      ]
+    },
+    {
+      "origin": 283,
+      "targets": [
+        284,
+        285,
+        286,
+        287
+      ]
+    },
+    {
+      "origin": 287,
+      "targets": [
+        288,
+        289,
+        290,
+        291
+      ]
+    },
+    {
+      "origin": 291,
+      "targets": [
+        292,
+        293,
+        294,
+        295
+      ]
+    },
+    {
+      "origin": 295,
+      "targets": [
+        296,
+        297,
+        298,
+        299
+      ]
+    },
+    {
+      "origin": 299,
+      "targets": [
+        300,
+        301,
+        302,
+        303
+      ]
+    },
+    {
+      "origin": 303,
+      "targets": [
+        304,
+        305,
+        306,
+        307
+      ]
+    },
+    {
+      "origin": 307,
+      "targets": [
+        308,
+        309,
+        310,
+        311
+      ]
+    }
+  ],
+  "test_origins": [
+    {
+      "origin": 311,
+      "targets": [
+        312,
+        313,
+        314,
+        315
+      ]
+    },
+    {
+      "origin": 315,
+      "targets": [
+        316,
+        317,
+        318,
+        319
+      ]
+    },
+    {
+      "origin": 319,
+      "targets": [
+        320,
+        321,
+        322,
+        323
+      ]
+    },
+    {
+      "origin": 323,
+      "targets": [
+        324,
+        325,
+        326,
+        327
+      ]
+    },
+    {
+      "origin": 327,
+      "targets": [
+        328,
+        329,
+        330,
+        331
+      ]
+    },
+    {
+      "origin": 331,
+      "targets": [
+        332,
+        333,
+        334,
+        335
+      ]
+    },
+    {
+      "origin": 335,
+      "targets": [
+        336,
+        337,
+        338,
+        339
+      ]
+    },
+    {
+      "origin": 339,
+      "targets": [
+        340,
+        341,
+        342,
+        343
+      ]
+    },
+    {
+      "origin": 343,
+      "targets": [
+        344,
+        345,
+        346,
+        347
+      ]
+    },
+    {
+      "origin": 347,
+      "targets": [
+        348,
+        349,
+        350,
+        351
+      ]
+    },
+    {
+      "origin": 351,
+      "targets": [
+        352,
+        353,
+        354,
+        355
+      ]
+    },
+    {
+      "origin": 355,
+      "targets": [
+        356,
+        357,
+        358,
+        359
+      ]
+    },
+    {
+      "origin": 359,
+      "targets": [
+        360,
+        361,
+        362,
+        363
+      ]
+    }
+  ],
+  "eligibility_by_target": {
+    "retail_price": {
+      "eligible_series_count": 168,
+      "excluded_series_count": 0,
+      "excluded_reason_counts": {}
+    },
+    "mean_farmer_price": {
+      "eligible_series_count": 141,
+      "excluded_series_count": 27,
+      "excluded_reason_counts": {
+        "completely_missing_target": 2,
+        "highly_incomplete_target": 3,
+        "partially_missing_target": 22
+      }
+    }
+  },
+  "excluded_series": [
+    {
+      "target": "mean_farmer_price",
+      "vegetable_type": "ASH PLANTAINS",
+      "retail_market": "Anuradhapura",
+      "total_rows": 364,
+      "expected_rows": 364,
+      "missing_target_count": 66,
+      "missing_target_percentage": 18.1319,
+      "reason": "partially_missing_target"
+    },
+    {
+      "target": "mean_farmer_price",
+      "vegetable_type": "ASH PLANTAINS",
+      "retail_market": "Puttalam",
+      "total_rows": 364,
+      "expected_rows": 364,
+      "missing_target_count": 66,
+      "missing_target_percentage": 18.1319,
+      "reason": "partially_missing_target"
+    },
+    {
+      "target": "mean_farmer_price",
+      "vegetable_type": "ASH PLANTAINS",
+      "retail_market": "Thambuththegama",
+      "total_rows": 364,
+      "expected_rows": 364,
+      "missing_target_count": 66,
+      "missing_target_percentage": 18.1319,
+      "reason": "partially_missing_target"
+    },
+    {
+      "target": "mean_farmer_price",
+      "vegetable_type": "GREEN BEANS",
+      "retail_market": "Badulla",
+      "total_rows": 364,
+      "expected_rows": 364,
+      "missing_target_count": 51,
+      "missing_target_percentage": 14.011,
+      "reason": "partially_missing_target"
+    },
+    {
+      "target": "mean_farmer_price",
+      "vegetable_type": "GREEN BEANS",
+      "retail_market": "Colombo",
+      "total_rows": 364,
+      "expected_rows": 364,
+      "missing_target_count": 51,
+      "missing_target_percentage": 14.011,
+      "reason": "partially_missing_target"
+    },
+    {
+      "target": "mean_farmer_price",
+      "vegetable_type": "GREEN BEANS",
+      "retail_market": "Dambulla",
+      "total_rows": 364,
+      "expected_rows": 364,
+      "missing_target_count": 51,
+      "missing_target_percentage": 14.011,
+      "reason": "partially_missing_target"
+    },
+    {
+      "target": "mean_farmer_price",
+      "vegetable_type": "GREEN BEANS",
+      "retail_market": "Embilipitiya",
+      "total_rows": 364,
+      "expected_rows": 364,
+      "missing_target_count": 51,
+      "missing_target_percentage": 14.011,
+      "reason": "partially_missing_target"
+    },
+    {
+      "target": "mean_farmer_price",
+      "vegetable_type": "GREEN BEANS",
+      "retail_market": "Hambanthota",
+      "total_rows": 364,
+      "expected_rows": 364,
+      "missing_target_count": 51,
+      "missing_target_percentage": 14.011,
+      "reason": "partially_missing_target"
+    },
+    {
+      "target": "mean_farmer_price",
+      "vegetable_type": "GREEN BEANS",
+      "retail_market": "Kaluthara",
+      "total_rows": 364,
+      "expected_rows": 364,
+      "missing_target_count": 51,
+      "missing_target_percentage": 14.011,
+      "reason": "partially_missing_target"
+    },
+    {
+      "target": "mean_farmer_price",
+      "vegetable_type": "GREEN BEANS",
+      "retail_market": "Kandy",
+      "total_rows": 364,
+      "expected_rows": 364,
+      "missing_target_count": 51,
+      "missing_target_percentage": 14.011,
+      "reason": "partially_missing_target"
+    },
+    {
+      "target": "mean_farmer_price",
+      "vegetable_type": "GREEN BEANS",
+      "retail_market": "Mathara",
+      "total_rows": 364,
+      "expected_rows": 364,
+      "missing_target_count": 51,
+      "missing_target_percentage": 14.011,
+      "reason": "partially_missing_target"
+    },
+    {
+      "target": "mean_farmer_price",
+      "vegetable_type": "GREEN BEANS",
+      "retail_market": "Meegoda",
+      "total_rows": 364,
+      "expected_rows": 364,
+      "missing_target_count": 51,
+      "missing_target_percentage": 14.011,
+      "reason": "partially_missing_target"
+    },
+    {
+      "target": "mean_farmer_price",
+      "vegetable_type": "GREEN BEANS",
+      "retail_market": "Nuwaraeliya",
+      "total_rows": 364,
+      "expected_rows": 364,
+      "missing_target_count": 51,
+      "missing_target_percentage": 14.011,
+      "reason": "partially_missing_target"
+    },
+    {
+      "target": "mean_farmer_price",
+      "vegetable_type": "GREEN CHILLIES",
+      "retail_market": "Anuradhapura",
+      "total_rows": 364,
+      "expected_rows": 364,
+      "missing_target_count": 4,
+      "missing_target_percentage": 1.0989,
+      "reason": "partially_missing_target"
+    },
+    {
+      "target": "mean_farmer_price",
+      "vegetable_type": "GREEN CHILLIES",
+      "retail_market": "Puttalam",
+      "total_rows": 364,
+      "expected_rows": 364,
+      "missing_target_count": 4,
+      "missing_target_percentage": 1.0989,
+      "reason": "partially_missing_target"
+    },
+    {
+      "target": "mean_farmer_price",
+      "vegetable_type": "GREEN CHILLIES",
+      "retail_market": "Thambuththegama",
+      "total_rows": 364,
+      "expected_rows": 364,
+      "missing_target_count": 4,
+      "missing_target_percentage": 1.0989,
+      "reason": "partially_missing_target"
+    },
+    {
+      "target": "mean_farmer_price",
+      "vegetable_type": "LADIES FINGERS",
+      "retail_market": "Anuradhapura",
+      "total_rows": 364,
+      "expected_rows": 364,
+      "missing_target_count": 31,
+      "missing_target_percentage": 8.5165,
+      "reason": "partially_missing_target"
+    },
+    {
+      "target": "mean_farmer_price",
+      "vegetable_type": "LADIES FINGERS",
+      "retail_market": "Thambuththegama",
+      "total_rows": 364,
+      "expected_rows": 364,
+      "missing_target_count": 31,
+      "missing_target_percentage": 8.5165,
+      "reason": "partially_missing_target"
+    },
+    {
+      "target": "mean_farmer_price",
+      "vegetable_type": "SNAKE GOURD",
+      "retail_market": "Anuradhapura",
+      "total_rows": 364,
+      "expected_rows": 364,
+      "missing_target_count": 7,
+      "missing_target_percentage": 1.9231,
+      "reason": "partially_missing_target"
+    },
+    {
+      "target": "mean_farmer_price",
+      "vegetable_type": "SNAKE GOURD",
+      "retail_market": "Puttalam",
+      "total_rows": 364,
+      "expected_rows": 364,
+      "missing_target_count": 7,
+      "missing_target_percentage": 1.9231,
+      "reason": "partially_missing_target"
+    },
+    {
+      "target": "mean_farmer_price",
+      "vegetable_type": "SNAKE GOURD",
+      "retail_market": "Thambuththegama",
+      "total_rows": 364,
+      "expected_rows": 364,
+      "missing_target_count": 7,
+      "missing_target_percentage": 1.9231,
+      "reason": "partially_missing_target"
+    },
+    {
+      "target": "mean_farmer_price",
+      "vegetable_type": "TOMATOES",
+      "retail_market": "Anuradhapura",
+      "total_rows": 364,
+      "expected_rows": 364,
+      "missing_target_count": 364,
+      "missing_target_percentage": 100.0,
+      "reason": "completely_missing_target"
+    },
+    {
+      "target": "mean_farmer_price",
+      "vegetable_type": "TOMATOES",
+      "retail_market": "Embilipitiya",
+      "total_rows": 364,
+      "expected_rows": 364,
+      "missing_target_count": 211,
+      "missing_target_percentage": 57.967,
+      "reason": "highly_incomplete_target"
+    },
+    {
+      "target": "mean_farmer_price",
+      "vegetable_type": "TOMATOES",
+      "retail_market": "Hambanthota",
+      "total_rows": 364,
+      "expected_rows": 364,
+      "missing_target_count": 211,
+      "missing_target_percentage": 57.967,
+      "reason": "highly_incomplete_target"
+    },
+    {
+      "target": "mean_farmer_price",
+      "vegetable_type": "TOMATOES",
+      "retail_market": "Nuwaraeliya",
+      "total_rows": 364,
+      "expected_rows": 364,
+      "missing_target_count": 55,
+      "missing_target_percentage": 15.1099,
+      "reason": "partially_missing_target"
+    },
+    {
+      "target": "mean_farmer_price",
+      "vegetable_type": "TOMATOES",
+      "retail_market": "Puttalam",
+      "total_rows": 364,
+      "expected_rows": 364,
+      "missing_target_count": 349,
+      "missing_target_percentage": 95.8791,
+      "reason": "highly_incomplete_target"
+    },
+    {
+      "target": "mean_farmer_price",
+      "vegetable_type": "TOMATOES",
+      "retail_market": "Thambuththegama",
+      "total_rows": 364,
+      "expected_rows": 364,
+      "missing_target_count": 364,
+      "missing_target_percentage": 100.0,
+      "reason": "completely_missing_target"
+    }
+  ]
+}
