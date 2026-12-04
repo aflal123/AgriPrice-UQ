@@ -77,3 +77,18 @@ Key preprocessing decisions & caveats:
 - Default missing-value strategy is `preserve` (no imputation), retaining all `2,357` missing `mean_farmer_price` entries because missingness is systematic (including two 100%-missing series: `Anuradhapura`–`TOMATOES` and `Thambuththegama`–`TOMATOES`) and avoiding future-to-past data leakage.
 - `week_start_date` is derived as the ISO-8601 Monday for `(year, week_number)`, which exhibits a 14-day step between `2015-w52` (`2015-12-21`) and `2016-w1` (`2016-01-04`) because ISO year 2015 has 53 weeks while the raw CSV encodes `w1`–`w52` per year.
 - `252` observations where `mean_farmer_price > retail_price` are flagged in `preprocessing_report.json` and retained without modification for domain investigation.
+
+## Temporal Analysis (Increment 1)
+
+The temporal coverage and continuity module (`src/agriprice_uq/data/temporal.py`) and CLI script (`experiments/run_temporal_analysis.py`) validate temporal fields, construct a 0-based sequential index `(year - base_year) * 52 + (week_number - 1)` without inserting artificial observations, detect missing/duplicate weekly periods across the complete expected range, and compare sequential steps with derived ISO-8601 `week_start_date` intervals.
+
+```bash
+python experiments/run_temporal_analysis.py \
+  --input data/processed/agricultural_prices_cleaned.csv \
+  --output-dir results/eda
+```
+
+Generated artefact under `results/eda/`:
+- `temporal_coverage_report.json` — covers `2013`–`2019` (`364` observed weekly periods, `0` aggregate missing periods, `0` duplicate panel keys, contiguous sequential index `0..363`, and `1` irregular 14-day ISO calendar transition between `2015-W52` and `2016-W01`).
+
+> **Scope Caveat:** Aggregate temporal coverage (`364` observed periods across the dataset) does **not** establish per-series panel completeness or price availability across individual `(retail_market, vegetable_type)` series.

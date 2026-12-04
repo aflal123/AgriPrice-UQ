@@ -21,6 +21,7 @@ from agriprice_uq.data import (
     check_chronological_order,
     compute_file_sha256,
     run_temporal_analysis,
+    sort_chronologically_deterministic,
     validate_temporal_fields,
 )
 
@@ -52,6 +53,7 @@ def test_complete_weekly_coverage_and_sequential_index() -> None:
         "max_year": 2014,
         "num_years_spanned": 1,
         "observed_years": [2014],
+        "missing_years": [],
     }
     assert report["observed_weekly_period_count"] == 52
     assert report["expected_full_grid_periods_count"] == 52
@@ -60,9 +62,61 @@ def test_complete_weekly_coverage_and_sequential_index() -> None:
     assert report["missing_weekly_periods"] == {"count": 0, "periods": []}
     assert report["duplicate_weekly_periods"]["within_series_or_unkeyed_duplicate_count"] == 0
     assert report["sequential_index_validation"]["is_strictly_contiguous"] is True
+    assert report["sequential_index_validation"]["missing_first_period"] is False
+    assert report["sequential_index_validation"]["missing_final_period"] is False
+    assert report["sequential_index_validation"]["missing_years"] == []
     assert report["sequential_index_validation"]["min_sequential_index"] == 0
     assert report["sequential_index_validation"]["max_sequential_index"] == 51
     assert report["validation_status"]["input_ordering"]["is_chronologically_ordered"] is True
+    assert report["validation_status"]["full_row_equality_verified"] is True
+
+
+def test_sequential_index_detects_missing_first_final_internal_and_whole_years() -> None:
+    full_2014 = _make_full_year_df(year=2014, num_weeks=52)
+
+    # 1. Missing first weekly period (2014-W01)
+    no_first = full_2014.loc[full_2014["week_number"] != 1].reset_index(drop=True)
+    periods_no_first, seq_no_first = build_sequential_week_index(no_first)
+    assert len(periods_no_first) == 51
+    assert seq_no_first["missing_first_period"] is True
+    assert seq_no_first["missing_final_period"] is False
+    assert seq_no_first["missing_leading_indices"] == [0]
+    assert seq_no_first["missing_internal_indices"] == []
+    assert seq_no_first["is_internally_contiguous"] is True
+    assert seq_no_first["is_strictly_contiguous"] is False
+
+    # 2. Missing final weekly period (2014-W52)
+    no_last = full_2014.loc[full_2014["week_number"] != 52].reset_index(drop=True)
+    periods_no_last, seq_no_last = build_sequential_week_index(no_last)
+    assert len(periods_no_last) == 51
+    assert seq_no_last["missing_first_period"] is False
+    assert seq_no_last["missing_final_period"] is True
+    assert seq_no_last["missing_trailing_indices"] == [51]
+    assert seq_no_last["is_internally_contiguous"] is True
+    assert seq_no_last["is_strictly_contiguous"] is False
+
+    # 3. Entire missing internal year (2013 and 2015 present, 2014 completely absent)
+    df_2013_2015 = pd.concat(
+        [_make_full_year_df(year=2013, num_weeks=52), _make_full_year_df(year=2015, num_weeks=52)],
+        ignore_index=True,
+    )
+    periods_gap_yr, seq_gap_yr = build_sequential_week_index(df_2013_2015)
+    assert len(periods_gap_yr) == 104
+    assert seq_gap_yr["missing_years"] == [2014]
+    assert seq_gap_yr["missing_internal_indices"] == list(range(52, 104))
+    assert seq_gap_yr["missing_sequential_indices_count"] == 52
+    assert seq_gap_yr["is_strictly_contiguous"] is False
+
+    # 4. Missing boundary years when expected range is explicitly supplied
+    _, seq_bound_yr = build_sequential_week_index(
+        full_2014, expected_start_year=2013, expected_end_year=2015
+    )
+    assert seq_bound_yr["missing_years"] == [2013, 2015]
+    assert seq_bound_yr["missing_first_period"] is True
+    assert seq_bound_yr["missing_final_period"] is True
+    assert seq_bound_yr["missing_leading_indices"] == list(range(0, 52))
+    assert seq_bound_yr["missing_trailing_indices"] == list(range(104, 156))
+    assert seq_bound_yr["missing_sequential_indices_count"] == 104
 
 
 def test_missing_weekly_periods_are_detected_without_fabrication() -> None:
@@ -170,6 +224,7 @@ def test_incorrect_chronological_ordering_is_flagged_and_sorting_is_reproducible
             "week": ["w3", "w1", "w2"],
             "retail_market": ["Colombo", "Colombo", "Colombo"],
             "vegetable_type": ["TOMATOES", "TOMATOES", "TOMATOES"],
+            "retail_price": [130.0, 110.0, 120.0],
         }
     )
     order_info = check_chronological_order(unsorted_df)
@@ -178,6 +233,35 @@ def test_incorrect_chronological_ordering_is_flagged_and_sorting_is_reproducible
 
     val_info = validate_temporal_fields(unsorted_df)
     assert val_info["reproducible_chronological_sort"] is True
+    assert val_info["full_row_equality_verified"] is True
+
+    # Duplicate sort keys with differing non-key payload columns must still sort
+    # into the exact same complete row order across shuffled permutations.
+    dup_key_df = pd.DataFrame(
+        {
+            "Year_Week": ["2014-w2", "2014-w1", "2014-w1", "2014-w1"],
+            "year": [2014, 2014, 2014, 2014],
+            "week": ["w2", "w1", "w1", "w1"],
+            "retail_market": ["Colombo", "Colombo", "Colombo", "Kandy"],
+            "vegetable_type": ["TOMATOES", "TOMATOES", "TOMATOES", "BEANS"],
+            "retail_price": [150.0, 200.0, 100.0, 90.0],
+            "mean_farmer_price": [95.0, 120.0, 60.0, 50.0],
+        }
+    )
+    dup_val = validate_temporal_fields(dup_key_df)
+    assert dup_val["duplicate_primary_sort_key_rows"] == 2
+    assert "retail_price" in dup_val["tie_breaker_keys_applied"]
+    assert dup_val["reproducible_chronological_sort"] is True
+    assert dup_val["full_row_equality_verified"] is True
+
+    sorted_orig, _ = sort_chronologically_deterministic(dup_key_df)
+    sorted_shuf, _ = sort_chronologically_deterministic(
+        dup_key_df.sample(frac=1.0, random_state=99).reset_index(drop=True)
+    )
+    assert sorted_orig.equals(sorted_shuf)
+    # Intended panel order (BEANS/Kandy then TOMATOES/Colombo w1 [100.0, 200.0] then w2)
+    assert sorted_orig["vegetable_type"].tolist() == ["BEANS", "TOMATOES", "TOMATOES", "TOMATOES"]
+    assert sorted_orig["retail_price"].tolist() == [90.0, 100.0, 200.0, 150.0]
 
 
 def test_year_boundary_transitions_capture_53_week_iso_14_day_step() -> None:

@@ -1,6 +1,6 @@
 {
   "temporal_analysis_version": "0.1.0",
-  "generated_at_utc": "2026-12-04T06:44:24.760007+00:00",
+  "generated_at_utc": "2026-12-04T09:41:14.768477+00:00",
   "source": {
     "filename": "agricultural_prices_cleaned.csv",
     "sha256": "c10d95dc8dabb6092383020ad7ab1a5e675112d1eb7058d4de7d4c338ffbab91",
@@ -22,7 +22,8 @@
       2017,
       2018,
       2019
-    ]
+    ],
+    "missing_years": []
   },
   "observed_weekly_period_count": 364,
   "expected_full_grid_periods_count": 364,
@@ -118,13 +119,24 @@
     "weeks_per_year": 52,
     "observed_period_count": 364,
     "expected_contiguous_period_count": 364,
+    "expected_min_sequential_index": 0,
+    "expected_max_sequential_index": 363,
+    "observed_min_sequential_index": 0,
+    "observed_max_sequential_index": 363,
     "min_sequential_index": 0,
     "max_sequential_index": 363,
+    "missing_first_period": false,
+    "missing_final_period": false,
+    "missing_leading_indices": [],
+    "missing_internal_indices": [],
+    "missing_trailing_indices": [],
+    "missing_years": [],
     "missing_sequential_indices_count": 0,
     "missing_sequential_indices": [],
     "consecutive_step_counts": {
       "1": 363
     },
+    "is_internally_contiguous": true,
     "is_strictly_contiguous": true
   },
   "year_boundary_transitions": {
@@ -217,7 +229,10 @@
       "year",
       "week_number"
     ],
+    "tie_breaker_keys_applied": [],
+    "duplicate_primary_sort_key_rows": 0,
     "reproducible_chronological_sort": true,
+    "full_row_equality_verified": true,
     "input_ordering": {
       "scope": "within_(vegetable_type, retail_market)_series",
       "is_chronologically_ordered": true,

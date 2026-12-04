@@ -129,33 +129,77 @@ def _extract_validated_temporal_frame(
     return out_df
 
 
-def validate_temporal_fields(
+def sort_chronologically_deterministic(
     df: pd.DataFrame,
     weeks_per_year: int = DEFAULT_WEEKS_PER_YEAR,
-) -> dict[str, Any]:
-    """Validate temporal columns and verify reproducible chronological sorting."""
-    validated = _extract_validated_temporal_frame(df, weeks_per_year=weeks_per_year)
-    order_check = check_chronological_order(validated, weeks_per_year=weeks_per_year)
+) -> tuple[pd.DataFrame, dict[str, Any]]:
+    """Sort observations deterministically in panel-chronological order.
 
-    sort_cols = (
+    Primary ordering uses ``['vegetable_type', 'retail_market', 'year', 'week_number']``
+    when panel columns are present, or ``['year', 'week_number']`` otherwise.
+    When duplicate primary sort keys exist, remaining columns (sorted lexicographically
+    by column name) act as deterministic tie-breakers so complete row ordering is
+    invariant to input row permutations.
+    """
+    validated = _extract_validated_temporal_frame(df, weeks_per_year=weeks_per_year)
+    primary_cols = (
         ["vegetable_type", "retail_market", "year", "week_number"]
         if {"vegetable_type", "retail_market"}.issubset(validated.columns)
         else ["year", "week_number"]
     )
-    sorted_first = validated.sort_values(sort_cols, kind="mergesort").reset_index(drop=True)
-    sorted_second = validated.sample(frac=1.0, random_state=42).sort_values(
-        sort_cols, kind="mergesort"
-    ).reset_index(drop=True)
+    tie_breaker_cols = sorted(
+        str(col) for col in validated.columns if col not in primary_cols
+    )
+    duplicate_key_rows = int(
+        validated.duplicated(subset=primary_cols, keep=False).sum()
+    )
+    sort_cols = primary_cols + tie_breaker_cols if duplicate_key_rows > 0 else primary_cols
+
+    sorted_validated = validated.sort_values(
+        sort_cols, kind="mergesort", na_position="last"
+    )
+    sorted_original = df.loc[sorted_validated.index].reset_index(drop=True)
+
+    metadata = {
+        "primary_sort_keys": primary_cols,
+        "tie_breaker_keys_applied": tie_breaker_cols if duplicate_key_rows > 0 else [],
+        "duplicate_primary_sort_key_rows": duplicate_key_rows,
+    }
+    return sorted_original, metadata
+
+
+def validate_temporal_fields(
+    df: pd.DataFrame,
+    weeks_per_year: int = DEFAULT_WEEKS_PER_YEAR,
+) -> dict[str, Any]:
+    """Validate temporal columns and verify complete-row deterministic sorting."""
+    validated = _extract_validated_temporal_frame(df, weeks_per_year=weeks_per_year)
+    order_check = check_chronological_order(validated, weeks_per_year=weeks_per_year)
+
+    sorted_original, sort_meta = sort_chronologically_deterministic(
+        validated, weeks_per_year=weeks_per_year
+    )
+    sorted_reversed, _ = sort_chronologically_deterministic(
+        validated.iloc[::-1].reset_index(drop=True), weeks_per_year=weeks_per_year
+    )
+    sorted_shuffled, _ = sort_chronologically_deterministic(
+        validated.sample(frac=1.0, random_state=42).reset_index(drop=True),
+        weeks_per_year=weeks_per_year,
+    )
     reproducible_sort = bool(
-        sorted_first[sort_cols].equals(sorted_second[sort_cols])
+        sorted_original.equals(sorted_reversed)
+        and sorted_original.equals(sorted_shuffled)
     )
 
     return {
         "status": "passed",
         "validated_rows": int(len(validated)),
         "weeks_per_year_convention": int(weeks_per_year),
-        "sort_keys": sort_cols,
+        "sort_keys": sort_meta["primary_sort_keys"],
+        "tie_breaker_keys_applied": sort_meta["tie_breaker_keys_applied"],
+        "duplicate_primary_sort_key_rows": sort_meta["duplicate_primary_sort_key_rows"],
         "reproducible_chronological_sort": reproducible_sort,
+        "full_row_equality_verified": reproducible_sort,
         "input_ordering": order_check,
     }
 
@@ -192,17 +236,31 @@ def check_chronological_order(
 def build_sequential_week_index(
     df: pd.DataFrame,
     weeks_per_year: int = DEFAULT_WEEKS_PER_YEAR,
+    expected_start_year: int | None = None,
+    expected_end_year: int | None = None,
 ) -> tuple[pd.DataFrame, dict[str, Any]]:
     """Construct an explicit 0-based sequential index from ``(year, week_number)``.
 
-    Sequential index formula:
-        ``sequential_index = (year - min_year) * weeks_per_year + (week_number - 1)``
+    Validates the complete expected range ``[base_year:W01, end_year:W<weeks_per_year>]``
+    under the configured ``weeks_per_year`` convention without inserting artificial rows.
 
-    Does not insert artificial rows into the dataset.
+    Sequential index formula:
+        ``sequential_index = (year - base_year) * weeks_per_year + (week_number - 1)``
     """
     validated = _extract_validated_temporal_frame(df, weeks_per_year=weeks_per_year)
-    min_year = int(validated["year"].min())
-    max_year = int(validated["year"].max())
+    observed_min_year = int(validated["year"].min())
+    observed_max_year = int(validated["year"].max())
+    base_year = observed_min_year if expected_start_year is None else int(expected_start_year)
+    end_year = observed_max_year if expected_end_year is None else int(expected_end_year)
+    if base_year > end_year:
+        raise InvalidDatasetError(
+            f"expected_start_year ({base_year}) cannot exceed expected_end_year ({end_year})."
+        )
+    if observed_min_year < base_year or observed_max_year > end_year:
+        raise InvalidDatasetError(
+            f"Observed years [{observed_min_year}, {observed_max_year}] fall outside "
+            f"expected range [{base_year}, {end_year}]."
+        )
 
     cols = ["year", "week_number", "year_week"]
     if "week_start_date" in validated.columns:
@@ -215,14 +273,27 @@ def build_sequential_week_index(
         .reset_index(drop=True)
     )
     periods["sequential_index"] = (
-        (periods["year"] - min_year) * weeks_per_year + (periods["week_number"] - 1)
+        (periods["year"] - base_year) * weeks_per_year + (periods["week_number"] - 1)
     ).astype("int64")
 
-    expected_min_idx = int(periods["sequential_index"].min())
-    expected_max_idx = int(periods["sequential_index"].max())
+    expected_min_idx = 0
+    expected_max_idx = (end_year - base_year + 1) * weeks_per_year - 1
+    observed_min_idx = int(periods["sequential_index"].min())
+    observed_max_idx = int(periods["sequential_index"].max())
     observed_set = set(int(x) for x in periods["sequential_index"])
+
     missing_indices = [
         idx for idx in range(expected_min_idx, expected_max_idx + 1) if idx not in observed_set
+    ]
+    missing_leading = [idx for idx in missing_indices if idx < observed_min_idx]
+    missing_internal = [
+        idx for idx in missing_indices if observed_min_idx < idx < observed_max_idx
+    ]
+    missing_trailing = [idx for idx in missing_indices if idx > observed_max_idx]
+
+    observed_years = set(int(y) for y in periods["year"].unique())
+    missing_years = [
+        yr for yr in range(base_year, end_year + 1) if yr not in observed_years
     ]
 
     seq_diffs = periods["sequential_index"].diff().dropna().astype(int)
@@ -232,17 +303,28 @@ def build_sequential_week_index(
     }
 
     index_summary = {
-        "formula": f"(year - {min_year}) * {weeks_per_year} + (week_number - 1)",
-        "base_year": min_year,
-        "max_year": max_year,
+        "formula": f"(year - {base_year}) * {weeks_per_year} + (week_number - 1)",
+        "base_year": base_year,
+        "max_year": end_year,
         "weeks_per_year": int(weeks_per_year),
         "observed_period_count": int(len(periods)),
         "expected_contiguous_period_count": int(expected_max_idx - expected_min_idx + 1),
-        "min_sequential_index": expected_min_idx,
-        "max_sequential_index": expected_max_idx,
+        "expected_min_sequential_index": expected_min_idx,
+        "expected_max_sequential_index": expected_max_idx,
+        "observed_min_sequential_index": observed_min_idx,
+        "observed_max_sequential_index": observed_max_idx,
+        "min_sequential_index": observed_min_idx,
+        "max_sequential_index": observed_max_idx,
+        "missing_first_period": expected_min_idx not in observed_set,
+        "missing_final_period": expected_max_idx not in observed_set,
+        "missing_leading_indices": missing_leading,
+        "missing_internal_indices": missing_internal,
+        "missing_trailing_indices": missing_trailing,
+        "missing_years": missing_years,
         "missing_sequential_indices_count": len(missing_indices),
         "missing_sequential_indices": missing_indices,
         "consecutive_step_counts": step_counts,
+        "is_internally_contiguous": len(missing_internal) == 0,
         "is_strictly_contiguous": len(missing_indices) == 0,
     }
     return periods, index_summary
@@ -251,11 +333,24 @@ def build_sequential_week_index(
 def analyze_temporal_coverage(
     df: pd.DataFrame,
     weeks_per_year: int = DEFAULT_WEEKS_PER_YEAR,
+    expected_start_year: int | None = None,
+    expected_end_year: int | None = None,
 ) -> dict[str, Any]:
     """Analyze year/week coverage, counts, missing periods, and duplicate periods."""
     validated = _extract_validated_temporal_frame(df, weeks_per_year=weeks_per_year)
-    min_year = int(validated["year"].min())
-    max_year = int(validated["year"].max())
+    observed_min_year = int(validated["year"].min())
+    observed_max_year = int(validated["year"].max())
+    min_year = observed_min_year if expected_start_year is None else int(expected_start_year)
+    max_year = observed_max_year if expected_end_year is None else int(expected_end_year)
+    if min_year > max_year:
+        raise InvalidDatasetError(
+            f"expected_start_year ({min_year}) cannot exceed expected_end_year ({max_year})."
+        )
+    if observed_min_year < min_year or observed_max_year > max_year:
+        raise InvalidDatasetError(
+            f"Observed years [{observed_min_year}, {observed_max_year}] fall outside "
+            f"expected range [{min_year}, {max_year}]."
+        )
 
     obs_per_year = {
         str(int(yr)): int(cnt)
@@ -277,6 +372,8 @@ def analyze_temporal_coverage(
     ]
     observed_periods_set = set(validated["year_week"].astype(str).tolist())
     missing_periods = [p for p in expected_periods if p not in observed_periods_set]
+    observed_years = sorted(int(y) for y in validated["year"].unique())
+    missing_years = [yr for yr in range(min_year, max_year + 1) if yr not in observed_years]
 
     period_counts = validated["year_week"].value_counts().sort_index()
     multi_row_periods = period_counts[period_counts > 1]
@@ -308,7 +405,8 @@ def analyze_temporal_coverage(
             "min_year": min_year,
             "max_year": max_year,
             "num_years_spanned": int(max_year - min_year + 1),
-            "observed_years": sorted(int(y) for y in validated["year"].unique()),
+            "observed_years": observed_years,
+            "missing_years": missing_years,
         },
         "observed_unique_periods_count": len(observed_periods_set),
         "expected_full_grid_periods_count": len(expected_periods),
@@ -439,11 +537,23 @@ def analyze_temporal_dataframe(
     source_name: str | None = None,
     source_sha256: str | None = None,
     weeks_per_year: int = DEFAULT_WEEKS_PER_YEAR,
+    expected_start_year: int | None = None,
+    expected_end_year: int | None = None,
 ) -> dict[str, Any]:
     """Run the full Increment 1 temporal analysis pipeline on a DataFrame."""
     validation = validate_temporal_fields(df, weeks_per_year=weeks_per_year)
-    coverage = analyze_temporal_coverage(df, weeks_per_year=weeks_per_year)
-    _, seq_summary = build_sequential_week_index(df, weeks_per_year=weeks_per_year)
+    coverage = analyze_temporal_coverage(
+        df,
+        weeks_per_year=weeks_per_year,
+        expected_start_year=expected_start_year,
+        expected_end_year=expected_end_year,
+    )
+    _, seq_summary = build_sequential_week_index(
+        df,
+        weeks_per_year=weeks_per_year,
+        expected_start_year=expected_start_year,
+        expected_end_year=expected_end_year,
+    )
     transitions = analyze_temporal_transitions(df, weeks_per_year=weeks_per_year)
 
     return {

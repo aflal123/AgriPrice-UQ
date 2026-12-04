@@ -49,6 +49,7 @@ from agriprice_uq.data.temporal import (
     check_chronological_order,
     format_temporal_summary,
     run_temporal_analysis,
+    sort_chronologically_deterministic,
     validate_temporal_fields,
 )
 
@@ -92,6 +93,7 @@ __all__ = [
     "run_preprocessing_pipeline",
     "run_temporal_analysis",
     "save_audit_report",
+    "sort_chronologically_deterministic",
     "sort_panel_chronologically",
     "standardize_categorical_columns",
     "validate_and_derive_temporal_columns",
