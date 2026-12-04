@@ -3,7 +3,7 @@
 ## 1. Execution & Source Provenance
 
 - **EDA Version:** `0.1.0`
-- **Generated (UTC):** `2026-12-04T12:13:03.050117+00:00`
+- **Generated (UTC):** `2026-12-04T12:31:40.814833+00:00`
 - **Input Dataset:** `agricultural_prices_cleaned.csv`
 - **SHA-256 Checksum:** `c10d95dc8dabb6092383020ad7ab1a5e675112d1eb7058d4de7d4c338ffbab91`
 - **Source Modified:** `False` (read-only analysis; zero values imputed or deleted)
@@ -28,6 +28,8 @@
 | 2018 | 85.1455 | 65.84 | 166.0887 | 140.0 | +1.15% |
 | 2019 | 79.3021 | 58.0 | 160.2999 | 132.0 | -3.49% |
 
+> **Aggregate Trend Caveat:** Aggregate weekly and yearly trends pool heterogeneous vegetables and 14 retail markets; farmer-price aggregates are computed over observed non-null observations only (unbalanced across missing series) and should not be interpreted as individual series trajectories.
+
 ## 4. Seasonality & Agricultural Seasons
 
 | Season | Rows | Farmer Mean | Farmer Median | Retail Mean | Retail Median |
@@ -36,22 +38,24 @@
 | Yala Season | 24,696 | 75.3347 | 55.3 | 149.4131 | 124.0 |
 - **Monthly Proxy Note:** Monthly aggregates are derived from week_start_date (ISO-8601 Monday proxy) and represent approximate calendar months for weekly periods.
 
-## 5. Volatility Comparison (Window = 4 Weeks)
+## 5. Volatility Decomposition (Window = 4 Weeks)
 
-| Vegetable | Retail Std | Retail CV (%) | Retail Mean Rolling Std | Farmer Std | Farmer CV (%) |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| GREEN CHILLIES | 209.6962 | 58.7204 | 60.1485 | 148.6139 | 75.0119 |
-| TOMATOES | 60.8532 | 48.1935 | 20.0979 | 42.5981 | 67.9767 |
-| LEEKS | 67.01 | 44.5228 | 15.4841 | 51.4365 | 70.7069 |
-| BRINJALS | 47.5572 | 43.0379 | 14.8858 | 32.4477 | 61.0958 |
-| BEETROOT | 56.2059 | 41.8348 | 15.8003 | 34.0912 | 56.0649 |
-| CABBAGE | 45.8878 | 40.0028 | 12.3645 | 29.1217 | 60.8706 |
-| CARROT | 72.8932 | 39.6414 | 20.8705 | 53.9431 | 53.4485 |
-| GREEN BEANS | 66.6076 | 36.9068 | 26.0657 | 48.5363 | 46.2102 |
-| PUMPKIN | 31.534 | 35.6158 | 8.6968 | 22.2326 | 58.7842 |
-| SNAKE GOURD | 39.5834 | 34.8205 | 10.78 | 24.517 | 46.0539 |
-| LADIES FINGERS | 35.1254 | 32.7379 | 10.5975 | 22.689 | 47.8448 |
-| ASH PLANTAINS | 26.5619 | 26.0576 | 5.6135 | 13.0082 | 27.6814 |
+- **Methodology:** Within-series temporal volatility averages std/CV computed inside each (vegetable_type, retail_market) series over time, separating temporal variation from between-market and between-vegetable cross-sectional spread.
+
+| Vegetable | Retail Within-Series Std | Retail Within-Series CV (%) | Retail 4-Wk Rolling Std | Retail Between-Market Std | Retail Pooled Std | Farmer Within-Series CV (%) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GREEN CHILLIES | 208.7043 | 58.4412 | 60.1485 | 16.0754 | 209.6962 | 75.1395 |
+| TOMATOES | 59.0137 | 47.1725 | 20.0979 | 14.8291 | 60.8532 | 67.6734 |
+| LEEKS | 65.6948 | 43.915 | 15.4841 | 13.2297 | 67.01 | 70.7976 |
+| BRINJALS | 45.63 | 41.697 | 14.8858 | 13.6545 | 47.5572 | 60.9346 |
+| BEETROOT | 54.0332 | 40.2613 | 15.8003 | 14.701 | 56.2059 | 56.1356 |
+| CARROT | 71.2853 | 38.9702 | 20.8705 | 15.5378 | 72.8932 | 53.4827 |
+| CABBAGE | 43.4384 | 38.2786 | 12.3645 | 15.1096 | 45.8878 | 60.9444 |
+| GREEN BEANS | 64.8456 | 36.0888 | 26.0657 | 15.6504 | 66.6076 | 46.2737 |
+| PUMPKIN | 29.8345 | 33.89 | 8.6968 | 10.2119 | 31.534 | 58.7175 |
+| SNAKE GOURD | 36.7729 | 32.6246 | 10.78 | 14.8516 | 39.5834 | 45.9758 |
+| LADIES FINGERS | 32.8714 | 31.0358 | 10.5975 | 12.7195 | 35.1254 | 47.7323 |
+| ASH PLANTAINS | 21.8365 | 21.8228 | 5.6135 | 15.3521 | 26.5619 | 26.7677 |
 
 ## 6. Farmer–Retail Price Relationships
 

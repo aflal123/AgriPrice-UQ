@@ -326,7 +326,15 @@ def compute_volatility_analysis(
     rolling_window: int = DEFAULT_ROLLING_WINDOW,
     weeks_per_year: int = DEFAULT_WEEKS_PER_YEAR,
 ) -> dict[str, Any]:
-    """Compute standard deviation, coefficient of variation, and rolling volatility."""
+    """Compute separated within-series temporal volatility and cross-sectional variation.
+
+    Explicitly distinguishes:
+    - Within-series temporal volatility (std, CV %, and rolling std computed inside
+      each chronologically sorted ``(vegetable_type, retail_market)`` series).
+    - Between-market variation (std across market means for each vegetable).
+    - Between-vegetable variation (std across vegetable means for each market).
+    - Pooled dispersion (std/CV across pooled observations combining time and space).
+    """
     if rolling_window < 2:
         raise InvalidDatasetError("rolling_window must be >= 2.")
 
@@ -345,34 +353,97 @@ def compute_volatility_analysis(
             .reset_index(level=[0, 1], drop=True)
         )
 
-    def _group_volatility(group_col: str) -> list[dict[str, Any]]:
+    series_records: list[dict[str, Any]] = []
+    for (veg, mkt), grp in sorted_df.groupby(
+        ["vegetable_type", "retail_market"], sort=True, observed=True
+    ):
+        f_stats = _compute_series_stats(grp["mean_farmer_price"])
+        r_stats = _compute_series_stats(grp["retail_price"])
+        f_roll = grp["mean_farmer_price_roll_std"].dropna()
+        r_roll = grp["retail_price_roll_std"].dropna()
+        series_records.append(
+            {
+                "vegetable_type": str(veg),
+                "retail_market": str(mkt),
+                "farmer_mean": f_stats["mean"],
+                "farmer_temporal_std": f_stats["std"],
+                "farmer_temporal_cv_pct": f_stats["cv_pct"],
+                "farmer_mean_rolling_std": (
+                    float(f_roll.mean()) if len(f_roll) else np.nan
+                ),
+                "retail_mean": r_stats["mean"],
+                "retail_temporal_std": r_stats["std"],
+                "retail_temporal_cv_pct": r_stats["cv_pct"],
+                "retail_mean_rolling_std": (
+                    float(r_roll.mean()) if len(r_roll) else np.nan
+                ),
+                "retail_max_rolling_std": (
+                    float(r_roll.max()) if len(r_roll) else np.nan
+                ),
+            }
+        )
+    series_vol_df = pd.DataFrame(series_records)
+
+    def _safe_mean(series: pd.Series) -> float | None:
+        valid = pd.to_numeric(series, errors="coerce").dropna()
+        return round(float(valid.mean()), 4) if len(valid) else None
+
+    def _safe_std(series: pd.Series) -> float | None:
+        valid = pd.to_numeric(series, errors="coerce").dropna()
+        return round(float(valid.std(ddof=1)), 4) if len(valid) >= 2 else None
+
+    def _safe_max(series: pd.Series) -> float | None:
+        valid = pd.to_numeric(series, errors="coerce").dropna()
+        return round(float(valid.max()), 4) if len(valid) else None
+
+    def _group_volatility(group_col: str, cross_label: str) -> list[dict[str, Any]]:
         records = []
         for key, grp in sorted_df.groupby(group_col, sort=True, observed=True):
-            f_stats = _compute_series_stats(grp["mean_farmer_price"])
-            r_stats = _compute_series_stats(grp["retail_price"])
-            f_roll = grp["mean_farmer_price_roll_std"].dropna()
-            r_roll = grp["retail_price_roll_std"].dropna()
+            f_pooled = _compute_series_stats(grp["mean_farmer_price"])
+            r_pooled = _compute_series_stats(grp["retail_price"])
+            sub_series = series_vol_df.loc[series_vol_df[group_col] == str(key)]
             records.append(
                 {
                     group_col: str(key),
-                    "farmer_std": f_stats["std"],
-                    "farmer_cv_pct": f_stats["cv_pct"],
-                    "farmer_mean_rolling_std": (
-                        round(float(f_roll.mean()), 4) if len(f_roll) else None
+                    "retail_within_series_mean_std": _safe_mean(
+                        sub_series["retail_temporal_std"]
                     ),
-                    "retail_std": r_stats["std"],
-                    "retail_cv_pct": r_stats["cv_pct"],
-                    "retail_mean_rolling_std": (
-                        round(float(r_roll.mean()), 4) if len(r_roll) else None
+                    "retail_within_series_mean_cv_pct": _safe_mean(
+                        sub_series["retail_temporal_cv_pct"]
                     ),
-                    "retail_max_rolling_std": (
-                        round(float(r_roll.max()), 4) if len(r_roll) else None
+                    "retail_mean_rolling_std": _safe_mean(
+                        sub_series["retail_mean_rolling_std"]
                     ),
+                    "retail_max_rolling_std": _safe_max(
+                        sub_series["retail_max_rolling_std"]
+                    ),
+                    f"retail_between_{cross_label}_std": _safe_std(
+                        sub_series["retail_mean"]
+                    ),
+                    "retail_pooled_std": r_pooled["std"],
+                    "retail_pooled_cv_pct": r_pooled["cv_pct"],
+                    "farmer_within_series_mean_std": _safe_mean(
+                        sub_series["farmer_temporal_std"]
+                    ),
+                    "farmer_within_series_mean_cv_pct": _safe_mean(
+                        sub_series["farmer_temporal_cv_pct"]
+                    ),
+                    "farmer_mean_rolling_std": _safe_mean(
+                        sub_series["farmer_mean_rolling_std"]
+                    ),
+                    f"farmer_between_{cross_label}_std": _safe_std(
+                        sub_series["farmer_mean"]
+                    ),
+                    "farmer_pooled_std": f_pooled["std"],
+                    "farmer_pooled_cv_pct": f_pooled["cv_pct"],
                 }
             )
         return sorted(
             records,
-            key=lambda x: (x["retail_cv_pct"] is None, -(x["retail_cv_pct"] or 0.0)),
+            key=lambda x: (
+                x["retail_within_series_mean_cv_pct"] is None,
+                -(x["retail_within_series_mean_cv_pct"] or 0.0),
+            ),
         )
 
     weekly_roll_cols = ["year", "week_number", "year_week"]
@@ -392,8 +463,13 @@ def compute_volatility_analysis(
 
     return {
         "rolling_window_weeks": int(rolling_window),
-        "by_vegetable": _group_volatility("vegetable_type"),
-        "by_market": _group_volatility("retail_market"),
+        "decomposition_note": (
+            "Within-series temporal volatility averages std/CV computed inside each "
+            "(vegetable_type, retail_market) series over time, separating temporal "
+            "variation from between-market and between-vegetable cross-sectional spread."
+        ),
+        "by_vegetable": _group_volatility("vegetable_type", cross_label="market"),
+        "by_market": _group_volatility("retail_market", cross_label="vegetable"),
         "weekly_rolling_df": weekly_rolling_df,
     }
 
@@ -600,23 +676,40 @@ def detect_price_outliers_iqr(
     }
 
 
+def _compute_shared_histogram_bins(
+    retail_vals: pd.Series,
+    farmer_vals: pd.Series,
+    num_bins: int = 40,
+) -> np.ndarray:
+    """Compute common histogram bin edges spanning both retail and farmer prices."""
+    combined = pd.concat([retail_vals.dropna(), farmer_vals.dropna()], ignore_index=True)
+    if combined.empty:
+        return np.linspace(0.0, 1.0, num_bins + 1)
+    lo = float(combined.min())
+    hi = float(combined.max())
+    if lo == hi:
+        return np.array([lo - 0.5, hi + 0.5], dtype=float)
+    return np.linspace(lo, hi, num_bins + 1)
+
+
 def _save_price_distribution_figure(
     df: pd.DataFrame,
     output_path: Path,
     dpi: int = DEFAULT_FIGURE_DPI,
 ) -> Path:
-    """Save 2-panel price distribution figure (overall histograms + vegetable boxplots)."""
+    """Save 2-panel price distribution figure (shared-bin histograms + vegetable boxplots)."""
     fig, axes = plt.subplots(1, 2, figsize=(14, 6), constrained_layout=True)
 
     farmer_vals = df["mean_farmer_price"].dropna()
     retail_vals = df["retail_price"].dropna()
 
     ax_hist = axes[0]
-    bins = 40
+    shared_bins = _compute_shared_histogram_bins(retail_vals, farmer_vals, num_bins=40)
+    bin_width = float(shared_bins[1] - shared_bins[0])
     if len(retail_vals) > 0:
         ax_hist.hist(
             retail_vals,
-            bins=bins,
+            bins=shared_bins,
             alpha=0.55,
             color="#1f77b4",
             label=f"Retail Price (n={len(retail_vals):,}, median={retail_vals.median():.1f})",
@@ -624,12 +717,14 @@ def _save_price_distribution_figure(
     if len(farmer_vals) > 0:
         ax_hist.hist(
             farmer_vals,
-            bins=bins,
+            bins=shared_bins,
             alpha=0.60,
             color="#ff7f0e",
             label=f"Farmer Price (n={len(farmer_vals):,}, median={farmer_vals.median():.1f})",
         )
-    ax_hist.set_title("Overall Farmer vs. Retail Price Distributions")
+    ax_hist.set_title(
+        f"Overall Farmer vs. Retail Price Distributions (Shared Bin Width = {bin_width:.1f} LKR)"
+    )
     ax_hist.set_xlabel("Price (LKR / kg)")
     ax_hist.set_ylabel("Observation Count")
     ax_hist.grid(axis="y", alpha=0.3)
@@ -715,7 +810,9 @@ def _save_price_trends_figure(
     if use_date_axis:
         ax_week.xaxis.set_major_locator(mdates.YearLocator())
         ax_week.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
-    ax_week.set_title("Aggregate Weekly Price Trajectory (All Markets & Vegetables)")
+    ax_week.set_title(
+        "Aggregate Weekly Price Trajectory (Pooled Across Markets & Vegetables)"
+    )
     ax_week.set_xlabel(x_label)
     ax_week.set_ylabel("Price (LKR / kg)")
     ax_week.grid(True, alpha=0.3)
@@ -747,8 +844,9 @@ def _save_price_trends_figure(
     ax_veg.legend(loc="upper left", fontsize=8.5, frameon=True)
 
     fig.suptitle(
-        "AgriPrice-UQ — Temporal Price Trends (2013–2019)",
-        fontsize=13,
+        "AgriPrice-UQ — Temporal Price Trends (2013–2019)\n"
+        "Note: Weekly aggregates pool heterogeneous commodities/markets; farmer means reflect observed non-null rows only.",
+        fontsize=11.5,
         fontweight="bold",
     )
     fig.savefig(output_path, dpi=dpi)
@@ -761,23 +859,43 @@ def _save_volatility_figure(
     output_path: Path,
     dpi: int = DEFAULT_FIGURE_DPI,
 ) -> Path:
-    """Save 2-panel volatility figure (CV by vegetable + weekly rolling std)."""
+    """Save 2-panel volatility figure (within-series temporal CV + weekly rolling std)."""
     fig, axes = plt.subplots(1, 2, figsize=(15, 6), constrained_layout=True)
 
     veg_vol = pd.DataFrame(volatility["by_vegetable"]).sort_values(
-        "retail_cv_pct", ascending=True, na_position="first"
+        "retail_within_series_mean_cv_pct", ascending=True, na_position="first"
     )
     ax_cv = axes[0]
     y_pos = np.arange(len(veg_vol))
     bar_h = 0.38
-    retail_cvs = pd.to_numeric(veg_vol["retail_cv_pct"], errors="coerce").fillna(0.0).to_numpy()
-    farmer_cvs = pd.to_numeric(veg_vol["farmer_cv_pct"], errors="coerce").fillna(0.0).to_numpy()
-    ax_cv.barh(y_pos - bar_h / 2, retail_cvs, height=bar_h, color="#1f77b4", label="Retail Price CV (%)")
-    ax_cv.barh(y_pos + bar_h / 2, farmer_cvs, height=bar_h, color="#ff7f0e", label="Farmer Price CV (%)")
+    retail_cvs = (
+        pd.to_numeric(veg_vol["retail_within_series_mean_cv_pct"], errors="coerce")
+        .fillna(0.0)
+        .to_numpy()
+    )
+    farmer_cvs = (
+        pd.to_numeric(veg_vol["farmer_within_series_mean_cv_pct"], errors="coerce")
+        .fillna(0.0)
+        .to_numpy()
+    )
+    ax_cv.barh(
+        y_pos - bar_h / 2,
+        retail_cvs,
+        height=bar_h,
+        color="#1f77b4",
+        label="Retail Mean Within-Series CV (%)",
+    )
+    ax_cv.barh(
+        y_pos + bar_h / 2,
+        farmer_cvs,
+        height=bar_h,
+        color="#ff7f0e",
+        label="Farmer Mean Within-Series CV (%)",
+    )
     ax_cv.set_yticks(y_pos)
     ax_cv.set_yticklabels(veg_vol["vegetable_type"].tolist())
-    ax_cv.set_title("Coefficient of Variation (%) by Vegetable")
-    ax_cv.set_xlabel("Coefficient of Variation (%)")
+    ax_cv.set_title("Mean Within-Series Temporal CV (%) by Vegetable")
+    ax_cv.set_xlabel("Mean Within-Series Temporal CV (%)")
     ax_cv.set_ylabel("Vegetable Type")
     ax_cv.grid(axis="x", alpha=0.3)
     ax_cv.legend(loc="lower right", frameon=True)
@@ -794,7 +912,9 @@ def _save_volatility_figure(
         x_label = "Sequential Weekly Period"
         use_date_axis = False
 
+    max_roll_y = 0.0
     if roll_df["retail_mean_rolling_std"].notna().any():
+        max_roll_y = max(max_roll_y, float(roll_df["retail_mean_rolling_std"].max()))
         ax_roll.plot(
             x_vals,
             roll_df["retail_mean_rolling_std"],
@@ -803,6 +923,7 @@ def _save_volatility_figure(
             label=f"Retail {window}-Week Rolling Std",
         )
     if roll_df["farmer_mean_rolling_std"].notna().any():
+        max_roll_y = max(max_roll_y, float(roll_df["farmer_mean_rolling_std"].max()))
         ax_roll.plot(
             x_vals,
             roll_df["farmer_mean_rolling_std"],
@@ -810,10 +931,12 @@ def _save_volatility_figure(
             linewidth=1.5,
             label=f"Farmer {window}-Week Rolling Std",
         )
+    if max_roll_y > 0.0:
+        ax_roll.set_ylim(top=max_roll_y * 1.18)
     if use_date_axis:
         ax_roll.xaxis.set_major_locator(mdates.YearLocator())
         ax_roll.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
-    ax_roll.set_title(f"Mean {window}-Week Rolling Price Volatility Over Time")
+    ax_roll.set_title(f"Mean {window}-Week Within-Series Rolling Volatility Over Time")
     ax_roll.set_xlabel(x_label)
     ax_roll.set_ylabel("Rolling Std Dev (LKR / kg)")
     ax_roll.grid(True, alpha=0.3)
@@ -821,7 +944,7 @@ def _save_volatility_figure(
         ax_roll.legend(loc="upper left", frameon=True)
 
     fig.suptitle(
-        "AgriPrice-UQ — Cross-Commodity & Temporal Price Volatility",
+        "AgriPrice-UQ — Within-Series Temporal Price Volatility",
         fontsize=13,
         fontweight="bold",
     )
@@ -885,6 +1008,12 @@ def render_eda_summary_markdown(report: dict[str, Any]) -> str:
             f"| {yr['year']} | {yr['farmer_mean']} | {yr['farmer_median']} | "
             f"{yr['retail_mean']} | {yr['retail_median']} | {yoy_str} |"
         )
+    lines.extend(
+        [
+            "",
+            f"> **Aggregate Trend Caveat:** {report['price_trends']['aggregate_trend_note']}",
+        ]
+    )
 
     lines.extend(["", "## 4. Seasonality & Agricultural Seasons", ""])
     if season["agricultural_season_comparison"]:
@@ -904,16 +1033,20 @@ def render_eda_summary_markdown(report: dict[str, Any]) -> str:
     lines.extend(
         [
             "",
-            f"## 5. Volatility Comparison (Window = {vol['rolling_window_weeks']} Weeks)",
+            f"## 5. Volatility Decomposition (Window = {vol['rolling_window_weeks']} Weeks)",
             "",
-            "| Vegetable | Retail Std | Retail CV (%) | Retail Mean Rolling Std | Farmer Std | Farmer CV (%) |",
-            "| --- | ---: | ---: | ---: | ---: | ---: |",
+            f"- **Methodology:** {vol['decomposition_note']}",
+            "",
+            "| Vegetable | Retail Within-Series Std | Retail Within-Series CV (%) | Retail 4-Wk Rolling Std | Retail Between-Market Std | Retail Pooled Std | Farmer Within-Series CV (%) |",
+            "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
         ]
     )
     for row in vol["by_vegetable"]:
         lines.append(
-            f"| {row['vegetable_type']} | {row['retail_std']} | {row['retail_cv_pct']} | "
-            f"{row['retail_mean_rolling_std']} | {row['farmer_std']} | {row['farmer_cv_pct']} |"
+            f"| {row['vegetable_type']} | {row['retail_within_series_mean_std']} | "
+            f"{row['retail_within_series_mean_cv_pct']} | {row['retail_mean_rolling_std']} | "
+            f"{row['retail_between_market_std']} | {row['retail_pooled_std']} | "
+            f"{row['farmer_within_series_mean_cv_pct']} |"
         )
 
     spread = rel["spread_statistics"]
@@ -993,10 +1126,17 @@ def analyze_eda_dataframe(
             "price_trends": {
                 "yearly_trends": trends["yearly_trends"],
                 "weekly_periods_count": int(len(trends["weekly_trends_df"])),
+                "aggregate_trend_note": (
+                    "Aggregate weekly and yearly trends pool heterogeneous vegetables "
+                    "and 14 retail markets; farmer-price aggregates are computed over "
+                    "observed non-null observations only (unbalanced across missing series) "
+                    "and should not be interpreted as individual series trajectories."
+                ),
             },
             "seasonality": seasonality,
             "volatility": {
                 "rolling_window_weeks": volatility["rolling_window_weeks"],
+                "decomposition_note": volatility["decomposition_note"],
                 "by_vegetable": volatility["by_vegetable"],
                 "by_market": volatility["by_market"],
             },

@@ -11,6 +11,7 @@ import sys
 import pandas as pd
 import pytest
 
+from agriprice_uq.data.eda import _compute_shared_histogram_bins
 from agriprice_uq.data import (
     DatasetFileNotFoundError,
     EDA_VERSION,
@@ -98,6 +99,43 @@ def test_trends_seasonality_and_volatility_calculations() -> None:
     assert len(vol["by_market"]) == 2
     # Linear step of +3.0/week over 4 consecutive weeks -> rolling std = std([0,3,6,9]) = sqrt(15) ~ 3.873
     assert vol["by_vegetable"][0]["retail_mean_rolling_std"] == pytest.approx(3.873, abs=1e-2)
+
+
+def test_volatility_distinguishes_temporal_from_cross_sectional_variation() -> None:
+    # Constant prices over time within each market (temporal std = 0),
+    # but Colombo = 200.0 vs Kandy = 100.0 (between-market std > 0, pooled std > 0).
+    rows = []
+    for mkt, r_price, f_price in (("Colombo", 200.0, 120.0), ("Kandy", 100.0, 60.0)):
+        for wk in range(1, 5):
+            rows.append(
+                {
+                    "Year_Week": f"2014-w{wk}",
+                    "year": 2014,
+                    "week": f"w{wk}",
+                    "retail_market": mkt,
+                    "vegetable_type": "CARROT",
+                    "mean_farmer_price": f_price,
+                    "retail_price": r_price,
+                    "week_number": wk,
+                    "year_week": f"2014-W{wk:02d}",
+                }
+            )
+    df = pd.DataFrame(rows)
+    vol = compute_volatility_analysis(df, rolling_window=4)
+    veg = vol["by_vegetable"][0]
+
+    assert veg["retail_within_series_mean_std"] == pytest.approx(0.0)
+    assert veg["retail_within_series_mean_cv_pct"] == pytest.approx(0.0)
+    assert veg["retail_mean_rolling_std"] == pytest.approx(0.0)
+    assert veg["retail_between_market_std"] > 0.0
+    assert veg["retail_pooled_std"] > 0.0
+
+    # Shared histogram bin edges span combined min..max with uniform width
+    edges = _compute_shared_histogram_bins(df["retail_price"], df["mean_farmer_price"], num_bins=10)
+    assert len(edges) == 11
+    assert edges[0] == pytest.approx(60.0)
+    assert edges[-1] == pytest.approx(200.0)
+    assert pd.Series(edges).diff().dropna().nunique() == 1
 
 
 def test_farmer_retail_relationships_and_outlier_flagging() -> None:
