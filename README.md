@@ -2,93 +2,96 @@
 
 **Reusable Regime-Aware, Uncertainty-Calibrated and Explainable Framework for Agricultural Price Forecasting in Sri Lanka**
 
-## Current Milestone: Dataset Audit v0.1
+## 1. Current Research & Implementation Status
 
-Dataset Audit v0.1 provides a reusable data inspection module (`src/agriprice_uq/data/audit.py`) and CLI script (`experiments/run_dataset_audit.py`) to inspect any user-supplied CSV dataset without modifying the original file.
+| Stage / Component | Module & CLI | Status | Summary |
+| --- | --- | --- | --- |
+| Dataset Audit | `src/agriprice_uq/data/audit.py`, `experiments/run_dataset_audit.py` | **VERIFIED** | Audits `61,152 × 16` raw CSV (`0` exact duplicates, `2,357` missing `mean_farmer_price`, `61,152` missing `Unnamed: 15`). |
+| Data Preprocessing | `src/agriprice_uq/data/preprocessing.py`, `experiments/run_preprocessing.py` | **VERIFIED** | Removes 100%-empty `Unnamed: 15`, validates schema/types/dates, sorts chronologically, preserves missingness (`61,152 × 19`). |
+| Temporal Analysis (Increment 1) | `src/agriprice_uq/data/temporal.py`, `experiments/run_temporal_analysis.py` | **VERIFIED** | Confirms `364` contiguous weekly periods (`2013-W01`–`2019-W52`, sequential index `0..363`) and 14-day ISO jump at `2015-W52 → 2016-W01`. |
+| Panel Completeness (Increment 2) | `src/agriprice_uq/data/panel.py`, `experiments/run_panel_analysis.py` | **VERIFIED** | Confirms `168` continuous series (`12` vegetables × `14` markets), `0` duplicate keys, `100%` `retail_price` availability, and `2` completely missing + `3` highly incomplete `mean_farmer_price` series. |
+| Exploratory Data Analysis (EDA) | `src/agriprice_uq/data/eda.py`, `experiments/run_eda.py` | **VERIFIED** | Computes grouped distributions, trends, seasonality, separated within-series vs cross-market volatility, farmer–retail spreads/correlations, Tukey IQR flags (`0` deleted), and 300-DPI figures. |
+| Chronological Split Protocol | `configs/` (pending) | **OPEN / NOT DONE** | Train / calibration / test split dates and target-selection protocol to be finalised before baseline forecasting. |
+| Baseline Forecasting (E1), Regimes, UQ, Explainability | `forecasting/`, `regimes/`, `uncertainty/`, `explainability/` | **NOT DONE** | Package stubs only; deferred to subsequent milestones. |
 
-Implemented capabilities:
-- Load a CSV dataset using `pandas`
-- Report dataset dimensions (row and column counts)
-- Display column names and data types
-- Calculate per-column and overall missing-value counts and percentages
-- Identify completely duplicated rows
-- Generate basic numerical descriptive statistics
-- Save structured audit results to a JSON report
-- Handle missing files, empty datasets, and invalid inputs gracefully
+## 2. Dataset Provenance & Attribution
 
-## Real-Data Audit Evidence
+- **Dataset:** Sri Lankan Weekly Vegetable Retail & Farmer Price Dataset (`teamSynapse/sri-lanka-weekly-vegetable-retail-farmer-price-dataset` on Hugging Face Hub: `https://huggingface.co/datasets/teamSynapse/sri-lanka-weekly-vegetable-retail-farmer-price-dataset`)
+- **Curators:** Ranuga Weerasekara, Heshan Nethmina, Manuja Ranathunga, Vinma Wettasinghe, and Dinithi Navodya — Department of Computer Science & Engineering, University of Moratuwa, Sri Lanka.
+- **License:** Creative Commons Attribution 4.0 International (`CC-BY-4.0`).
+- **Local Raw Copy:** `data/raw/sri-lanka-weekly-vegetable-retail-farmer-price-dataset.csv` (`6,077,460` bytes; SHA-256 `bf41410af704319d87edd0f06528337a0ae6ea7e6e9bc4848be4840109679578`). Never modified by any script.
+- **Coverage Note:** Measured `year` values in the downloaded CSV span `2013`–`2019` (`364` weeks, `w1`–`w52` per year). Any `2024` period mentioned in external repository notes is not present in this CSV file.
 
-An initial structural audit (`Dataset Audit v0.1`) has been executed on the public Sri Lankan vegetable price dataset (`teamSynapse/sri-lanka-weekly-vegetable-retail-farmer-price-dataset` on Hugging Face, stored under `data/raw/`), with generated audit artefacts saved under `results/audits/`:
+## 3. Installation & Tested Environment
 
-- `results/audits/dataset_audit.json` — machine-readable JSON audit report (`61,152` rows × `16` columns, `0` duplicate rows)
-- `results/audits/dataset_summary.md` — structured summary of schema, missingness, numerical statistics, provenance, and limitations
-- `results/audits/data_quality_report.csv` — column-level data quality table
-
-Automated unit and CLI tests in `tests/test_dataset_audit.py` continue to use isolated synthetic datasets only.
-
-## Installation (Python 3.12)
-
-Activate the existing virtual environment and install the package in editable mode with development dependencies:
+Requires **Python 3.12+**. Tested with Python `3.12.16`, `pandas 2.3.3`, `numpy 2.5.5`, `matplotlib 3.11.2`, and `pytest 9.2.0`.
 
 ```bash
 source .venv/bin/activate
 pip install -e ".[dev]"
 ```
 
-## Running the Dataset Audit
+## 4. Reproducible Execution Commands
 
-Using the dataset CSV in `data/raw/`:
+All commands use project-relative paths and leave `data/raw/` and `data/processed/` unmodified during read-only analyses.
 
+### Stage 1: Dataset Audit
 ```bash
 python experiments/run_dataset_audit.py \
   --input data/raw/sri-lanka-weekly-vegetable-retail-farmer-price-dataset.csv \
   --output-dir results/audits \
   --report-name dataset_audit.json
 ```
+Outputs in `results/audits/`: `dataset_audit.json`, `dataset_summary.md`, `data_quality_report.csv`.
 
-Optional flags:
-- `-i`, `--input`: Path to the input CSV file (required)
-- `-o`, `--output-dir`: Directory where the JSON report is saved (default: `results/audits`)
-- `--report-name`: Optional output JSON filename (defaults to `<csv_stem>_audit.json`)
-
-## Running Automated Tests
-
-```bash
-pytest
-```
-
-## Milestone 3: Data Preprocessing Pipeline
-
-The reusable preprocessing module (`src/agriprice_uq/data/preprocessing.py`) and CLI script (`experiments/run_preprocessing.py`) validate, clean, and structure the raw dataset without modifying `data/raw/`.
-
+### Stage 2: Data Preprocessing
 ```bash
 python experiments/run_preprocessing.py \
   --input data/raw/sri-lanka-weekly-vegetable-retail-farmer-price-dataset.csv \
   --output-dir data/processed \
   --missing-strategy preserve
 ```
+Outputs in `data/processed/`: `agricultural_prices_cleaned.csv` (`61,152 × 19`), `preprocessing_report.json`, `preprocessing_log.csv`.
 
-Generated artefacts under `data/processed/`:
-- `agricultural_prices_cleaned.csv` — cleaned and chronologically sorted panel (`61,152` rows × `19` columns)
-- `preprocessing_report.json` — full validation, missingness analysis, temporal step diagnostics, plausibility flags, and raw SHA-256 checksums
-- `preprocessing_log.csv` — step-by-step transformation log
-
-Key preprocessing decisions & caveats:
-- Default missing-value strategy is `preserve` (no imputation), retaining all `2,357` missing `mean_farmer_price` entries because missingness is systematic (including two 100%-missing series: `Anuradhapura`–`TOMATOES` and `Thambuththegama`–`TOMATOES`) and avoiding future-to-past data leakage.
-- `week_start_date` is derived as the ISO-8601 Monday for `(year, week_number)`, which exhibits a 14-day step between `2015-w52` (`2015-12-21`) and `2016-w1` (`2016-01-04`) because ISO year 2015 has 53 weeks while the raw CSV encodes `w1`–`w52` per year.
-- `252` observations where `mean_farmer_price > retail_price` are flagged in `preprocessing_report.json` and retained without modification for domain investigation.
-
-## Temporal Analysis (Increment 1)
-
-The temporal coverage and continuity module (`src/agriprice_uq/data/temporal.py`) and CLI script (`experiments/run_temporal_analysis.py`) validate temporal fields, construct a 0-based sequential index `(year - base_year) * 52 + (week_number - 1)` without inserting artificial observations, detect missing/duplicate weekly periods across the complete expected range, and compare sequential steps with derived ISO-8601 `week_start_date` intervals.
-
+### Stage 3: Temporal Coverage & Continuity Analysis
 ```bash
 python experiments/run_temporal_analysis.py \
   --input data/processed/agricultural_prices_cleaned.csv \
   --output-dir results/eda
 ```
+Output in `results/eda/`: `temporal_coverage_report.json`.
 
-Generated artefact under `results/eda/`:
-- `temporal_coverage_report.json` — covers `2013`–`2019` (`364` observed weekly periods, `0` aggregate missing periods, `0` duplicate panel keys, contiguous sequential index `0..363`, and `1` irregular 14-day ISO calendar transition between `2015-W52` and `2016-W01`).
+### Stage 4: Panel Completeness & Target Availability Analysis
+```bash
+python experiments/run_panel_analysis.py \
+  --input data/processed/agricultural_prices_cleaned.csv \
+  --output-dir results/eda
+```
+Outputs in `results/eda/`: `panel_completeness_report.json`, `panel_series_summary.csv`, `missing_farmer_price_analysis.csv`, `missing_retail_price_analysis.csv`, `panel_analysis_summary.md`.
 
-> **Scope Caveat:** Aggregate temporal coverage (`364` observed periods across the dataset) does **not** establish per-series panel completeness or price availability across individual `(retail_market, vegetable_type)` series.
+### Stage 5: Exploratory Data Analysis (EDA)
+```bash
+python experiments/run_eda.py \
+  --input data/processed/agricultural_prices_cleaned.csv \
+  --output-dir results/eda
+```
+Outputs in `results/eda/`: `descriptive_statistics.csv`, `eda_report.json`, `eda_summary.md`, `price_distribution.png`, `price_trends.png`, `volatility_analysis.png`.
+
+## 5. Running Automated Tests
+
+All unit and CLI tests use isolated synthetic datasets in temporary directories and do not modify `data/raw/` or `data/processed/`.
+
+```bash
+pytest -v
+```
+
+## 6. Key Methodological Decisions & Known Limitations
+
+- **Conservative Missing-Value Preservation:** Default preprocessing (`--missing-strategy preserve`) retains all `2,357` missing `mean_farmer_price` entries without imputation. Missingness is systematic (e.g., `Anuradhapura`–`TOMATOES` and `Thambuththegama`–`TOMATOES` have `0/364` observed farmer prices; `Puttalam`–`TOMATOES` has `15/364`), so global imputation prior to splitting would introduce bias or future-to-past leakage.
+- **Sequential Weekly Indexing vs ISO Calendar Dates:** `week_start_date` is an ISO-8601 Monday proxy and exhibits a `14`-day jump between `2015-W52` (`2015-12-21`) and `2016-W01` (`2016-01-04`) because ISO year `2015` has `53` weeks whereas the source encodes `w1`–`w52` per year. Downstream lag features should index on the contiguous `52`-week `sequential_index` (`0..363`).
+- **Flagged Anomalies Retained:** `252` rows where `mean_farmer_price > retail_price` and Tukey `1.5 × IQR` extreme price observations are flagged diagnostically and retained without deletion.
+- **Volatility Separation:** EDA reports within-series temporal volatility separately from between-market and between-vegetable cross-sectional variation, and uses shared histogram bin edges (`34.9 LKR`) when comparing farmer and retail distributions.
+
+## 7. AI-Assisted Development Disclosure
+
+AI-assisted software engineering tools were used during development for modular code scaffolding, automated test drafting, and technical code review under the student's direction. All research design decisions, dataset inspections, verification runs, and final code reviews remain the responsibility of the student author, who should adapt this statement to match any university-specific declaration form required for final submission.
