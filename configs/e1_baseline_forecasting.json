@@ -1,0 +1,59 @@
+{
+  "experiment_id": "E1_baseline_forecasting",
+  "version": "0.1.0",
+  "input_csv": "data/processed/agricultural_prices_cleaned.csv",
+  "output_dir": "results/forecasting/e1",
+  "primary_target": "retail_price",
+  "secondary_target": "mean_farmer_price",
+  "evaluate_secondary_target": true,
+  "require_complete_series": true,
+  "temporal_design": {
+    "weeks_per_year": 52,
+    "seasonal_period": 52,
+    "train_start_seq_idx": 0,
+    "train_end_seq_idx": 259,
+    "val_start_seq_idx": 260,
+    "val_end_seq_idx": 311,
+    "test_start_seq_idx": 312,
+    "test_end_seq_idx": 363,
+    "horizon": 4,
+    "origin_step": 4,
+    "evaluation_mode": "expanding_window"
+  },
+  "models": {
+    "naive": {
+      "enabled": true
+    },
+    "seasonal_naive": {
+      "enabled": true,
+      "seasonal_period": 52
+    },
+    "moving_average": {
+      "enabled": true,
+      "candidate_windows": [4, 8, 12]
+    },
+    "simple_exponential_smoothing": {
+      "enabled": true
+    },
+    "holt_linear": {
+      "enabled": true,
+      "candidate_damped": [false, true]
+    },
+    "holt_winters": {
+      "enabled": true,
+      "seasonal_period": 52,
+      "seasonal_type": "add",
+      "min_seasonal_eta2": 0.10
+    },
+    "arima": {
+      "enabled": true,
+      "candidate_orders": [[1, 1, 0], [0, 1, 1], [1, 1, 1], [2, 1, 0]]
+    },
+    "sarima": {
+      "enabled": true,
+      "order": [1, 0, 0],
+      "seasonal_order": [1, 1, 0, 52],
+      "min_seasonal_eta2": 0.15
+    }
+  }
+}
