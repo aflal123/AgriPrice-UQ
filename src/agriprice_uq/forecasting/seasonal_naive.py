@@ -8,6 +8,7 @@ from agriprice_uq.forecasting.base import (
     BaseForecaster,
     ForecastingError,
     validate_horizon,
+    validate_observed_history,
     validate_training_series,
 )
 
@@ -40,6 +41,22 @@ class SeasonalNaiveForecaster(BaseForecaster):
             )
         m = self.seasonal_period
         seasonal_tail = self._y_train[-m:]
+        return np.array(
+            [seasonal_tail[step % m] for step in range(h)], dtype=np.float64
+        )
+
+    def predict_from_history(
+        self,
+        y_history: np.ndarray | list[float],
+        horizon: int = 1,
+    ) -> np.ndarray:
+        """Predict from trailing ``seasonal_period`` cycle of ``y_history`` without refitting."""
+        h = validate_horizon(horizon)
+        hist, _ = validate_observed_history(
+            self._y_train, y_history, min_length=self.min_train_length
+        )
+        m = self.seasonal_period
+        seasonal_tail = hist[-m:]
         return np.array(
             [seasonal_tail[step % m] for step in range(h)], dtype=np.float64
         )

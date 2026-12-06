@@ -9,8 +9,10 @@ description = "Reusable Regime-Aware, Uncertainty-Calibrated and Explainable Fra
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "lightgbm>=4.5",
     "matplotlib>=3.8",
     "pandas>=2.2,<3.0",
+    "pyyaml>=6.0",
     "statsmodels>=0.14",
 ]
 

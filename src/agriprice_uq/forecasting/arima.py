@@ -13,6 +13,7 @@ from agriprice_uq.forecasting.base import (
     BaseForecaster,
     ForecastingError,
     validate_horizon,
+    validate_observed_history,
     validate_training_series,
 )
 
@@ -61,6 +62,31 @@ class ARIMAForecaster(BaseForecaster):
         preds = np.asarray(self._fit_result.forecast(steps=h), dtype=np.float64)
         if not np.all(np.isfinite(preds)):
             raise RuntimeError("ARIMA produced non-finite forecasts.")
+        return preds
+
+    def predict_from_history(
+        self,
+        y_history: np.ndarray | list[float],
+        horizon: int = 1,
+    ) -> np.ndarray:
+        """Advance Kalman state with newly observed weeks using fixed training MLE params."""
+        h = validate_horizon(horizon)
+        if self._fit_result is None:
+            raise ForecastingError(
+                "ARIMAForecaster must be fitted before predict_from_history()."
+            )
+        _, new_obs = validate_observed_history(
+            self._y_train, y_history, min_length=self.min_train_length
+        )
+        if len(new_obs) == 0:
+            return self.predict(h)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", UserWarning)
+            warnings.simplefilter("ignore", RuntimeWarning)
+            extended_res = self._fit_result.extend(new_obs)
+            preds = np.asarray(extended_res.forecast(steps=h), dtype=np.float64)
+        if not np.all(np.isfinite(preds)):
+            raise RuntimeError("ARIMA produced non-finite forecasts after state extension.")
         return preds
 
 
@@ -135,4 +161,29 @@ class SARIMAForecaster(BaseForecaster):
         preds = np.asarray(self._fit_result.forecast(steps=h), dtype=np.float64)
         if not np.all(np.isfinite(preds)):
             raise RuntimeError("SARIMA produced non-finite forecasts.")
+        return preds
+
+    def predict_from_history(
+        self,
+        y_history: np.ndarray | list[float],
+        horizon: int = 1,
+    ) -> np.ndarray:
+        """Advance Kalman state with newly observed weeks using fixed training MLE params."""
+        h = validate_horizon(horizon)
+        if self._fit_result is None:
+            raise ForecastingError(
+                "SARIMAForecaster must be fitted before predict_from_history()."
+            )
+        _, new_obs = validate_observed_history(
+            self._y_train, y_history, min_length=self.min_train_length
+        )
+        if len(new_obs) == 0:
+            return self.predict(h)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", UserWarning)
+            warnings.simplefilter("ignore", RuntimeWarning)
+            extended_res = self._fit_result.extend(new_obs)
+            preds = np.asarray(extended_res.forecast(steps=h), dtype=np.float64)
+        if not np.all(np.isfinite(preds)):
+            raise RuntimeError("SARIMA produced non-finite forecasts after state extension.")
         return preds

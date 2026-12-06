@@ -21,13 +21,25 @@ class TemporalSplitConfig:
     seasonal_period: int = 52
     train_start_seq_idx: int = 0
     train_end_seq_idx: int = 259
-    val_start_seq_idx: int = 260
-    val_end_seq_idx: int = 311
+    calibration_start_seq_idx: int = 260
+    calibration_end_seq_idx: int = 311
     test_start_seq_idx: int = 312
     test_end_seq_idx: int = 363
-    horizon: int = 4
-    origin_step: int = 4
-    evaluation_mode: str = "expanding_window"
+    horizon: int = 1
+    origin_step: int = 1
+    evaluation_mode: str = "fixed_fit_one_step_rolling_inputs"
+    split_approved: bool = False
+    split_status: str = "PROPOSED"
+
+    @property
+    def val_start_seq_idx(self) -> int:
+        """Backward-compatible alias for the post-train calibration start index."""
+        return self.calibration_start_seq_idx
+
+    @property
+    def val_end_seq_idx(self) -> int:
+        """Backward-compatible alias for the post-train calibration end index."""
+        return self.calibration_end_seq_idx
 
     def __post_init__(self) -> None:
         if self.weeks_per_year < 1 or self.seasonal_period < 1:
@@ -38,18 +50,179 @@ class TemporalSplitConfig:
             0
             <= self.train_start_seq_idx
             <= self.train_end_seq_idx
-            < self.val_start_seq_idx
-            <= self.val_end_seq_idx
+            < self.calibration_start_seq_idx
+            <= self.calibration_end_seq_idx
             < self.test_start_seq_idx
             <= self.test_end_seq_idx
         ):
             raise ForecastingError(
                 f"Invalid chronological split boundaries: {asdict(self)}"
             )
-        if self.evaluation_mode != "expanding_window":
+        if self.evaluation_mode not in (
+            "fixed_fit_one_step_rolling_inputs",
+            "expanding_window",
+        ):
             raise ForecastingError(
-                f"Unsupported evaluation_mode '{self.evaluation_mode}'; expected 'expanding_window'."
+                f"Unsupported evaluation_mode '{self.evaluation_mode}'."
             )
+        if not str(self.split_status).strip():
+            raise ForecastingError("split_status must be a non-empty string.")
+
+
+def split_config_from_dict(
+    temporal_cfg: dict[str, Any],
+    *,
+    split_approved: bool = False,
+    split_status: str = "PROPOSED",
+) -> TemporalSplitConfig:
+    """Build ``TemporalSplitConfig`` supporting calibration_* or legacy val_* keys."""
+    cal_start = temporal_cfg.get(
+        "calibration_start_seq_idx", temporal_cfg.get("val_start_seq_idx")
+    )
+    cal_end = temporal_cfg.get(
+        "calibration_end_seq_idx", temporal_cfg.get("val_end_seq_idx")
+    )
+    if cal_start is None or cal_end is None:
+        raise ForecastingError(
+            "temporal_design must define calibration_start_seq_idx and calibration_end_seq_idx."
+        )
+    return TemporalSplitConfig(
+        weeks_per_year=int(temporal_cfg["weeks_per_year"]),
+        seasonal_period=int(temporal_cfg["seasonal_period"]),
+        train_start_seq_idx=int(temporal_cfg["train_start_seq_idx"]),
+        train_end_seq_idx=int(temporal_cfg["train_end_seq_idx"]),
+        calibration_start_seq_idx=int(cal_start),
+        calibration_end_seq_idx=int(cal_end),
+        test_start_seq_idx=int(temporal_cfg["test_start_seq_idx"]),
+        test_end_seq_idx=int(temporal_cfg["test_end_seq_idx"]),
+        horizon=int(temporal_cfg["horizon"]),
+        origin_step=int(temporal_cfg["origin_step"]),
+        evaluation_mode=str(
+            temporal_cfg.get("evaluation_mode", "fixed_fit_one_step_rolling_inputs")
+        ),
+        split_approved=bool(split_approved),
+        split_status=str(split_status),
+    )
+
+
+def generate_dev_origins(
+    train_start_seq_idx: int,
+    train_end_seq_idx: int,
+    min_train_history: int = 2,
+    n_folds: int = 26,
+    horizon: int = 1,
+    origin_step: int = 1,
+) -> list[tuple[int, list[int]]]:
+    """Generate internal development origins strictly inside the training window.
+
+    All origin histories and evaluation targets remain strictly ``<= train_end_seq_idx`` so
+    neither the calibration block nor the test block is touched during model/feature selection.
+    """
+    if min_train_history < 1 or n_folds < 1 or horizon < 1 or origin_step < 1:
+        raise ForecastingError(
+            "min_train_history, n_folds, horizon, and origin_step must all be >= 1."
+        )
+    earliest_origin = train_start_seq_idx + min_train_history - 1
+    latest_origin = train_end_seq_idx - horizon
+    if earliest_origin > latest_origin:
+        raise ForecastingError(
+            f"Training window [{train_start_seq_idx}, {train_end_seq_idx}] cannot support "
+            f"min_train_history={min_train_history} and horizon={horizon}."
+        )
+    requested_first = latest_origin - (n_folds - 1) * origin_step
+    first_origin = max(earliest_origin, requested_first)
+    # Align step from latest_origin backward so final origin reaches latest_origin cleanly
+    origins: list[tuple[int, list[int]]] = []
+    for origin in range(first_origin, latest_origin + 1, origin_step):
+        targets = list(range(origin + 1, origin + horizon + 1))
+        origins.append((origin, targets))
+    return origins
+
+
+def build_split_manifest(
+    split: TemporalSplitConfig,
+    dev_origins: list[tuple[int, list[int]]] | None = None,
+    calibration_origins: list[tuple[int, list[int]]] | None = None,
+    test_origins: list[tuple[int, list[int]]] | None = None,
+) -> dict[str, Any]:
+    """Verify strict chronological separation and return an explicit split manifest."""
+    cal_origins = (
+        calibration_origins
+        if calibration_origins is not None
+        else generate_expanding_origins(
+            split.calibration_start_seq_idx,
+            split.calibration_end_seq_idx,
+            split.horizon,
+            split.origin_step,
+        )
+    )
+    tst_origins = (
+        test_origins
+        if test_origins is not None
+        else generate_expanding_origins(
+            split.test_start_seq_idx,
+            split.test_end_seq_idx,
+            split.horizon,
+            split.origin_step,
+        )
+    )
+
+    if dev_origins:
+        for origin, targets in dev_origins:
+            if origin < split.train_start_seq_idx or max(targets) > split.train_end_seq_idx:
+                raise ForecastingError(
+                    f"Dev origin ({origin}, {targets}) escapes training window "
+                    f"[{split.train_start_seq_idx}, {split.train_end_seq_idx}]."
+                )
+    for origin, targets in cal_origins:
+        if (
+            origin < split.train_end_seq_idx
+            or min(targets) < split.calibration_start_seq_idx
+            or max(targets) > split.calibration_end_seq_idx
+        ):
+            raise ForecastingError(
+                f"Calibration origin ({origin}, {targets}) violates calibration block "
+                f"[{split.calibration_start_seq_idx}, {split.calibration_end_seq_idx}]."
+            )
+    for origin, targets in tst_origins:
+        if (
+            origin < split.calibration_end_seq_idx
+            or min(targets) < split.test_start_seq_idx
+            or max(targets) > split.test_end_seq_idx
+        ):
+            raise ForecastingError(
+                f"Test origin ({origin}, {targets}) violates test block "
+                f"[{split.test_start_seq_idx}, {split.test_end_seq_idx}]."
+            )
+
+    return {
+        "split_approved": bool(split.split_approved),
+        "split_status": split.split_status,
+        "weeks_per_year": split.weeks_per_year,
+        "seasonal_period": split.seasonal_period,
+        "horizon": split.horizon,
+        "origin_step": split.origin_step,
+        "evaluation_mode": split.evaluation_mode,
+        "train_range": {
+            "start": split.train_start_seq_idx,
+            "end": split.train_end_seq_idx,
+            "length": split.train_end_seq_idx - split.train_start_seq_idx + 1,
+        },
+        "calibration_range": {
+            "start": split.calibration_start_seq_idx,
+            "end": split.calibration_end_seq_idx,
+            "length": split.calibration_end_seq_idx - split.calibration_start_seq_idx + 1,
+        },
+        "test_range": {
+            "start": split.test_start_seq_idx,
+            "end": split.test_end_seq_idx,
+            "length": split.test_end_seq_idx - split.test_start_seq_idx + 1,
+        },
+        "dev_origin_count": len(dev_origins) if dev_origins is not None else 0,
+        "calibration_origin_count": len(cal_origins),
+        "test_origin_count": len(tst_origins),
+        "disjointness_verified": True,
+    }
 
 
 def generate_expanding_origins(

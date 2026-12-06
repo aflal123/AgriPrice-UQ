@@ -50,6 +50,22 @@ def validate_training_series(
     return arr
 
 
+def validate_observed_history(
+    y_train: np.ndarray | None,
+    y_history: np.ndarray | list[float] | Any,
+    min_length: int = 1,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Validate observed history ending at forecast origin and extract post-train tail."""
+    if y_train is None:
+        raise ForecastingError("Forecaster must be fitted before predict_from_history().")
+    hist = validate_training_series(y_history, min_length=max(min_length, len(y_train)))
+    if not np.allclose(hist[: len(y_train)], y_train, rtol=1e-12, atol=1e-12):
+        raise ForecastingError(
+            "Observed history prefix must match the fitted training series."
+        )
+    return hist, hist[len(y_train) :]
+
+
 class BaseForecaster(ABC):
     """Abstract base class for statistical time-series baseline forecasters."""
 
@@ -96,3 +112,12 @@ class BaseForecaster(ABC):
             status="success",
             error_message=None,
         )
+
+    def predict_from_history(
+        self,
+        y_history: np.ndarray | list[float],
+        horizon: int = 1,
+    ) -> np.ndarray:
+        """Forecast ``horizon`` steps ahead from ``y_history`` using training-fitted params."""
+        validate_observed_history(self._y_train, y_history, min_length=self.min_train_length)
+        return self.predict(horizon)

@@ -8,6 +8,7 @@ from agriprice_uq.forecasting.base import (
     BaseForecaster,
     ForecastingError,
     validate_horizon,
+    validate_observed_history,
     validate_training_series,
 )
 
@@ -29,3 +30,15 @@ class NaiveForecaster(BaseForecaster):
         if self._y_train is None:
             raise ForecastingError("NaiveForecaster must be fitted before predict().")
         return np.full(h, float(self._y_train[-1]), dtype=np.float64)
+
+    def predict_from_history(
+        self,
+        y_history: np.ndarray | list[float],
+        horizon: int = 1,
+    ) -> np.ndarray:
+        """Predict persistence from the latest observed pre-origin value without refitting."""
+        h = validate_horizon(horizon)
+        hist, _ = validate_observed_history(
+            self._y_train, y_history, min_length=self.min_train_length
+        )
+        return np.full(h, float(hist[-1]), dtype=np.float64)

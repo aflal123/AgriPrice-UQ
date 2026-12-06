@@ -14,20 +14,20 @@ from agriprice_uq.forecasting import (
 )
 
 
-DEFAULT_CONFIG_PATH = Path("configs") / "e1_baseline_forecasting.json"
+DEFAULT_CONFIG_PATH = Path("configs") / "e1_point_baselines.yaml"
 
 
 def build_parser() -> argparse.ArgumentParser:
     """Create CLI argument parser for E1 baseline forecasting."""
     parser = argparse.ArgumentParser(
-        description="Execute E1 Baseline Agricultural Price Forecasting experiments."
+        description="Execute E1 Baseline Agricultural Price Forecasting (1-week-ahead)."
     )
     parser.add_argument(
         "-c",
         "--config",
         default=DEFAULT_CONFIG_PATH,
         type=Path,
-        help=f"Path to E1 config JSON (default: {DEFAULT_CONFIG_PATH}).",
+        help=f"Path to E1 config YAML/JSON (default: {DEFAULT_CONFIG_PATH}).",
     )
     parser.add_argument(
         "-i",
@@ -41,13 +41,18 @@ def build_parser() -> argparse.ArgumentParser:
         "--output-dir",
         default=None,
         type=Path,
-        help="Optional override directory for E1 outputs.",
+        help="Optional override directory for versioned E1 outputs.",
     )
     parser.add_argument(
         "--n-jobs",
         default=4,
         type=int,
         help="Number of worker processes for parallel series evaluation (default: 4).",
+    )
+    parser.add_argument(
+        "--allow-proposed-split",
+        action="store_true",
+        help="Explicit opt-in to run when split_approved=false (marked PROPOSED/unapproved).",
     )
     return parser
 
@@ -63,15 +68,17 @@ def main(argv: Sequence[str] | None = None) -> int:
             input_csv=args.input,
             output_dir=args.output_dir,
             n_jobs=max(1, int(args.n_jobs)),
+            allow_proposed_split=bool(args.allow_proposed_split),
         )
     except (DatasetAuditError, ForecastingError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
 
-    overall = eval_df.loc[eval_df["aggregation_level"] == "overall"].sort_values(
-        ["target", "median_mase"], ascending=[True, True], na_position="last"
-    )
-    print("AgriPrice-UQ E1 Baseline Forecasting Summary:")
+    overall = eval_df.loc[
+        (eval_df["evaluation_split"] == "test")
+        & (eval_df["aggregation_level"] == "overall")
+    ].sort_values(["median_mase"], ascending=[True], na_position="last")
+    print("AgriPrice-UQ E1 Point-Forecast Baselines Summary (Test Window):")
     print(
         overall[
             [
@@ -80,7 +87,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "num_series_evaluated",
                 "mean_mae",
                 "median_mae",
-                "mean_smape",
+                "mean_mase",
                 "median_mase",
             ]
         ].to_string(index=False)

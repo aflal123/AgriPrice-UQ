@@ -28,14 +28,22 @@ from agriprice_uq.forecasting.pipeline import (
     load_e1_config,
     run_e1_baseline_pipeline,
 )
+from agriprice_uq.forecasting.pooled_lgbm import (
+    PooledFeatureSpec,
+    PooledLightGBMForecaster,
+    compute_pre_origin_feature_row,
+)
 from agriprice_uq.forecasting.seasonal_naive import SeasonalNaiveForecaster
 from agriprice_uq.forecasting.validation import (
     TemporalSplitConfig,
     assess_series_eligibility,
+    build_split_manifest,
     compute_seasonal_strength_eta2,
+    generate_dev_origins,
     generate_expanding_origins,
     prepare_sequential_panel,
     run_adf_stationarity_check,
+    split_config_from_dict,
 )
 
 __all__ = [
@@ -48,23 +56,29 @@ __all__ = [
     "HoltWintersForecaster",
     "MovingAverageForecaster",
     "NaiveForecaster",
+    "PooledFeatureSpec",
+    "PooledLightGBMForecaster",
     "SARIMAForecaster",
     "SeasonalNaiveForecaster",
     "SimpleExponentialSmoothingForecaster",
     "TemporalSplitConfig",
     "aggregate_series_metrics",
     "assess_series_eligibility",
+    "build_split_manifest",
     "compute_forecast_metrics",
     "compute_mae",
     "compute_mase",
+    "compute_pre_origin_feature_row",
     "compute_rmse",
     "compute_seasonal_strength_eta2",
     "compute_smape",
+    "generate_dev_origins",
     "generate_expanding_origins",
     "load_e1_config",
     "prepare_sequential_panel",
     "run_adf_stationarity_check",
     "run_e1_baseline_pipeline",
+    "split_config_from_dict",
     "validate_horizon",
     "validate_training_series",
 ]

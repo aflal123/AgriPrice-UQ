@@ -1,12 +1,19 @@
-"""End-to-end E1 baseline agricultural price forecasting pipeline."""
+"""End-to-end chronological E1 baseline point-forecasting pipeline (1-week-ahead)."""
 
 from __future__ import annotations
 
 from concurrent.futures import ProcessPoolExecutor
 from datetime import datetime, timezone
+import hashlib
+import importlib.metadata
 import json
 from pathlib import Path
+import platform
+import subprocess
+import sys
+import time
 from typing import Any
+import warnings
 
 import matplotlib
 
@@ -14,790 +21,1169 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import yaml
 
-from agriprice_uq.data.audit import InvalidDatasetError, load_csv_dataset
-from agriprice_uq.data.panel import _to_json_safe
-from agriprice_uq.data.preprocessing import compute_file_sha256
-from agriprice_uq.forecasting.arima import ARIMAForecaster, SARIMAForecaster
+from agriprice_uq.data.preprocessing import (
+    InvalidDatasetError,
+    compute_file_sha256,
+)
+from agriprice_uq.forecasting.arima import ARIMAForecaster
 from agriprice_uq.forecasting.base import BaseForecaster, ForecastingError
 from agriprice_uq.forecasting.evaluation import (
     aggregate_series_metrics,
     compute_forecast_metrics,
+    compute_mae,
+    compute_mase,
 )
 from agriprice_uq.forecasting.exponential_smoothing import (
     HoltExponentialSmoothingForecaster,
     HoltWintersForecaster,
     SimpleExponentialSmoothingForecaster,
 )
-from agriprice_uq.forecasting.moving_average import MovingAverageForecaster
 from agriprice_uq.forecasting.naive import NaiveForecaster
+from agriprice_uq.forecasting.pooled_lgbm import PooledLightGBMForecaster
 from agriprice_uq.forecasting.seasonal_naive import SeasonalNaiveForecaster
 from agriprice_uq.forecasting.validation import (
     TemporalSplitConfig,
     assess_series_eligibility,
+    build_split_manifest,
     compute_seasonal_strength_eta2,
+    generate_dev_origins,
     generate_expanding_origins,
     prepare_sequential_panel,
     run_adf_stationarity_check,
+    split_config_from_dict,
 )
 
 
-E1_PIPELINE_VERSION = "0.1.0"
-DEFAULT_CONFIG_PATH = Path("configs") / "e1_baseline_forecasting.json"
+E1_PIPELINE_VERSION = "2.0.0-e1-point"
+DEFAULT_CONFIG_PATH = Path("configs") / "e1_point_baselines.yaml"
+DEFAULT_CLEANED_CSV = Path("data") / "processed" / "agricultural_prices_cleaned.csv"
+DEFAULT_OUTPUT_ROOT = Path("results") / "forecasting" / "e1"
+OFFICIAL_BASELINE_MODELS: tuple[str, ...] = (
+    "naive",
+    "seasonal_naive",
+    "statistical_single",
+    "pooled_lgbm",
+)
 
 
 def load_e1_config(config_path: Path | str | None = None) -> dict[str, Any]:
-    """Load E1 forecasting configuration JSON."""
+    """Load and validate an E1 YAML or JSON forecasting configuration."""
     path = Path(config_path) if config_path is not None else DEFAULT_CONFIG_PATH
     if not path.is_file():
-        raise InvalidDatasetError(f"Forecasting config file not found: {path}")
-    return json.loads(path.read_text(encoding="utf-8"))
+        raise ForecastingError(f"E1 config file not found: {path}")
+
+    raw_text = path.read_text(encoding="utf-8")
+    if path.suffix.lower() in (".yaml", ".yml"):
+        cfg = yaml.safe_load(raw_text)
+    else:
+        cfg = json.loads(raw_text)
+    if not isinstance(cfg, dict):
+        raise ForecastingError(f"Config at {path} must deserialize to a mapping.")
+
+    required_keys = ("experiment_id", "primary_target", "temporal_design", "models")
+    missing = [k for k in required_keys if k not in cfg]
+    if missing:
+        raise ForecastingError(f"Missing required config keys: {missing}")
+
+    if str(cfg["primary_target"]) != "retail_price":
+        raise ForecastingError(
+            f"E1 primary_target must be 'retail_price', got {cfg['primary_target']!r}."
+        )
+    if bool(cfg.get("evaluate_secondary_target", False)):
+        raise ForecastingError(
+            "Secondary targets (e.g. mean_farmer_price) are disallowed in E1 until missingness/timing provenance is verified."
+        )
+
+    split = split_config_from_dict(
+        cfg["temporal_design"],
+        split_approved=bool(cfg.get("split_approved", False)),
+        split_status=str(cfg.get("split_status", "PROPOSED")),
+    )
+    if split.horizon != 1 or split.origin_step != 1:
+        raise ForecastingError(
+            f"E1 point baselines strictly require horizon=1 and origin_step=1, "
+            f"got horizon={split.horizon}, origin_step={split.origin_step}."
+        )
+
+    mase_lag = int(cfg.get("mase_scaling_lag", 1))
+    if mase_lag < 1:
+        raise ForecastingError(f"mase_scaling_lag must be >= 1, got {mase_lag!r}.")
+    cfg["mase_scaling_lag"] = mase_lag
+    cfg["random_seed"] = int(cfg.get("random_seed", 42))
+    return cfg
 
 
-def _evaluate_expanding_origins_fast(
-    y: np.ndarray,
-    origins: list[tuple[int, list[int]]],
-    horizon: int,
-    model_factory: Any,
-) -> tuple[np.ndarray, np.ndarray, dict[str, Any], str, str | None]:
-    """Run expanding-window forecasting across origins for standard statistical models."""
-    preds_all: list[float] = []
-    actuals_all: list[float] = []
-    last_params: dict[str, Any] = {}
+def _to_json_safe(obj: Any) -> Any:
+    if isinstance(obj, dict):
+        return {str(k): _to_json_safe(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_to_json_safe(v) for v in obj]
+    if isinstance(obj, Path):
+        return str(obj)
+    if isinstance(obj, (np.integer,)):
+        return int(obj)
+    if isinstance(obj, (np.floating, float)):
+        val = float(obj)
+        return val if np.isfinite(val) else None
+    if isinstance(obj, (np.bool_, bool)):
+        return bool(obj)
+    return obj
 
-    for origin, targets in origins:
-        y_hist = y[: origin + 1]
-        model: BaseForecaster = model_factory()
-        res = model.fit_predict(y_hist, horizon=horizon)
-        if res.status != "success" or not np.all(np.isfinite(res.predictions)):
-            return (
-                np.array([], dtype=np.float64),
-                np.array([], dtype=np.float64),
-                res.params,
-                "failed",
-                res.error_message or "Model failed during expanding evaluation.",
+
+def _candidate_label(spec: dict[str, Any]) -> str:
+    family = str(spec["family"]).lower()
+    if family == "arima":
+        order = "".join(str(x) for x in spec["order"])
+        return f"arima_{order}"
+    if family == "ets":
+        variant = str(spec["variant"]).lower()
+        if variant == "holt_linear":
+            return "ets_holt_damped" if spec.get("damped_trend") else "ets_holt_add"
+        return f"ets_{variant}"
+    raise ForecastingError(f"Unsupported statistical candidate family: {spec['family']!r}.")
+
+
+def _build_statistical_forecaster(spec: dict[str, Any]) -> BaseForecaster:
+    family = str(spec["family"]).lower()
+    if family == "arima":
+        order = tuple(int(x) for x in spec["order"])
+        if len(order) != 3:
+            raise ForecastingError(f"ARIMA order must have 3 elements, got {spec['order']!r}.")
+        return ARIMAForecaster(order=order)
+    if family == "ets":
+        variant = str(spec["variant"]).lower()
+        if variant == "ses":
+            return SimpleExponentialSmoothingForecaster()
+        if variant == "holt_linear":
+            return HoltExponentialSmoothingForecaster(
+                damped_trend=bool(spec.get("damped_trend", False))
             )
-        last_params = res.params
-        preds_all.extend(res.predictions.tolist())
-        actuals_all.extend(y[targets].tolist())
-
-    return (
-        np.asarray(preds_all, dtype=np.float64),
-        np.asarray(actuals_all, dtype=np.float64),
-        last_params,
-        "success",
-        None,
-    )
+        if variant == "holt_winters":
+            return HoltWintersForecaster(
+                seasonal_period=int(spec.get("seasonal_period", 52)),
+                trend=spec.get("trend", "add"),
+                seasonal=str(spec.get("seasonal", "add")),
+                damped_trend=bool(spec.get("damped_trend", False)),
+            )
+        raise ForecastingError(f"Unsupported ETS variant: {variant!r}.")
+    raise ForecastingError(f"Unsupported statistical candidate family: {family!r}.")
 
 
-def _evaluate_sarima_expanding(
-    y: np.ndarray,
-    origins: list[tuple[int, list[int]]],
-    horizon: int,
-    order: tuple[int, int, int],
-    seasonal_order: tuple[int, int, int, int],
-    maxiter: int = 30,
-) -> tuple[np.ndarray, np.ndarray, dict[str, Any], str, str | None]:
-    """Fit SARIMA up to the first test origin and advance causally via Kalman extend()."""
-    first_origin = origins[0][0]
-    model = SARIMAForecaster(
-        order=order, seasonal_order=seasonal_order, maxiter=maxiter
-    )
+def _eval_statistical_candidate_on_series(task: dict[str, Any]) -> dict[str, Any]:
+    """Fit one statistical candidate once on dev training prefix and score dev origins."""
+    y: np.ndarray = task["y"]
+    dev_origins: list[tuple[int, list[int]]] = task["dev_origins"]
+    fit_end = dev_origins[0][0]
+    y_dev_fit = y[: fit_end + 1]
+    spec = task["spec"]
+    mase_lag = int(task["mase_lag"])
+
+    model = _build_statistical_forecaster(spec)
+    if len(y_dev_fit) < model.min_train_length:
+        return {
+            "vegetable_type": task["vegetable_type"],
+            "retail_market": task["retail_market"],
+            "status": "skipped",
+            "reason": f"insufficient_dev_fit_length:{len(y_dev_fit)}<{model.min_train_length}",
+            "preds": [],
+        }
+
     try:
-        model.fit(y[: first_origin + 1])
+        model.fit(y_dev_fit)
+        preds: list[dict[str, Any]] = []
+        for origin, targets in dev_origins:
+            target_idx = targets[0]
+            yhat = float(model.predict_from_history(y[: origin + 1], horizon=1)[0])
+            preds.append(
+                {
+                    "origin_seq_idx": origin,
+                    "target_seq_idx": target_idx,
+                    "actual": float(y[target_idx]),
+                    "predicted": yhat,
+                }
+            )
+        maes = [abs(p["actual"] - p["predicted"]) for p in preds]
+        y_t = [p["actual"] for p in preds]
+        y_p = [p["predicted"] for p in preds]
+        mase_val = compute_mase(y_t, y_p, y_train=y_dev_fit, mase_lag=mase_lag)
+        return {
+            "vegetable_type": task["vegetable_type"],
+            "retail_market": task["retail_market"],
+            "status": "success",
+            "reason": None,
+            "mae": float(np.mean(maes)),
+            "mase": mase_val,
+            "preds": preds,
+        }
     except Exception as exc:
-        return (
-            np.array([], dtype=np.float64),
-            np.array([], dtype=np.float64),
-            {"order": list(order), "seasonal_order": list(seasonal_order)},
-            "failed",
-            str(exc),
-        )
-
-    preds_all: list[float] = []
-    actuals_all: list[float] = []
-    prev_origin = first_origin
-
-    for idx, (origin, targets) in enumerate(origins):
-        try:
-            if idx > 0 and origin > prev_origin:
-                model.extend_observations(y[prev_origin + 1 : origin + 1])
-                prev_origin = origin
-            preds = model.predict(horizon)
-        except Exception as exc:
-            return (
-                np.array([], dtype=np.float64),
-                np.array([], dtype=np.float64),
-                dict(model._fitted_params),
-                "failed",
-                str(exc),
-            )
-        preds_all.extend(preds.tolist())
-        actuals_all.extend(y[targets].tolist())
-
-    return (
-        np.asarray(preds_all, dtype=np.float64),
-        np.asarray(actuals_all, dtype=np.float64),
-        dict(model._fitted_params),
-        "success",
-        None,
-    )
+        return {
+            "vegetable_type": task["vegetable_type"],
+            "retail_market": task["retail_market"],
+            "status": "failed",
+            "reason": str(exc),
+            "preds": [],
+        }
 
 
-def _select_best_candidate_on_validation(
-    y: np.ndarray,
-    val_origins: list[tuple[int, list[int]]],
-    horizon: int,
-    candidates: list[tuple[Any, Any]],
-) -> tuple[Any, float | None]:
-    """Select hyperparameter minimizing validation MAE without accessing test data."""
-    best_cfg = candidates[0][0]
-    best_mae: float | None = None
+def _select_single_statistical_model_dev(
+    series_records: list[dict[str, Any]],
+    candidate_specs: list[dict[str, Any]],
+    dev_origins: list[tuple[int, list[int]]],
+    mase_lag: int,
+    n_jobs: int = 1,
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Select ONE justified statistical model (ARIMA or ETS) strictly on dev training folds."""
+    if not candidate_specs:
+        raise ForecastingError("statistical_single.candidate_specs must not be empty.")
+    if not dev_origins:
+        raise ForecastingError("dev_origins must not be empty for statistical model selection.")
 
-    for cfg_val, factory in candidates:
-        preds, actuals, _, status, _ = _evaluate_expanding_origins_fast(
-            y=y, origins=val_origins, horizon=horizon, model_factory=factory
-        )
-        if status != "success" or len(preds) == 0:
-            continue
-        val_mae = float(np.mean(np.abs(actuals - preds)))
-        if best_mae is None or val_mae < best_mae:
-            best_mae = val_mae
-            best_cfg = cfg_val
-
-    return best_cfg, (None if best_mae is None else round(best_mae, 4))
-
-
-def _run_single_series_worker(task: dict[str, Any]) -> dict[str, Any]:
-    """Evaluate all configured E1 models on a single eligible series."""
-    target = task["target"]
-    veg = task["vegetable_type"]
-    mkt = task["retail_market"]
-    y = task["y"]
-    week_numbers = task["week_numbers"]
-    year_weeks = task["year_weeks"]
-    split: TemporalSplitConfig = task["split"]
-    models_cfg: dict[str, Any] = task["models_cfg"]
-
-    val_origins = generate_expanding_origins(
-        split.val_start_seq_idx,
-        split.val_end_seq_idx,
-        split.horizon,
-        split.origin_step,
-    )
-    test_origins = generate_expanding_origins(
-        split.test_start_seq_idx,
-        split.test_end_seq_idx,
-        split.horizon,
-        split.origin_step,
-    )
-
-    y_train_only = y[: split.train_end_seq_idx + 1]
-    wk_train_only = week_numbers[: split.train_end_seq_idx + 1]
-    seasonal_eta2 = compute_seasonal_strength_eta2(y_train_only, wk_train_only)
-    adf_info = run_adf_stationarity_check(y_train_only)
-
-    y_scale_train = y[: split.test_start_seq_idx]
-    series_metrics_rows: list[dict[str, Any]] = []
-    prediction_rows: list[dict[str, Any]] = []
-
-    def _record_result(
-        model_key: str,
-        preds: np.ndarray,
-        actuals: np.ndarray,
-        params: dict[str, Any],
-        status: str,
-        error_msg: str | None,
-    ) -> None:
-        if status == "success" and len(preds) > 0:
-            metrics = compute_forecast_metrics(
-                y_true=actuals,
-                y_pred=preds,
-                y_train=y_scale_train,
-                seasonal_period=split.seasonal_period,
-            )
-            flat_idx = 0
-            for origin, targets in test_origins:
-                for step_i, target_seq in enumerate(targets, start=1):
-                    act = float(actuals[flat_idx])
-                    pred = float(preds[flat_idx])
-                    err = act - pred
-                    prediction_rows.append(
-                        {
-                            "target": target,
-                            "vegetable_type": veg,
-                            "retail_market": mkt,
-                            "model": model_key,
-                            "origin_seq_idx": int(origin),
-                            "horizon_step": int(step_i),
-                            "target_seq_idx": int(target_seq),
-                            "year_week": str(year_weeks[target_seq]),
-                            "actual": round(act, 4),
-                            "predicted": round(pred, 4),
-                            "error": round(err, 4),
-                            "abs_error": round(abs(err), 4),
-                        }
-                    )
-                    flat_idx += 1
-        else:
-            metrics = {"mae": None, "rmse": None, "smape": None, "mase": None}
-
-        series_metrics_rows.append(
+    selection_table: list[dict[str, Any]] = []
+    for spec in candidate_specs:
+        label = _candidate_label(spec)
+        tasks = [
             {
-                "target": target,
-                "vegetable_type": veg,
-                "retail_market": mkt,
-                "model": model_key,
-                "status": status,
-                "error_message": error_msg or "",
-                "num_predictions": int(len(preds)) if status == "success" else 0,
-                "mae": metrics["mae"],
-                "rmse": metrics["rmse"],
-                "smape": metrics["smape"],
-                "mase": metrics["mase"],
-                "params_json": json.dumps(params, sort_keys=True),
+                "vegetable_type": rec["vegetable_type"],
+                "retail_market": rec["retail_market"],
+                "y": rec["y"],
+                "dev_origins": dev_origins,
+                "spec": spec,
+                "mase_lag": mase_lag,
+            }
+            for rec in series_records
+        ]
+        if n_jobs > 1 and len(tasks) > 8:
+            with ProcessPoolExecutor(max_workers=n_jobs) as pool:
+                res_list = list(pool.map(_eval_statistical_candidate_on_series, tasks, chunksize=8))
+        else:
+            res_list = [_eval_statistical_candidate_on_series(t) for t in tasks]
+
+        ok = [r for r in res_list if r["status"] == "success"]
+        skipped_or_failed = len(res_list) - len(ok)
+        if len(ok) == len(series_records):
+            mean_mae = round(float(np.mean([r["mae"] for r in ok])), 6)
+            mase_vals = [r["mase"] for r in ok if r["mase"] is not None]
+            mean_mase = round(float(np.mean(mase_vals)), 6) if mase_vals else None
+        else:
+            mean_mae = None
+            mean_mase = None
+
+        selection_table.append(
+            {
+                "label": label,
+                "family": str(spec["family"]).lower(),
+                "spec": dict(spec),
+                "series_succeeded": len(ok),
+                "series_excluded_or_failed": skipped_or_failed,
+                "eligible_for_full_panel": len(ok) == len(series_records),
+                "dev_mean_mae": mean_mae,
+                "dev_mean_mase": mean_mase,
             }
         )
 
-    # 1. Naive
-    if models_cfg.get("naive", {}).get("enabled", True):
-        preds, acts, params, st, err = _evaluate_expanding_origins_fast(
-            y, test_origins, split.horizon, NaiveForecaster
+    valid_candidates = [c for c in selection_table if c["eligible_for_full_panel"] and c["dev_mean_mae"] is not None]
+    if not valid_candidates:
+        raise ForecastingError(
+            "No statistical candidate succeeded across all series during development-only selection."
         )
-        _record_result("naive", preds, acts, params, st, err)
 
-    # 2. Seasonal Naive
-    if models_cfg.get("seasonal_naive", {}).get("enabled", True):
-        m = int(models_cfg.get("seasonal_naive", {}).get("seasonal_period", split.seasonal_period))
-        preds, acts, params, st, err = _evaluate_expanding_origins_fast(
-            y, test_origins, split.horizon, lambda: SeasonalNaiveForecaster(seasonal_period=m)
-        )
-        _record_result("seasonal_naive", preds, acts, params, st, err)
+    best = min(
+        valid_candidates,
+        key=lambda c: (
+            float(c["dev_mean_mae"]),
+            float(c["dev_mean_mase"]) if c["dev_mean_mase"] is not None else float("inf"),
+        ),
+    )
+    return dict(best["spec"]), selection_table
 
-    # 3. Moving Average (validation-tuned window)
-    if models_cfg.get("moving_average", {}).get("enabled", True):
-        windows = [int(w) for w in models_cfg.get("moving_average", {}).get("candidate_windows", [4, 8, 12])]
-        best_win, val_mae = _select_best_candidate_on_validation(
-            y,
-            val_origins,
-            split.horizon,
-            [(w, (lambda win=w: MovingAverageForecaster(window=win))) for w in windows],
-        )
-        preds, acts, params, st, err = _evaluate_expanding_origins_fast(
-            y, test_origins, split.horizon, lambda win=best_win: MovingAverageForecaster(window=win)
-        )
-        params = {**params, "selected_on_val_mae": val_mae}
-        _record_result("moving_average", preds, acts, params, st, err)
 
-    # 4. Simple Exponential Smoothing
-    if models_cfg.get("simple_exponential_smoothing", {}).get("enabled", True):
-        preds, acts, params, st, err = _evaluate_expanding_origins_fast(
-            y, test_origins, split.horizon, SimpleExponentialSmoothingForecaster
-        )
-        _record_result("simple_exponential_smoothing", preds, acts, params, st, err)
+def _select_lgbm_params_dev(
+    series_records: list[dict[str, Any]],
+    lgbm_cfg: dict[str, Any],
+    dev_origins: list[tuple[int, list[int]]],
+    weeks_per_year: int,
+    random_seed: int,
+    mase_lag: int,
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Tune Pooled LightGBM hyperparameters strictly inside the training window."""
+    candidate_params = list(lgbm_cfg.get("candidate_params", []))
+    if not candidate_params:
+        candidate_params = [{}]
 
-    # 5. Holt's Exponential Smoothing (validation-tuned damping)
-    if models_cfg.get("holt_linear", {}).get("enabled", True):
-        damped_opts = [bool(d) for d in models_cfg.get("holt_linear", {}).get("candidate_damped", [False, True])]
-        best_damped, val_mae = _select_best_candidate_on_validation(
-            y,
-            val_origins,
-            split.horizon,
-            [(d, (lambda damp=d: HoltExponentialSmoothingForecaster(damped_trend=damp))) for d in damped_opts],
-        )
-        preds, acts, params, st, err = _evaluate_expanding_origins_fast(
-            y,
-            test_origins,
-            split.horizon,
-            lambda damp=best_damped: HoltExponentialSmoothingForecaster(damped_trend=damp),
-        )
-        params = {**params, "selected_on_val_mae": val_mae}
-        _record_result("holt_linear", preds, acts, params, st, err)
+    lags = tuple(int(x) for x in lgbm_cfg.get("lags", (1, 2, 4, 13, 52)))
+    rolling_windows = tuple(int(w) for w in lgbm_cfg.get("rolling_windows", (4, 13)))
+    include_entity = bool(lgbm_cfg.get("include_entity_features", False))
+    n_jobs = int(lgbm_cfg.get("n_jobs", 1))
+    dev_fit_end = dev_origins[0][0]
 
-    # 6. Holt-Winters Exponential Smoothing (applied where seasonal strength justifies)
-    hw_cfg = models_cfg.get("holt_winters", {})
-    if hw_cfg.get("enabled", True):
-        min_eta2 = float(hw_cfg.get("min_seasonal_eta2", 0.10))
-        hw_m = int(hw_cfg.get("seasonal_period", split.seasonal_period))
-        hw_seas = str(hw_cfg.get("seasonal_type", "add"))
-        if seasonal_eta2 < min_eta2:
-            _record_result(
-                "holt_winters",
-                np.array([], dtype=np.float64),
-                np.array([], dtype=np.float64),
-                {"train_seasonal_eta2": seasonal_eta2, "min_seasonal_eta2": min_eta2},
-                "skipped_insufficient_seasonality",
-                f"Training seasonal eta^2 ({seasonal_eta2}) < threshold ({min_eta2}).",
+    selection_table: list[dict[str, Any]] = []
+    for idx, params in enumerate(candidate_params):
+        forecaster = PooledLightGBMForecaster(
+            lags=lags,
+            rolling_windows=rolling_windows,
+            weeks_per_year=weeks_per_year,
+            include_entity_features=include_entity,
+            random_seed=random_seed,
+            n_jobs=n_jobs,
+            lgbm_params=dict(params),
+        )
+        forecaster.fit_pooled(series_records=series_records, train_end_seq_idx=dev_fit_end)
+
+        series_maes: list[float] = []
+        series_mases: list[float] = []
+        for rec in series_records:
+            y = rec["y"]
+            wk_nums = rec["week_numbers"]
+            y_true: list[float] = []
+            y_pred: list[float] = []
+            for origin, targets in dev_origins:
+                target_idx = targets[0]
+                pred = forecaster.predict_one_step(
+                    y_history=y[: origin + 1],
+                    target_week_number=int(wk_nums[target_idx]),
+                    vegetable_type=str(rec["vegetable_type"]),
+                    retail_market=str(rec["retail_market"]),
+                )
+                y_true.append(float(y[target_idx]))
+                y_pred.append(pred)
+            series_maes.append(compute_mae(y_true, y_pred))
+            mase_val = compute_mase(
+                y_true, y_pred, y_train=y[: dev_fit_end + 1], mase_lag=mase_lag
             )
-        else:
-            preds, acts, params, st, err = _evaluate_expanding_origins_fast(
-                y,
-                test_origins,
-                split.horizon,
-                lambda: HoltWintersForecaster(seasonal_period=hw_m, seasonal=hw_seas),
-            )
-            params = {**params, "train_seasonal_eta2": seasonal_eta2}
-            _record_result("holt_winters", preds, acts, params, st, err)
+            if mase_val is not None:
+                series_mases.append(mase_val)
 
-    # 7. ARIMA (validation-tuned order)
-    ar_cfg = models_cfg.get("arima", {})
-    if ar_cfg.get("enabled", True):
-        raw_orders = ar_cfg.get("candidate_orders", [[1, 1, 0], [0, 1, 1], [1, 1, 1], [2, 1, 0]])
-        orders = [tuple(int(x) for x in o) for o in raw_orders]
-        best_order, val_mae = _select_best_candidate_on_validation(
-            y,
-            val_origins,
-            split.horizon,
-            [(o, (lambda ord_=o: ARIMAForecaster(order=ord_))) for o in orders],
+        selection_table.append(
+            {
+                "candidate_idx": idx,
+                "params": dict(params),
+                "include_entity_features": include_entity,
+                "dev_mean_mae": round(float(np.mean(series_maes)), 6),
+                "dev_mean_mase": round(float(np.mean(series_mases)), 6)
+                if series_mases
+                else None,
+            }
         )
-        preds, acts, params, st, err = _evaluate_expanding_origins_fast(
-            y,
-            test_origins,
-            split.horizon,
-            lambda ord_=best_order: ARIMAForecaster(order=ord_),
-        )
-        params = {**params, "selected_on_val_mae": val_mae}
-        _record_result("arima", preds, acts, params, st, err)
 
-    # 8. SARIMA (justified by training seasonal strength)
-    sar_cfg = models_cfg.get("sarima", {})
-    if sar_cfg.get("enabled", True):
-        min_eta2 = float(sar_cfg.get("min_seasonal_eta2", 0.15))
-        sar_ord = tuple(int(x) for x in sar_cfg.get("order", [1, 0, 0]))
-        sar_seas = tuple(int(x) for x in sar_cfg.get("seasonal_order", [1, 1, 0, split.seasonal_period]))
-        if seasonal_eta2 < min_eta2:
-            _record_result(
-                "sarima",
-                np.array([], dtype=np.float64),
-                np.array([], dtype=np.float64),
-                {"train_seasonal_eta2": seasonal_eta2, "min_seasonal_eta2": min_eta2},
-                "skipped_insufficient_seasonality",
-                f"Training seasonal eta^2 ({seasonal_eta2}) < threshold ({min_eta2}).",
-            )
-        else:
-            preds, acts, params, st, err = _evaluate_sarima_expanding(
-                y,
-                test_origins,
-                split.horizon,
-                order=sar_ord,  # type: ignore[arg-type]
-                seasonal_order=sar_seas,  # type: ignore[arg-type]
-            )
-            params = {**params, "train_seasonal_eta2": seasonal_eta2}
-            _record_result("sarima", preds, acts, params, st, err)
+    best = min(
+        selection_table,
+        key=lambda c: (
+            float(c["dev_mean_mae"]),
+            float(c["dev_mean_mase"]) if c["dev_mean_mase"] is not None else float("inf"),
+        ),
+    )
+    return dict(best["params"]), selection_table
+
+
+def _evaluate_local_series_worker(task: dict[str, Any]) -> dict[str, Any]:
+    """Fit local models ONCE on [train_start..train_end] and forecast calibration & test fixed-fit."""
+    veg: str = task["vegetable_type"]
+    mkt: str = task["retail_market"]
+    y: np.ndarray = task["y"]
+    week_numbers: np.ndarray = task["week_numbers"]
+    year_weeks: list[str] = task["year_weeks"]
+    split: TemporalSplitConfig = task["split"]
+    enabled_local_models: list[str] = task["enabled_local_models"]
+    selected_stat_spec: dict[str, Any] | None = task["selected_stat_spec"]
+    cal_origins: list[tuple[int, list[int]]] = task["cal_origins"]
+    test_origins: list[tuple[int, list[int]]] = task["test_origins"]
+
+    y_train = y[: split.train_end_seq_idx + 1]
+    wk_train = week_numbers[: split.train_end_seq_idx + 1]
+    seasonal_eta2 = compute_seasonal_strength_eta2(y_train, week_numbers=wk_train)
+    adf_diag = run_adf_stationarity_check(y_train)
+
+    local_specs: list[tuple[str, BaseForecaster]] = []
+    if "naive" in enabled_local_models:
+        local_specs.append(("naive", NaiveForecaster()))
+    if "seasonal_naive" in enabled_local_models:
+        local_specs.append(
+            ("seasonal_naive", SeasonalNaiveForecaster(seasonal_period=split.seasonal_period))
+        )
+    if "statistical_single" in enabled_local_models and selected_stat_spec is not None:
+        local_specs.append(
+            ("statistical_single", _build_statistical_forecaster(selected_stat_spec))
+        )
+
+    prediction_rows: list[dict[str, Any]] = []
+    fit_metadata: dict[str, Any] = {}
+
+    for model_key, model in local_specs:
+        try:
+            model.fit(y_train)
+            fit_metadata[model_key] = {
+                "status": "success",
+                "params": dict(model._fitted_params),
+                "error_message": None,
+            }
+        except Exception as exc:
+            fit_metadata[model_key] = {
+                "status": "failed",
+                "params": {},
+                "error_message": str(exc),
+            }
+            for split_name, origins in (("calibration", cal_origins), ("test", test_origins)):
+                for origin, targets in origins:
+                    t_idx = targets[0]
+                    prediction_rows.append(
+                        {
+                            "target": "retail_price",
+                            "evaluation_split": split_name,
+                            "vegetable_type": veg,
+                            "retail_market": mkt,
+                            "model": model_key,
+                            "origin_seq_idx": origin,
+                            "target_seq_idx": t_idx,
+                            "origin_year_week": year_weeks[origin],
+                            "target_year_week": year_weeks[t_idx],
+                            "actual": float(y[t_idx]),
+                            "predicted": np.nan,
+                            "status": "failed",
+                            "error_message": str(exc),
+                        }
+                    )
+            continue
+
+        for split_name, origins in (("calibration", cal_origins), ("test", test_origins)):
+            for origin, targets in origins:
+                t_idx = targets[0]
+                try:
+                    yhat = float(model.predict_from_history(y[: origin + 1], horizon=1)[0])
+                    status = "success" if np.isfinite(yhat) else "failed"
+                    err_msg = None if status == "success" else "Non-finite forecast."
+                except Exception as exc:
+                    yhat = np.nan
+                    status = "failed"
+                    err_msg = str(exc)
+
+                prediction_rows.append(
+                    {
+                        "target": "retail_price",
+                        "evaluation_split": split_name,
+                        "vegetable_type": veg,
+                        "retail_market": mkt,
+                        "model": model_key,
+                        "origin_seq_idx": origin,
+                        "target_seq_idx": t_idx,
+                        "origin_year_week": year_weeks[origin],
+                        "target_year_week": year_weeks[t_idx],
+                        "actual": float(y[t_idx]),
+                        "predicted": yhat,
+                        "status": status,
+                        "error_message": err_msg,
+                    }
+                )
 
     return {
-        "series_metrics": series_metrics_rows,
         "predictions": prediction_rows,
         "diagnostics": {
-            "target": target,
+            "target": "retail_price",
             "vegetable_type": veg,
             "retail_market": mkt,
-            "train_seasonal_eta2": seasonal_eta2,
-            "train_adf": adf_info,
+            "train_length": int(len(y_train)),
+            "train_seasonal_eta2": round(seasonal_eta2, 6),
+            "train_adf": adf_diag,
+            "model_fits": fit_metadata,
         },
     }
 
 
+def _collect_runtime_metadata(
+    *,
+    run_id: str,
+    seed: int,
+    runtime_seconds: float,
+    warnings_captured: list[str],
+    split_manifest: dict[str, Any],
+    sha_before: str,
+    sha_after: str,
+    csv_path: Path,
+) -> dict[str, Any]:
+    pkg_versions: dict[str, str] = {}
+    for pkg in ("pandas", "numpy", "statsmodels", "lightgbm", "pyyaml", "matplotlib"):
+        try:
+            pkg_versions[pkg] = importlib.metadata.version(pkg)
+        except importlib.metadata.PackageNotFoundError:
+            pkg_versions[pkg] = "not_installed"
+
+    git_commit: str | None = None
+    git_dirty: bool | None = None
+    try:
+        git_commit = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], text=True, stderr=subprocess.DEVNULL
+        ).strip()
+        dirty_out = subprocess.check_output(
+            ["git", "status", "--short"], text=True, stderr=subprocess.DEVNULL
+        ).strip()
+        git_dirty = bool(dirty_out)
+    except Exception:
+        pass
+
+    return {
+        "run_id": run_id,
+        "e1_pipeline_version": E1_PIPELINE_VERSION,
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "python_version": sys.version.split()[0],
+        "platform": platform.platform(),
+        "package_versions": pkg_versions,
+        "random_seed": seed,
+        "git_commit": git_commit,
+        "git_dirty": git_dirty,
+        "dataset": {
+            "path": str(csv_path),
+            "sha256_before": sha_before,
+            "sha256_after": sha_after,
+            "source_unmodified": sha_before == sha_after,
+        },
+        "split_manifest": split_manifest,
+        "runtime_seconds": round(float(runtime_seconds), 4),
+        "warnings_captured": warnings_captured,
+    }
+
+
 def _save_forecast_comparison_figure(
-    eval_df: pd.DataFrame,
-    primary_target: str,
+    test_eval_df: pd.DataFrame,
     output_path: Path,
     dpi: int = 300,
-) -> Path:
-    """Plot overall model comparison (Median MASE & Mean sMAPE) and per-vegetable MAE."""
-    fig, axes = plt.subplots(1, 2, figsize=(15, 6), constrained_layout=True)
+) -> None:
+    overall = test_eval_df.loc[test_eval_df["aggregation_level"] == "overall"].copy()
+    if overall.empty:
+        return
+    overall = overall.sort_values("median_mase", ascending=True, na_position="last")
 
-    overall = (
-        eval_df.loc[
-            (eval_df["target"] == primary_target)
-            & (eval_df["aggregation_level"] == "overall")
-            & (eval_df["num_series_evaluated"] > 0)
-        ]
-        .sort_values("median_mase", ascending=True, na_position="last")
-        .copy()
-    )
-
-    ax_left = axes[0]
+    fig, axes = plt.subplots(1, 2, figsize=(12.5, 5.0), constrained_layout=True)
     y_pos = np.arange(len(overall))
-    bar_h = 0.38
-    mase_vals = pd.to_numeric(overall["median_mase"], errors="coerce").fillna(0.0).to_numpy()
-    smape_vals = pd.to_numeric(overall["mean_smape"], errors="coerce").fillna(0.0).to_numpy()
 
-    ax_left.barh(y_pos, mase_vals, height=0.55, color="#1f77b4", label="Median MASE (<1 beats Seasonal Naive)")
-    ax_left.axvline(1.0, color="#d62728", linestyle="--", linewidth=1.2, label="Seasonal Naive Benchmark (MASE = 1.0)")
-    ax_left.set_yticks(y_pos)
-    ax_left.set_yticklabels(overall["model"].tolist())
-    ax_left.set_xlabel("Median MASE (Lower is Better)")
-    ax_left.set_title(f"Overall Model Comparison — {primary_target} (n={int(overall['num_series_evaluated'].max())} series)")
-    ax_left.grid(axis="x", alpha=0.3)
-    ax_left.legend(loc="lower right", fontsize=8.5, frameon=True)
+    axes[0].barh(y_pos, overall["median_mae"].astype(float), color="#1f6f8b", alpha=0.9)
+    axes[0].set_yticks(y_pos)
+    axes[0].set_yticklabels(overall["model"])
+    axes[0].invert_yaxis()
+    axes[0].set_xlabel("Median Series MAE (LKR/kg)")
+    axes[0].set_title("Test Period 1-Week-Ahead Median MAE")
+    axes[0].grid(axis="x", linestyle="--", alpha=0.4)
 
-    ax_right = axes[1]
-    top_models = overall["model"].head(4).tolist()
-    veg_sub = eval_df.loc[
-        (eval_df["target"] == primary_target)
-        & (eval_df["aggregation_level"] == "vegetable")
-        & (eval_df["model"].isin(top_models))
-    ].copy()
-    veg_order = (
-        veg_sub.groupby("group_value")["mean_mae"]
-        .mean()
-        .sort_values(ascending=True)
-        .index.tolist()
-    )
-    x_pos = np.arange(len(veg_order))
-    width = 0.8 / max(len(top_models), 1)
-    for idx, model_name in enumerate(top_models):
-        m_df = veg_sub.loc[veg_sub["model"] == model_name].set_index("group_value")
-        vals = [float(m_df.loc[v, "mean_mae"]) if v in m_df.index else 0.0 for v in veg_order]
-        ax_right.bar(x_pos + idx * width, vals, width=width, label=model_name)
-    ax_right.set_xticks(x_pos + width * (len(top_models) - 1) / 2)
-    ax_right.set_xticklabels(veg_order, rotation=35, ha="right", fontsize=8.5)
-    ax_right.set_ylabel("Mean MAE (LKR / kg)")
-    ax_right.set_title(f"Top 4 Models — Mean MAE by Vegetable ({primary_target})")
-    ax_right.grid(axis="y", alpha=0.3)
-    ax_right.legend(loc="upper left", fontsize=8.5, frameon=True)
+    mase_vals = overall["median_mase"].fillna(0.0).astype(float)
+    colors = ["#2a9d8f" if v < 1.0 else "#c84b31" for v in mase_vals]
+    axes[1].barh(y_pos, mase_vals, color=colors, alpha=0.9)
+    axes[1].axvline(1.0, color="#222222", linestyle="--", linewidth=1.1, label="In-sample scale (1.0)")
+    axes[1].set_yticks(y_pos)
+    axes[1].set_yticklabels(overall["model"])
+    axes[1].invert_yaxis()
+    axes[1].set_xlabel("Median Series MASE")
+    axes[1].set_title("Test Period 1-Week-Ahead Median MASE")
+    axes[1].legend(loc="lower right", frameon=True)
+    axes[1].grid(axis="x", linestyle="--", alpha=0.4)
 
     fig.suptitle(
-        "AgriPrice-UQ E1 — Out-of-Sample Baseline Forecasting Performance (2019 Test Year)",
-        fontsize=13,
+        "AgriPrice-UQ E1 — 1-Week-Ahead Point Baselines (Retail Price Test Window)",
+        fontsize=12.5,
         fontweight="bold",
     )
-    fig.savefig(output_path, dpi=dpi)
+    fig.savefig(output_path, dpi=dpi, bbox_inches="tight")
     plt.close(fig)
-    return output_path
 
 
 def _save_actual_vs_predicted_figure(
     predictions_df: pd.DataFrame,
-    eval_df: pd.DataFrame,
-    primary_target: str,
+    test_eval_df: pd.DataFrame,
     output_path: Path,
     dpi: int = 300,
-) -> Path:
-    """Plot actual vs predicted test trajectories for up to 3 representative series."""
-    overall = eval_df.loc[
-        (eval_df["target"] == primary_target)
-        & (eval_df["aggregation_level"] == "overall")
-        & (eval_df["num_series_evaluated"] > 0)
-    ].sort_values("median_mase", ascending=True)
+) -> None:
+    test_preds = predictions_df.loc[
+        (predictions_df["evaluation_split"] == "test")
+        & (predictions_df["included_in_common_eval"])
+    ].copy()
+    if test_preds.empty:
+        return
 
-    best_model = str(overall["model"].iloc[0]) if len(overall) else "naive"
-    compare_models = []
-    for cand in (best_model, "seasonal_naive", "naive"):
-        if cand in predictions_df["model"].unique() and cand not in compare_models:
-            compare_models.append(cand)
-
-    sub_primary = predictions_df.loc[predictions_df["target"] == primary_target]
-    avail_pairs = (
-        sub_primary[["vegetable_type", "retail_market"]]
+    overall = test_eval_df.loc[test_eval_df["aggregation_level"] == "overall"].sort_values(
+        "median_mase", ascending=True, na_position="last"
+    )
+    top_models = overall["model"].head(4).tolist()
+    sample_series = (
+        test_preds[["vegetable_type", "retail_market"]]
         .drop_duplicates()
         .sort_values(["vegetable_type", "retail_market"])
+        .head(3)
         .to_records(index=False)
-        .tolist()
     )
-    preferred = [
-        ("GREEN CHILLIES", "Colombo"),
-        ("CARROT", "Colombo"),
-        ("ASH PLANTAINS", "Kandy"),
-    ]
-    selected_pairs = [p for p in preferred if p in avail_pairs]
-    for p in avail_pairs:
-        if len(selected_pairs) >= 3:
-            break
-        if p not in selected_pairs:
-            selected_pairs.append(p)
+    if len(sample_series) == 0:
+        return
 
-    n_panels = max(len(selected_pairs), 1)
-    fig, axes = plt.subplots(n_panels, 1, figsize=(13, 3.6 * n_panels), constrained_layout=True)
-    if n_panels == 1:
+    fig, axes = plt.subplots(
+        len(sample_series),
+        1,
+        figsize=(12.0, 3.6 * len(sample_series)),
+        constrained_layout=True,
+    )
+    if len(sample_series) == 1:
         axes = [axes]
 
-    colors = {"naive": "#7f7f7f", "seasonal_naive": "#ff7f0e"}
-    for ax, (veg, mkt) in zip(axes, selected_pairs):
-        s_df = sub_primary.loc[
-            (sub_primary["vegetable_type"] == veg) & (sub_primary["retail_market"] == mkt)
-        ]
-        first_m = compare_models[0]
-        actual_series = s_df.loc[s_df["model"] == first_m].sort_values("target_seq_idx")
-        x_idx = actual_series["target_seq_idx"].to_numpy()
+    palette = ["#1f77b4", "#d62728", "#2ca02c", "#9467bd"]
+    for ax, (veg, mkt) in zip(axes, sample_series):
+        sub = test_preds.loc[
+            (test_preds["vegetable_type"] == veg) & (test_preds["retail_market"] == mkt)
+        ].sort_values("target_seq_idx")
+        actual_sub = sub[["target_seq_idx", "actual"]].drop_duplicates().sort_values("target_seq_idx")
         ax.plot(
-            x_idx,
-            actual_series["actual"].to_numpy(),
-            color="#000000",
+            actual_sub["target_seq_idx"],
+            actual_sub["actual"],
+            color="#111111",
             linewidth=2.0,
-            label="Actual Observed",
+            label="Actual retail_price",
         )
-        for m_name in compare_models:
-            m_df = s_df.loc[s_df["model"] == m_name].sort_values("target_seq_idx")
-            c = colors.get(m_name, "#1f77b4")
-            ls = "-" if m_name == best_model else "--"
-            ax.plot(
-                m_df["target_seq_idx"].to_numpy(),
-                m_df["predicted"].to_numpy(),
-                color=c,
-                linestyle=ls,
-                linewidth=1.5,
-                label=m_name,
-            )
-        tick_step = max(len(x_idx) // 8, 1)
-        ax.set_xticks(x_idx[::tick_step])
-        ax.set_xticklabels(actual_series["year_week"].iloc[::tick_step].tolist(), rotation=25)
-        ax.set_title(f"{veg} — {mkt} ({primary_target})")
-        ax.set_ylabel("Price (LKR / kg)")
-        ax.grid(True, alpha=0.3)
-        ax.legend(loc="upper left", fontsize=8.5, frameon=True, ncol=len(compare_models) + 1)
+        for m_idx, m_name in enumerate(top_models):
+            m_sub = sub.loc[sub["model"] == m_name].sort_values("target_seq_idx")
+            if not m_sub.empty:
+                ax.plot(
+                    m_sub["target_seq_idx"],
+                    m_sub["predicted"],
+                    linewidth=1.35,
+                    linestyle="--",
+                    color=palette[m_idx % len(palette)],
+                    label=m_name,
+                )
+        ax.set_title(f"{veg} — {mkt} (1-Week-Ahead Test Forecasts)")
+        ax.set_xlabel("Sequential Week Index")
+        ax.set_ylabel("Retail Price (LKR/kg)")
+        ax.grid(True, linestyle="--", alpha=0.35)
+        ax.legend(loc="best", ncol=3, fontsize=8.5)
 
-    axes[-1].set_xlabel("Test Period (year_week, 2019 Expanding 4-Week Horizons)")
-    fig.suptitle(
-        "AgriPrice-UQ E1 — Actual vs. Predicted Prices on Held-Out Test Set",
-        fontsize=13,
-        fontweight="bold",
-    )
-    fig.savefig(output_path, dpi=dpi)
+    fig.savefig(output_path, dpi=dpi, bbox_inches="tight")
     plt.close(fig)
-    return output_path
 
 
 def _render_forecasting_summary_md(
-    config: dict[str, Any],
-    split_report: dict[str, Any],
-    eval_df: pd.DataFrame,
-    diagnostics: dict[str, Any],
+    *,
+    cfg: dict[str, Any],
+    run_meta: dict[str, Any],
+    split_manifest: dict[str, Any],
+    test_eval_df: pd.DataFrame,
+    stat_selection_table: list[dict[str, Any]],
+    selected_stat_spec: dict[str, Any] | None,
+    lgbm_selection_table: list[dict[str, Any]],
+    common_origin_stats: dict[str, Any],
 ) -> str:
-    """Render concise academic Markdown report from actual E1 experimental outputs."""
-    primary = config["primary_target"]
-    secondary = config.get("secondary_target")
+    gate_label = (
+        "APPROVED" if split_manifest["split_approved"] else "PROPOSED / UNAPPROVED GATE"
+    )
+    overall = test_eval_df.loc[test_eval_df["aggregation_level"] == "overall"].sort_values(
+        "median_mase", ascending=True, na_position="last"
+    )
+
     lines = [
-        "# E1 Baseline Agricultural Price Forecasting Report — AgriPrice-UQ",
+        "# AgriPrice-UQ — E1 Point-Forecast Baselines Summary",
         "",
-        "## 1. Experimental Protocol & Chronological Design",
+        f"- **Run ID:** `{run_meta['run_id']}` (Pipeline `{E1_PIPELINE_VERSION}`)",
+        f"- **Experiment ID:** `{cfg['experiment_id']}`",
+        f"- **Target:** `{cfg['primary_target']}` (horizon = `1`, origin_step = `1`)",
+        f"- **Chronological Split Gate Status:** **{gate_label}** (`split_status={split_manifest['split_status']}`)",
+        f"- **Evaluation Mode:** `{split_manifest['evaluation_mode']}` (fit once on `0..{split_manifest['train_range']['end']}`; zero refitting on calibration/test)",
+        f"- **MASE Scaling Lag:** `{cfg.get('mase_scaling_lag', 1)}` (strictly training window `0..{split_manifest['train_range']['end']}`)",
+        f"- **Random Seed:** `{cfg.get('random_seed', 42)}`",
         "",
-        f"- **Experiment ID:** `{config['experiment_id']}` (v`{E1_PIPELINE_VERSION}`)",
-        f"- **Evaluation Mode:** Expanding-window (`horizon = {split_report['horizon']}` weeks, `origin_step = {split_report['origin_step']}` weeks, `seasonal_period = {split_report['seasonal_period']}`)",
-        f"- **Training Split:** `seq_idx {split_report['train_range']['start']}..{split_report['train_range']['end']}` (`{split_report['train_range']['length']}` weeks, `2013-W01`–`2017-W52`)",
-        f"- **Validation Split (Tuning Only):** `seq_idx {split_report['validation_range']['start']}..{split_report['validation_range']['end']}` (`{split_report['validation_range']['length']}` weeks, `{len(split_report['validation_origins'])}` origins)",
-        f"- **Test Split (Held-Out Evaluation):** `seq_idx {split_report['test_range']['start']}..{split_report['test_range']['end']}` (`{split_report['test_range']['length']}` weeks, `{len(split_report['test_origins'])}` origins)",
-        f"- **Source Integrity:** `{split_report['source']['filename']}` (`SHA-256: {split_report['source']['sha256']}`, unmodified=`{split_report['source']['source_unmodified']}`)",
+        "## Test Period Overall Performance (Common Eligible Origins)",
         "",
-        "## 2. Series Eligibility",
+        f"- **Test Common Origins Evaluated:** `{common_origin_stats['test_common_origin_rows']}` (excluded `{common_origin_stats['test_excluded_origin_rows']}`)",
         "",
+        "| Model | Series Evaluated | MASE Undefined | Predictions | Mean MAE | Median MAE | Mean MASE | Median MASE |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
-    for tgt, info in split_report["eligibility_by_target"].items():
+    for _, row in overall.iterrows():
         lines.append(
-            f"- **`{tgt}`:** `{info['eligible_series_count']}` eligible complete series, "
-            f"`{info['excluded_series_count']}` excluded (no arbitrary imputation or silent removal)."
+            f"| `{row['model']}` | {int(row['num_series_evaluated'])} | "
+            f"{int(row['num_mase_undefined'])} | {int(row['num_predictions'])} | "
+            f"{row['mean_mae']} | {row['median_mae']} | {row['mean_mase']} | {row['median_mase']} |"
         )
 
-    for tgt in ([primary] + ([secondary] if secondary in eval_df["target"].unique() else [])):
+    if selected_stat_spec is not None and stat_selection_table:
         lines.extend(
             [
                 "",
-                f"## 3. Overall Model Comparison — `{tgt}`",
+                "## E1.3 Development-Only Selection (Inside Training Window Only)",
                 "",
-                "| Model | Series | Predictions | Mean MAE | Median MAE | Mean RMSE | Mean sMAPE (%) | Mean MASE | Median MASE |",
-                "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+                f"- **Selected Single Statistical Model:** `{_candidate_label(selected_stat_spec)}` (`{selected_stat_spec}`)",
+                "",
+                "| Candidate | Family | Full Panel Eligible | Dev Mean MAE | Dev Mean MASE |",
+                "| --- | --- | --- | ---: | ---: |",
             ]
         )
-        sub = eval_df.loc[
-            (eval_df["target"] == tgt) & (eval_df["aggregation_level"] == "overall")
-        ].sort_values("median_mase", ascending=True, na_position="last")
-        for _, r in sub.iterrows():
+        for cand in stat_selection_table:
             lines.append(
-                f"| `{r['model']}` | {int(r['num_series_evaluated'])} | {int(r['num_predictions']):,} | "
-                f"{r['mean_mae']} | {r['median_mae']} | {r['mean_rmse']} | "
-                f"{r['mean_smape']} | {r['mean_mase']} | {r['median_mase']} |"
+                f"| `{cand['label']}` | `{cand['family']}` | {cand['eligible_for_full_panel']} | "
+                f"{cand['dev_mean_mae']} | {cand['dev_mean_mase']} |"
             )
 
-    lines.extend(
-        [
-            "",
-            "## 4. Training Diagnostics & Model Execution Summary",
-            "",
-            f"- **Training ADF Stationarity (p < 0.05):** `{diagnostics['training_diagnostics_summary']['adf_stationary_count']}` / `{diagnostics['training_diagnostics_summary']['total_eligible_series']}` series.",
-            f"- **Training Seasonal Strength (detrended eta^2):** median `{diagnostics['training_diagnostics_summary']['seasonal_eta2_median']}`, range `[{diagnostics['training_diagnostics_summary']['seasonal_eta2_min']}, {diagnostics['training_diagnostics_summary']['seasonal_eta2_max']}]`.",
-            "",
-            "## 5. Limitations & Notes",
-            "",
-            "- Cross-vegetable MAE/RMSE averages combine commodities on different price scales (e.g., pumpkin vs. green chillies); scale-free `sMAPE` and `MASE` should be used for cross-commodity model ranking.",
-            "- SARIMA(1,0,0)(1,1,0)[52] parameters are estimated up to the final pre-test origin (`seq_idx <= 311`) and updated causally at each expanding origin via Kalman state extension without future leakage.",
-            "- Mean farmer price evaluation covers only the 141 completely observed series; the 27 series with missing farmer-price observations are explicitly excluded rather than imputed.",
-        ]
-    )
+    if lgbm_selection_table:
+        lines.extend(
+            [
+                "",
+                "## E1.4 Pooled LightGBM Development-Only Tuning (Inside Training Window Only)",
+                "",
+                "| Candidate # | Entity Features | Dev Mean MAE | Dev Mean MASE | Params |",
+                "| ---: | --- | ---: | ---: | --- |",
+            ]
+        )
+        for cand in lgbm_selection_table:
+            lines.append(
+                f"| {cand['candidate_idx']} | `{cand['include_entity_features']}` | "
+                f"{cand['dev_mean_mae']} | {cand['dev_mean_mase']} | `{json.dumps(cand['params'])}` |"
+            )
+
     return "\n".join(lines) + "\n"
 
 
 def run_e1_baseline_pipeline(
-    config: dict[str, Any] | None = None,
+    *,
     config_path: Path | str | None = None,
+    config: dict[str, Any] | None = None,
     input_csv: Path | str | None = None,
     output_dir: Path | str | None = None,
-    n_jobs: int = 1,
+    n_jobs: int = 4,
     dpi: int = 300,
+    allow_proposed_split: bool = False,
 ) -> tuple[pd.DataFrame, dict[str, Path]]:
-    """Execute the complete E1 baseline forecasting experiment and write all 9 outputs."""
+    """Run the 1-week-ahead E1 baseline point-forecasting pipeline."""
+    start_time = time.perf_counter()
     cfg = dict(config) if config is not None else load_e1_config(config_path)
-    csv_path = Path(input_csv) if input_csv is not None else Path(cfg["input_csv"])
-    out_dir = Path(output_dir) if output_dir is not None else Path(cfg["output_dir"])
+
+    if str(cfg.get("primary_target")) != "retail_price":
+        raise ForecastingError(
+            f"E1 primary_target must be 'retail_price', got {cfg.get('primary_target')!r}."
+        )
+    if bool(cfg.get("evaluate_secondary_target", False)):
+        raise ForecastingError(
+            "Secondary targets are disallowed in E1 until upstream provenance/timing is verified."
+        )
+
+    split = split_config_from_dict(
+        cfg["temporal_design"],
+        split_approved=bool(cfg.get("split_approved", False)),
+        split_status=str(cfg.get("split_status", "PROPOSED")),
+    )
+    if split.horizon != 1 or split.origin_step != 1:
+        raise ForecastingError(
+            f"E1 baseline forecasting strictly requires horizon=1 and origin_step=1, "
+            f"got horizon={split.horizon}, origin_step={split.origin_step}."
+        )
+    if not split.split_approved and not allow_proposed_split:
+        raise ForecastingError(
+            "Chronological split approval gate blocked execution: split_approved=false "
+            f"(split_status={split.split_status}). Obtain supervisor approval first or pass "
+            "allow_proposed_split=True (--allow-proposed-split) explicitly for diagnostic/development use."
+        )
+
+    seed = int(cfg.get("random_seed", 42))
+    mase_lag = int(cfg.get("mase_scaling_lag", 1))
+    if mase_lag < 1:
+        raise ForecastingError(f"mase_scaling_lag must be >= 1, got {mase_lag!r}.")
+    cfg["random_seed"] = seed
+    cfg["mase_scaling_lag"] = mase_lag
+    csv_path = Path(input_csv) if input_csv is not None else DEFAULT_CLEANED_CSV
+    if not csv_path.is_file():
+        raise ForecastingError(f"Cleaned dataset not found: {csv_path}")
+
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    cfg_digest = hashlib.sha256(
+        json.dumps(_to_json_safe(cfg), sort_keys=True).encode("utf-8")
+    ).hexdigest()[:8]
+    run_id = f"e1_{stamp}_{cfg_digest}"
+
+    if output_dir is not None:
+        out_dir = Path(output_dir)
+    else:
+        out_dir = DEFAULT_OUTPUT_ROOT / "runs" / run_id
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    raw_df = load_csv_dataset(csv_path)
     sha_before = compute_file_sha256(csv_path)
+    raw_df = pd.read_csv(csv_path)
+    target_col = str(cfg["primary_target"])
+    if raw_df.empty:
+        raise InvalidDatasetError(f"Cleaned dataset is empty: {csv_path}")
+    if target_col not in raw_df.columns:
+        raise ForecastingError(f"Target column '{target_col}' missing from dataset: {csv_path}")
+    panel_df = prepare_sequential_panel(raw_df, weeks_per_year=split.weeks_per_year)
+    elig_map, excluded_series = assess_series_eligibility(
+        panel_df,
+        target_column=target_col,
+        expected_start_seq_idx=split.train_start_seq_idx,
+        expected_end_seq_idx=split.test_end_seq_idx,
+    )
+    if not elig_map:
+        raise ForecastingError("No eligible series available across full chronological span.")
 
-    td = cfg["temporal_design"]
-    split = TemporalSplitConfig(
-        weeks_per_year=int(td["weeks_per_year"]),
-        seasonal_period=int(td["seasonal_period"]),
-        train_start_seq_idx=int(td["train_start_seq_idx"]),
-        train_end_seq_idx=int(td["train_end_seq_idx"]),
-        val_start_seq_idx=int(td["val_start_seq_idx"]),
-        val_end_seq_idx=int(td["val_end_seq_idx"]),
-        test_start_seq_idx=int(td["test_start_seq_idx"]),
-        test_end_seq_idx=int(td["test_end_seq_idx"]),
-        horizon=int(td["horizon"]),
-        origin_step=int(td["origin_step"]),
-        evaluation_mode=str(td["evaluation_mode"]),
+    series_records: list[dict[str, Any]] = []
+    for (veg, mkt), s_df in sorted(elig_map.items()):
+        series_records.append(
+            {
+                "vegetable_type": veg,
+                "retail_market": mkt,
+                "y": s_df[target_col].to_numpy(dtype=np.float64),
+                "week_numbers": s_df["week_number"].to_numpy(dtype=np.int64),
+                "year_weeks": s_df["year_week"].astype(str).tolist(),
+            }
+        )
+
+    models_cfg = cfg["models"]
+    unknown_models = sorted(k for k in models_cfg.keys() if k not in OFFICIAL_BASELINE_MODELS)
+    if unknown_models:
+        raise ForecastingError(
+            f"Unapproved model keys found in E1 config: {unknown_models}. "
+            f"Allowed E1 models: {list(OFFICIAL_BASELINE_MODELS)}."
+        )
+
+    enabled_models = [m for m in OFFICIAL_BASELINE_MODELS if bool(models_cfg.get(m, {}).get("enabled", False))]
+    if not enabled_models:
+        raise ForecastingError("At least one official E1 model must be enabled.")
+
+    cal_origins = generate_expanding_origins(
+        split.calibration_start_seq_idx,
+        split.calibration_end_seq_idx,
+        horizon=1,
+        origin_step=1,
+    )
+    test_origins = generate_expanding_origins(
+        split.test_start_seq_idx,
+        split.test_end_seq_idx,
+        horizon=1,
+        origin_step=1,
     )
 
-    panel_df = prepare_sequential_panel(raw_df, weeks_per_year=split.weeks_per_year)
-    targets_to_run = [str(cfg["primary_target"])]
-    if cfg.get("evaluate_secondary_target") and cfg.get("secondary_target"):
-        sec = str(cfg["secondary_target"])
-        if sec not in targets_to_run:
-            targets_to_run.append(sec)
+    dev_folds = int(cfg["temporal_design"].get("dev_validation_folds", 26))
+    lgbm_cfg = models_cfg.get("pooled_lgbm", {})
+    if "pooled_lgbm" in enabled_models:
+        lags_cfg = tuple(int(x) for x in lgbm_cfg.get("lags", (1, 2, 4, 13, 52)))
+        roll_cfg = tuple(int(w) for w in lgbm_cfg.get("rolling_windows", (4, 13)))
+        min_hist_needed = max([max(lags_cfg), max(roll_cfg) if roll_cfg else 2, 2])
+    else:
+        lags_cfg = ()
+        roll_cfg = ()
+        min_hist_needed = 2
+    dev_origins = generate_dev_origins(
+        split.train_start_seq_idx,
+        split.train_end_seq_idx,
+        min_train_history=max(2, min_hist_needed),
+        n_folds=dev_folds,
+        horizon=1,
+        origin_step=1,
+    )
+    split_manifest = build_split_manifest(
+        split,
+        dev_origins=dev_origins,
+        calibration_origins=cal_origins,
+        test_origins=test_origins,
+    )
 
-    tasks: list[dict[str, Any]] = []
-    eligibility_summary: dict[str, Any] = {}
-    excluded_all: list[dict[str, Any]] = []
+    captured_warning_msgs: list[str] = []
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
 
-    for tgt in targets_to_run:
-        elig_map, excl = assess_series_eligibility(
-            panel_df,
-            target_column=tgt,
-            expected_start_seq_idx=split.train_start_seq_idx,
-            expected_end_seq_idx=split.test_end_seq_idx,
-        )
-        eligibility_summary[tgt] = {
-            "eligible_series_count": len(elig_map),
-            "excluded_series_count": len(excl),
-            "excluded_reason_counts": {
-                r: sum(1 for x in excl if x["reason"] == r)
-                for r in sorted({x["reason"] for x in excl})
-            },
-        }
-        excluded_all.extend(excl)
-        for (veg, mkt), s_df in elig_map.items():
-            tasks.append(
-                {
-                    "target": tgt,
-                    "vegetable_type": veg,
-                    "retail_market": mkt,
-                    "y": s_df[tgt].to_numpy(dtype=np.float64),
-                    "week_numbers": s_df["week_number"].to_numpy(dtype=np.int64),
-                    "year_weeks": s_df["year_week"].astype(str).tolist(),
-                    "split": split,
-                    "models_cfg": cfg["models"],
-                }
+        selected_stat_spec: dict[str, Any] | None = None
+        stat_selection_table: list[dict[str, Any]] = []
+        if "statistical_single" in enabled_models:
+            stat_cfg = models_cfg["statistical_single"]
+            selected_stat_spec, stat_selection_table = _select_single_statistical_model_dev(
+                series_records=series_records,
+                candidate_specs=list(stat_cfg.get("candidate_specs", [])),
+                dev_origins=dev_origins,
+                mase_lag=mase_lag,
+                n_jobs=n_jobs,
             )
 
-    if not tasks:
-        raise ForecastingError("No eligible series available for E1 baseline forecasting.")
+        selected_lgbm_params: dict[str, Any] = {}
+        lgbm_selection_table: list[dict[str, Any]] = []
+        if "pooled_lgbm" in enabled_models:
+            selected_lgbm_params, lgbm_selection_table = _select_lgbm_params_dev(
+                series_records=series_records,
+                lgbm_cfg=lgbm_cfg,
+                dev_origins=dev_origins,
+                weeks_per_year=split.weeks_per_year,
+                random_seed=seed,
+                mase_lag=mase_lag,
+            )
 
-    if n_jobs > 1 and len(tasks) > 4:
-        with ProcessPoolExecutor(max_workers=n_jobs) as pool:
-            results = list(pool.map(_run_single_series_worker, tasks, chunksize=4))
-    else:
-        results = [_run_single_series_worker(t) for t in tasks]
+        enabled_local = [m for m in enabled_models if m in ("naive", "seasonal_naive", "statistical_single")]
+        local_tasks = [
+            {
+                "vegetable_type": rec["vegetable_type"],
+                "retail_market": rec["retail_market"],
+                "y": rec["y"],
+                "week_numbers": rec["week_numbers"],
+                "year_weeks": rec["year_weeks"],
+                "split": split,
+                "enabled_local_models": enabled_local,
+                "selected_stat_spec": selected_stat_spec,
+                "cal_origins": cal_origins,
+                "test_origins": test_origins,
+            }
+            for rec in series_records
+        ]
+        if enabled_local:
+            if n_jobs > 1 and len(local_tasks) > 8:
+                with ProcessPoolExecutor(max_workers=n_jobs) as pool:
+                    local_results = list(pool.map(_evaluate_local_series_worker, local_tasks, chunksize=8))
+            else:
+                local_results = [_evaluate_local_series_worker(t) for t in local_tasks]
+        else:
+            local_results = [
+                {
+                    "predictions": [],
+                    "diagnostics": {
+                        "target": target_col,
+                        "vegetable_type": rec["vegetable_type"],
+                        "retail_market": rec["retail_market"],
+                        "train_length": int(split.train_end_seq_idx + 1),
+                        "train_seasonal_eta2": round(
+                            compute_seasonal_strength_eta2(
+                                rec["y"][: split.train_end_seq_idx + 1],
+                                week_numbers=rec["week_numbers"][: split.train_end_seq_idx + 1],
+                            ),
+                            6,
+                        ),
+                        "train_adf": run_adf_stationarity_check(
+                            rec["y"][: split.train_end_seq_idx + 1]
+                        ),
+                        "model_fits": {},
+                    },
+                }
+                for rec in series_records
+            ]
+
+        all_pred_rows: list[dict[str, Any]] = []
+        diag_series: list[dict[str, Any]] = []
+        for res in local_results:
+            all_pred_rows.extend(res["predictions"])
+            diag_series.append(res["diagnostics"])
+
+        lgbm_fit_meta: dict[str, Any] = {}
+        if "pooled_lgbm" in enabled_models:
+            lgbm_model = PooledLightGBMForecaster(
+                lags=lags_cfg,
+                rolling_windows=roll_cfg,
+                weeks_per_year=split.weeks_per_year,
+                include_entity_features=bool(lgbm_cfg.get("include_entity_features", False)),
+                random_seed=seed,
+                n_jobs=int(lgbm_cfg.get("n_jobs", 1)),
+                lgbm_params=selected_lgbm_params,
+            )
+            # Fitted ONCE strictly on training window [0..train_end_seq_idx]
+            lgbm_model.fit_pooled(
+                series_records=series_records,
+                train_end_seq_idx=split.train_end_seq_idx,
+            )
+            lgbm_fit_meta = lgbm_model.fitted_metadata
+            for rec in series_records:
+                veg = rec["vegetable_type"]
+                mkt = rec["retail_market"]
+                y = rec["y"]
+                wk_nums = rec["week_numbers"]
+                yr_wks = rec["year_weeks"]
+                for split_name, origins in (("calibration", cal_origins), ("test", test_origins)):
+                    for origin, targets in origins:
+                        t_idx = targets[0]
+                        try:
+                            yhat = lgbm_model.predict_one_step(
+                                y_history=y[: origin + 1],
+                                target_week_number=int(wk_nums[t_idx]),
+                                vegetable_type=veg,
+                                retail_market=mkt,
+                            )
+                            status = "success"
+                            err_msg = None
+                        except Exception as exc:
+                            yhat = np.nan
+                            status = "failed"
+                            err_msg = str(exc)
+                        all_pred_rows.append(
+                            {
+                                "target": target_col,
+                                "evaluation_split": split_name,
+                                "vegetable_type": veg,
+                                "retail_market": mkt,
+                                "model": "pooled_lgbm",
+                                "origin_seq_idx": origin,
+                                "target_seq_idx": t_idx,
+                                "origin_year_week": yr_wks[origin],
+                                "target_year_week": yr_wks[t_idx],
+                                "actual": float(y[t_idx]),
+                                "predicted": yhat,
+                                "status": status,
+                                "error_message": err_msg,
+                            }
+                        )
+
+        for w in caught:
+            captured_warning_msgs.append(f"{w.category.__name__}: {w.message}")
 
     sha_after = compute_file_sha256(csv_path)
     if sha_before != sha_after:
         raise InvalidDatasetError("Input dataset checksum changed unexpectedly during E1.")
 
+    predictions_df = pd.DataFrame(all_pred_rows)
+    # Enforce IDENTICAL forecast origins across all enabled models within each split
+    key_cols = [
+        "evaluation_split",
+        "vegetable_type",
+        "retail_market",
+        "origin_seq_idx",
+        "target_seq_idx",
+    ]
+    n_models = len(enabled_models)
+    valid_mask = (
+        (predictions_df["status"] == "success")
+        & np.isfinite(pd.to_numeric(predictions_df["predicted"], errors="coerce"))
+        & np.isfinite(pd.to_numeric(predictions_df["actual"], errors="coerce"))
+    )
+    success_counts = (
+        predictions_df.assign(_ok=valid_mask)
+        .groupby(key_cols, sort=False)["_ok"]
+        .transform("sum")
+    )
+    predictions_df["included_in_common_eval"] = valid_mask & (success_counts == n_models)
+
+    series_lookup = {
+        (rec["vegetable_type"], rec["retail_market"]): rec["y"][: split.train_end_seq_idx + 1]
+        for rec in series_records
+    }
     series_rows: list[dict[str, Any]] = []
-    pred_rows: list[dict[str, Any]] = []
-    diag_series: list[dict[str, Any]] = []
-    for res in results:
-        series_rows.extend(res["series_metrics"])
-        pred_rows.extend(res["predictions"])
-        diag_series.append(res["diagnostics"])
+    for (split_name, veg, mkt, model_name), grp in predictions_df.groupby(
+        ["evaluation_split", "vegetable_type", "retail_market", "model"], sort=True
+    ):
+        common_grp = grp.loc[grp["included_in_common_eval"]]
+        y_train_scale = series_lookup[(veg, mkt)]
+        if common_grp.empty:
+            series_rows.append(
+                {
+                    "target": target_col,
+                    "evaluation_split": split_name,
+                    "vegetable_type": veg,
+                    "retail_market": mkt,
+                    "model": model_name,
+                    "status": "failed",
+                    "error_message": "No common valid origins evaluated across all enabled models.",
+                    "num_predictions": 0,
+                    "mae": None,
+                    "mase": None,
+                    "rmse": None,
+                    "smape": None,
+                    "mase_scaling_lag": mase_lag,
+                }
+            )
+            continue
+
+        metrics = compute_forecast_metrics(
+            common_grp["actual"].to_numpy(dtype=np.float64),
+            common_grp["predicted"].to_numpy(dtype=np.float64),
+            y_train=y_train_scale,
+            mase_lag=mase_lag,
+        )
+        series_rows.append(
+            {
+                "target": target_col,
+                "evaluation_split": split_name,
+                "vegetable_type": veg,
+                "retail_market": mkt,
+                "model": model_name,
+                "status": "success",
+                "error_message": None,
+                "num_predictions": int(len(common_grp)),
+                "mae": metrics["mae"],
+                "mase": metrics["mase"],
+                "rmse": metrics["rmse"],
+                "smape": metrics["smape"],
+                "mase_scaling_lag": metrics["mase_scaling_lag"],
+            }
+        )
 
     series_df = pd.DataFrame(series_rows)
-    predictions_df = pd.DataFrame(pred_rows)
-    eval_df = aggregate_series_metrics(series_df)
+    eval_frames: list[pd.DataFrame] = []
+    for split_name, s_grp in series_df.groupby("evaluation_split", sort=True):
+        agg = aggregate_series_metrics(s_grp)
+        if not agg.empty:
+            agg.insert(1, "evaluation_split", split_name)
+            eval_frames.append(agg)
+    eval_df = pd.concat(eval_frames, ignore_index=True) if eval_frames else pd.DataFrame()
+    test_eval_df = (
+        eval_df.loc[eval_df["evaluation_split"] == "test"].copy()
+        if not eval_df.empty
+        else pd.DataFrame()
+    )
 
-    val_origins = generate_expanding_origins(
-        split.val_start_seq_idx, split.val_end_seq_idx, split.horizon, split.origin_step
+    test_pred_rows = predictions_df.loc[predictions_df["evaluation_split"] == "test"]
+    common_origin_stats = {
+        "test_total_origin_rows": int(len(test_pred_rows)),
+        "test_common_origin_rows": int(test_pred_rows["included_in_common_eval"].sum()),
+        "test_excluded_origin_rows": int((~test_pred_rows["included_in_common_eval"]).sum()),
+        "calibration_total_origin_rows": int(
+            len(predictions_df.loc[predictions_df["evaluation_split"] == "calibration"])
+        ),
+        "calibration_common_origin_rows": int(
+            predictions_df.loc[
+                predictions_df["evaluation_split"] == "calibration", "included_in_common_eval"
+            ].sum()
+        ),
+    }
+
+    runtime_seconds = time.perf_counter() - start_time
+    run_meta = _to_json_safe(
+        _collect_runtime_metadata(
+            run_id=run_id,
+            seed=seed,
+            runtime_seconds=runtime_seconds,
+            warnings_captured=sorted(set(captured_warning_msgs)),
+            split_manifest=split_manifest,
+            sha_before=sha_before,
+            sha_after=sha_after,
+            csv_path=csv_path,
+        )
     )
-    test_origins = generate_expanding_origins(
-        split.test_start_seq_idx, split.test_end_seq_idx, split.horizon, split.origin_step
-    )
+    run_meta["open_decisions"] = {
+        "split_approved": bool(split.split_approved),
+        "split_status": split.split_status,
+        "allow_proposed_split_override": bool(allow_proposed_split),
+        "mase_scaling_lag": mase_lag,
+        "lgbm_include_entity_features": bool(lgbm_cfg.get("include_entity_features", False)),
+    }
 
     split_report = _to_json_safe(
         {
+            "run_id": run_id,
             "experiment_id": cfg["experiment_id"],
-            "generated_at_utc": datetime.now(timezone.utc).isoformat(),
-            "source": {
-                "filename": csv_path.name,
-                "sha256": sha_before,
-                "source_unmodified": True,
-            },
-            "evaluation_mode": split.evaluation_mode,
-            "seasonal_period": split.seasonal_period,
-            "horizon": split.horizon,
-            "origin_step": split.origin_step,
-            "train_range": {
-                "start": split.train_start_seq_idx,
-                "end": split.train_end_seq_idx,
-                "length": split.train_end_seq_idx - split.train_start_seq_idx + 1,
-            },
-            "validation_range": {
-                "start": split.val_start_seq_idx,
-                "end": split.val_end_seq_idx,
-                "length": split.val_end_seq_idx - split.val_start_seq_idx + 1,
-            },
-            "test_range": {
-                "start": split.test_start_seq_idx,
-                "end": split.test_end_seq_idx,
-                "length": split.test_end_seq_idx - split.test_start_seq_idx + 1,
-            },
-            "validation_origins": [
-                {"origin": o, "targets": t} for o, t in val_origins
-            ],
-            "test_origins": [{"origin": o, "targets": t} for o, t in test_origins],
-            "eligibility_by_target": eligibility_summary,
-            "excluded_series": excluded_all,
+            "split_manifest": split_manifest,
+            "eligible_series_count": len(series_records),
+            "excluded_series_count": len(excluded_series),
+            "excluded_series": excluded_series,
+            "common_origin_alignment": common_origin_stats,
         }
     )
 
     eta2_vals = [d["train_seasonal_eta2"] for d in diag_series]
-    adf_stat_cnt = sum(1 for d in diag_series if d["train_adf"].get("stationary_at_5pct") is True)
-    status_counts = (
-        series_df.groupby(["target", "model", "status"]).size().reset_index(name="count")
-        .to_dict(orient="records")
-    )
-    failures = series_df.loc[
-        series_df["status"] != "success",
-        ["target", "vegetable_type", "retail_market", "model", "status", "error_message"],
-    ].to_dict(orient="records")
-
     diagnostics = _to_json_safe(
         {
+            "run_id": run_id,
             "e1_pipeline_version": E1_PIPELINE_VERSION,
-            "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+            "enabled_models": enabled_models,
+            "selected_statistical_single": selected_stat_spec,
+            "statistical_dev_selection": stat_selection_table,
+            "pooled_lgbm_fit": lgbm_fit_meta,
+            "pooled_lgbm_dev_selection": lgbm_selection_table,
             "training_diagnostics_summary": {
                 "total_eligible_series": len(diag_series),
-                "adf_stationary_count": adf_stat_cnt,
+                "adf_stationary_count": sum(
+                    1 for d in diag_series if d["train_adf"].get("stationary_at_5pct") is True
+                ),
                 "seasonal_eta2_min": round(float(min(eta2_vals)), 6),
                 "seasonal_eta2_median": round(float(np.median(eta2_vals)), 6),
                 "seasonal_eta2_max": round(float(max(eta2_vals)), 6),
             },
-            "model_execution_status_counts": status_counts,
-            "non_success_series_records": failures,
             "series_diagnostics": diag_series,
         }
     )
 
-    cfg_out_path = out_dir / "forecasting_config.json"
+    cfg_out_path = out_dir / "forecasting_config.yaml"
+    meta_out_path = out_dir / "run_metadata.json"
     split_out_path = out_dir / "train_test_split_report.json"
     eval_out_path = out_dir / "model_evaluation.csv"
     series_out_path = out_dir / "series_level_metrics.csv"
@@ -807,8 +1193,11 @@ def run_e1_baseline_pipeline(
     comp_png_path = out_dir / "forecast_comparison.png"
     avp_png_path = out_dir / "actual_vs_predicted.png"
 
+    cfg_out_path.write_text(
+        yaml.safe_dump(_to_json_safe(cfg), sort_keys=False), encoding="utf-8"
+    )
     for j_path, payload in (
-        (cfg_out_path, cfg),
+        (meta_out_path, run_meta),
         (split_out_path, split_report),
         (diag_out_path, diagnostics),
     ):
@@ -820,22 +1209,26 @@ def run_e1_baseline_pipeline(
     series_df.to_csv(series_out_path, index=False)
     predictions_df.to_csv(preds_out_path, index=False)
     summary_md_path.write_text(
-        _render_forecasting_summary_md(cfg, split_report, eval_df, diagnostics),
+        _render_forecasting_summary_md(
+            cfg=cfg,
+            run_meta=run_meta,
+            split_manifest=split_manifest,
+            test_eval_df=test_eval_df,
+            stat_selection_table=stat_selection_table,
+            selected_stat_spec=selected_stat_spec,
+            lgbm_selection_table=lgbm_selection_table,
+            common_origin_stats=common_origin_stats,
+        ),
         encoding="utf-8",
     )
-    _save_forecast_comparison_figure(
-        eval_df, primary_target=str(cfg["primary_target"]), output_path=comp_png_path, dpi=dpi
-    )
+    _save_forecast_comparison_figure(test_eval_df, output_path=comp_png_path, dpi=dpi)
     _save_actual_vs_predicted_figure(
-        predictions_df,
-        eval_df,
-        primary_target=str(cfg["primary_target"]),
-        output_path=avp_png_path,
-        dpi=dpi,
+        predictions_df, test_eval_df=test_eval_df, output_path=avp_png_path, dpi=dpi
     )
 
     output_paths = {
-        "forecasting_config_json": cfg_out_path,
+        "forecasting_config_yaml": cfg_out_path,
+        "run_metadata_json": meta_out_path,
         "train_test_split_report_json": split_out_path,
         "model_evaluation_csv": eval_out_path,
         "series_level_metrics_csv": series_out_path,

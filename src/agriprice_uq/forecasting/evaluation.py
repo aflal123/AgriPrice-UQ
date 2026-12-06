@@ -57,28 +57,37 @@ def compute_smape(
     return float(np.mean(ratios))
 
 
+def _resolve_mase_lag(mase_lag: int = 1, seasonal_period: int | None = None) -> int:
+    effective_lag = int(seasonal_period) if seasonal_period is not None else int(mase_lag)
+    if effective_lag < 1:
+        raise ForecastingError(f"mase_lag must be >= 1, got {effective_lag!r}.")
+    return effective_lag
+
+
 def compute_mase(
     y_true: np.ndarray | list[float],
     y_pred: np.ndarray | list[float],
     y_train: np.ndarray | list[float],
-    seasonal_period: int = 52,
+    mase_lag: int = 1,
+    seasonal_period: int | None = None,
 ) -> float | None:
     """Compute Mean Absolute Scaled Error (MASE) using strictly in-sample training scale.
 
-    Uses ``mean(|y_train[m:] - y_train[:-m]|)`` as denominator where ``m = seasonal_period``.
-    Returns ``None`` when ``len(y_train) <= m`` or the in-sample scale is zero.
+    Uses ``mean(|y_train[lag:] - y_train[:-lag]|)`` where ``lag = mase_lag`` (default ``1``
+    for 1-step in-sample naive scaling per the Project Bible, or configurable via
+    ``seasonal_period``/``mase_lag``). Returns ``None`` when ``len(y_train) <= lag`` or
+    the in-sample scale equals zero.
     """
-    if seasonal_period < 1:
-        raise ForecastingError(f"seasonal_period must be >= 1, got {seasonal_period!r}.")
+    effective_lag = _resolve_mase_lag(mase_lag=mase_lag, seasonal_period=seasonal_period)
     yt, yp = _validate_pair(y_true, y_pred)
     train_arr = np.asarray(y_train, dtype=np.float64)
     if train_arr.ndim != 1 or not np.all(np.isfinite(train_arr)):
         raise ForecastingError("y_train must be a finite 1D array for MASE scaling.")
-    if len(train_arr) <= seasonal_period:
+    if len(train_arr) <= effective_lag:
         return None
-    naive_diffs = np.abs(train_arr[seasonal_period:] - train_arr[:-seasonal_period])
+    naive_diffs = np.abs(train_arr[effective_lag:] - train_arr[:-effective_lag])
     scale = float(np.mean(naive_diffs))
-    if scale == 0.0:
+    if scale == 0.0 or not np.isfinite(scale):
         return None
     return float(np.mean(np.abs(yt - yp)) / scale)
 
@@ -87,18 +96,21 @@ def compute_forecast_metrics(
     y_true: np.ndarray | list[float],
     y_pred: np.ndarray | list[float],
     y_train: np.ndarray | list[float],
-    seasonal_period: int = 52,
-) -> dict[str, float | None]:
-    """Compute MAE, RMSE, sMAPE, and MASE for a single forecast evaluation."""
+    mase_lag: int = 1,
+    seasonal_period: int | None = None,
+) -> dict[str, float | int | None]:
+    """Compute primary (MAE, MASE) and auxiliary (RMSE, sMAPE) metrics."""
+    effective_lag = _resolve_mase_lag(mase_lag=mase_lag, seasonal_period=seasonal_period)
     mae = compute_mae(y_true, y_pred)
     rmse = compute_rmse(y_true, y_pred)
     smape = compute_smape(y_true, y_pred)
-    mase = compute_mase(y_true, y_pred, y_train=y_train, seasonal_period=seasonal_period)
+    mase = compute_mase(y_true, y_pred, y_train=y_train, mase_lag=effective_lag)
     return {
         "mae": round(mae, 6),
+        "mase": None if mase is None else round(mase, 6),
         "rmse": round(rmse, 6),
         "smape": round(smape, 6),
-        "mase": None if mase is None else round(mase, 6),
+        "mase_scaling_lag": effective_lag,
     }
 
 
@@ -120,15 +132,16 @@ def aggregate_series_metrics(series_df: pd.DataFrame) -> pd.DataFrame:
             "model": str(group_df["model"].iloc[0]),
             "num_series_evaluated": int(len(ok)),
             "num_series_failed": failed_count,
+            "num_mase_undefined": int(len(ok) - len(mase_vals)),
             "num_predictions": int(ok["num_predictions"].sum()) if len(ok) else 0,
             "mean_mae": round(float(ok["mae"].mean()), 4) if len(ok) else None,
             "median_mae": round(float(ok["mae"].median()), 4) if len(ok) else None,
+            "mean_mase": round(float(mase_vals.mean()), 4) if len(mase_vals) else None,
+            "median_mase": round(float(mase_vals.median()), 4) if len(mase_vals) else None,
             "mean_rmse": round(float(ok["rmse"].mean()), 4) if len(ok) else None,
             "median_rmse": round(float(ok["rmse"].median()), 4) if len(ok) else None,
             "mean_smape": round(float(ok["smape"].mean()), 4) if len(ok) else None,
             "median_smape": round(float(ok["smape"].median()), 4) if len(ok) else None,
-            "mean_mase": round(float(mase_vals.mean()), 4) if len(mase_vals) else None,
-            "median_mase": round(float(mase_vals.median()), 4) if len(mase_vals) else None,
         }
 
     for (target, model), grp in series_df.groupby(["target", "model"], sort=True):
