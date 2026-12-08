@@ -1,0 +1,14 @@
+experiment_id: static_split_conformal
+nominal_coverage: 0.90
+alpha: 0.10
+min_calibration_samples: 10
+
+# Predeclared primary base model for diagnostic conformal analysis (decision OPEN).
+# evaluate_all_models: true generates independent per-series conformal intervals
+# for all 4 saved forecasting models without test-based selection.
+primary_base_model: pooled_lgbm
+evaluate_all_models: true
+
+# Negative lower bound treatment remains OPEN: preserve unmodified symmetric bounds
+# and count negative lower bounds explicitly without clipping.
+negative_bound_policy: preserve_and_count

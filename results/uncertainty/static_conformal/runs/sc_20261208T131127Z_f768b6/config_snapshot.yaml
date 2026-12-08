@@ -1,0 +1,7 @@
+experiment_id: static_split_conformal
+nominal_coverage: 0.9
+alpha: 0.1
+min_calibration_samples: 10
+primary_base_model: pooled_lgbm
+evaluate_all_models: true
+negative_bound_policy: preserve_and_count
