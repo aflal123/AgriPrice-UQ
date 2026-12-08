@@ -458,3 +458,11 @@ def test_12_end_to_end_reproducibility_common_origins_and_cli(tmp_path: Path) ->
     )
     assert cli_ok.returncode == 0
     assert "AgriPrice-UQ E1 Point-Forecast Baselines Summary (Test Window):" in cli_ok.stdout
+
+    # Strict boolean config guard: string "false" must NOT coerce to True
+    with pytest.raises(ForecastingError, match="explicit boolean"):
+        run_e1_baseline_pipeline(
+            config={**cfg, "split_approved": "false"},
+            input_csv=csv_path,
+            output_dir=tmp_path / "bad_bool_e1",
+        )

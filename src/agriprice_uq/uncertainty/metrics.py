@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 
 from agriprice_uq.uncertainty.static_conformal import UncertaintyError
+from agriprice_uq.validation_utils import parse_strict_bool_series
 
 
 def validate_interval_arrays(
@@ -124,10 +125,18 @@ def summarize_interval_slice(
 
     nominal = 1.0 - float(alpha)
     validate_interval_arrays(act, lo, hi)
+    recomputed_cov = (act >= lo) & (act <= hi)
     if "covered" in df.columns:
-        cov = float(np.mean(df["covered"].astype(bool).to_numpy()))
-    else:
-        cov = compute_empirical_coverage(act, lo, hi)
+        try:
+            saved_cov = parse_strict_bool_series(df["covered"], "covered")
+        except ValueError as exc:
+            raise UncertaintyError(str(exc)) from exc
+        if not np.array_equal(saved_cov, recomputed_cov):
+            mismatches = int(np.sum(saved_cov != recomputed_cov))
+            raise UncertaintyError(
+                f"Saved 'covered' indicator disagrees with recomputed inclusive bounds (lower <= actual <= upper) on {mismatches} row(s)."
+            )
+    cov = float(np.mean(recomputed_cov))
     signed_err = compute_signed_coverage_error(cov, nominal)
     abs_err = compute_absolute_coverage_error(cov, nominal)
     widths = hi - lo

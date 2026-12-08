@@ -3,9 +3,14 @@
 from __future__ import annotations
 
 import argparse
+import importlib.util
 from pathlib import Path
 import sys
 from typing import Sequence
+
+_SRC_DIR = Path(__file__).resolve().parents[1] / "src"
+if importlib.util.find_spec("agriprice_uq") is None and str(_SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(_SRC_DIR))
 
 from agriprice_uq.data.audit import DatasetAuditError
 from agriprice_uq.forecasting import (

@@ -27,6 +27,7 @@ from agriprice_uq.uncertainty.static_conformal import (
     UncertaintyError,
     calibrate_static_conformal,
 )
+from agriprice_uq.validation_utils import parse_strict_bool
 
 
 STATIC_CONFORMAL_VERSION = "1.0.0-static-conformal"
@@ -52,9 +53,25 @@ def load_static_conformal_config(config_path: Path | str | None = None) -> dict[
     if alpha <= 0.0 or alpha >= 1.0:
         raise UncertaintyError(f"alpha must lie in (0, 1), got {alpha!r}.")
     cfg["alpha"] = alpha
-    cfg["min_calibration_samples"] = int(cfg.get("min_calibration_samples", 10))
+    exp_cal = cfg.get("expected_calibration_samples", 52)
+    if isinstance(exp_cal, bool) or not isinstance(exp_cal, int) or exp_cal < 1:
+        raise UncertaintyError(
+            f"expected_calibration_samples must be an integer >= 1, got {exp_cal!r}."
+        )
+    cfg["expected_calibration_samples"] = int(exp_cal)
     cfg["primary_base_model"] = str(cfg.get("primary_base_model", "pooled_lgbm"))
     cfg["negative_bound_policy"] = str(cfg.get("negative_bound_policy", "preserve_and_count"))
+    try:
+        if "evaluate_all_models" in cfg:
+            cfg["evaluate_all_models"] = parse_strict_bool(
+                cfg["evaluate_all_models"], "evaluate_all_models"
+            )
+        if "split_approved" in cfg:
+            cfg["split_approved"] = parse_strict_bool(
+                cfg["split_approved"], "split_approved"
+            )
+    except ValueError as exc:
+        raise UncertaintyError(str(exc)) from exc
     return cfg
 
 
@@ -286,7 +303,24 @@ def run_static_conformal_pipeline(
         source_meta = json.loads(meta_path.read_text(encoding="utf-8"))
 
     split_manifest = source_meta.get("split_manifest", {})
-    split_approved = bool(split_manifest.get("split_approved", cfg.get("split_approved", False)))
+    if split_manifest and not isinstance(split_manifest, dict):
+        raise UncertaintyError("source_meta['split_manifest'] must be a mapping.")
+
+    try:
+        if "split_approved" in split_manifest:
+            split_approved = parse_strict_bool(
+                split_manifest["split_approved"], "source_meta.split_manifest.split_approved"
+            )
+        else:
+            split_approved = parse_strict_bool(
+                cfg.get("split_approved", False), "split_approved"
+            )
+        evaluate_all = parse_strict_bool(
+            cfg.get("evaluate_all_models", True), "evaluate_all_models"
+        )
+    except ValueError as exc:
+        raise UncertaintyError(str(exc)) from exc
+
     if not split_approved and not allow_proposed_split:
         raise UncertaintyError(
             "Chronological split gate blocked conformal execution: split_approved=false in source metadata. "
@@ -298,11 +332,58 @@ def run_static_conformal_pipeline(
         if split_approved
         else "PROPOSED PROTOCOL — DIAGNOSTIC RESEARCH RESULTS"
     )
+    src_protocol = source_meta.get("protocol_label")
+    if src_protocol is not None:
+        if not split_approved and "APPROVED" in str(src_protocol).upper() and "UNAPPROVED" not in str(src_protocol).upper():
+            raise UncertaintyError(
+                f"Provenance mismatch: source protocol_label={src_protocol!r} claims approved while split_approved=false."
+            )
+        if split_approved and "PROPOSED" in str(src_protocol).upper():
+            raise UncertaintyError(
+                f"Provenance mismatch: source protocol_label={src_protocol!r} claims proposed while split_approved=true."
+            )
+
+    src_dataset = source_meta.get("dataset", {})
+    if isinstance(src_dataset, dict) and src_dataset:
+        if "source_unmodified" in src_dataset:
+            try:
+                src_unmod = parse_strict_bool(
+                    src_dataset["source_unmodified"], "source_meta.dataset.source_unmodified"
+                )
+            except ValueError as exc:
+                raise UncertaintyError(str(exc)) from exc
+            if not src_unmod:
+                raise UncertaintyError("Source dataset marked modified in source run metadata.")
+        if (
+            src_dataset.get("sha256_before")
+            and src_dataset.get("sha256_after")
+            and src_dataset["sha256_before"] != src_dataset["sha256_after"]
+        ):
+            raise UncertaintyError("Source metadata reports mismatched dataset SHA-256 digests.")
+
     alpha = float(cfg.get("alpha", 0.10))
-    min_cal = int(cfg.get("min_calibration_samples", 10))
+    exp_cal = int(cfg.get("expected_calibration_samples", 52))
+    cal_range: tuple[int, int] | None = None
+    test_range: tuple[int, int] | None = None
+    if isinstance(split_manifest, dict):
+        if "horizon" in split_manifest and int(split_manifest["horizon"]) != 1:
+            raise UncertaintyError(
+                f"Incompatible source horizon={split_manifest['horizon']!r}; expected 1."
+            )
+        cal_dict = split_manifest.get("calibration_range")
+        if isinstance(cal_dict, dict) and {"start", "end"}.issubset(cal_dict):
+            cal_range = (int(cal_dict["start"]), int(cal_dict["end"]))
+            cal_len = cal_range[1] - cal_range[0] + 1
+            if cal_len != exp_cal:
+                raise UncertaintyError(
+                    f"Config expected_calibration_samples={exp_cal} disagrees with source calibration_range length={cal_len}."
+                )
+        tst_dict = split_manifest.get("test_range")
+        if isinstance(tst_dict, dict) and {"start", "end"}.issubset(tst_dict):
+            test_range = (int(tst_dict["start"]), int(tst_dict["end"]))
+
     primary_model = str(cfg.get("primary_base_model", "pooled_lgbm"))
     neg_policy = str(cfg.get("negative_bound_policy", "preserve_and_count"))
-    evaluate_all = bool(cfg.get("evaluate_all_models", True))
     requested_models = cfg.get("models")
     if requested_models is None and not evaluate_all:
         requested_models = [primary_model]
@@ -318,13 +399,21 @@ def run_static_conformal_pipeline(
 
     preds_sha = compute_file_sha256(pred_path)
     meta_sha = compute_file_sha256(meta_path) if meta_path is not None and meta_path.is_file() else None
-    predictions_df = pd.read_csv(pred_path)
+    predictions_df = pd.read_csv(pred_path, float_precision="round_trip")
+    if "target" in predictions_df.columns:
+        targets_present = sorted(set(predictions_df["target"].astype(str)))
+        if targets_present != ["retail_price"]:
+            raise UncertaintyError(
+                f"Expected primary target ['retail_price'] in predictions, got {targets_present}."
+            )
 
     cal_res_df, cal_quant_df, intervals_df, exclusions = calibrate_static_conformal(
         predictions_df,
         models=requested_models,
         alpha=alpha,
-        min_calibration_samples=min_cal,
+        expected_calibration_samples=exp_cal,
+        expected_calibration_range=cal_range,
+        expected_test_range=test_range,
         negative_bound_policy=neg_policy,
     )
     overall_df, series_df = evaluate_uncertainty_intervals(intervals_df, alpha=alpha)
@@ -340,6 +429,7 @@ def run_static_conformal_pipeline(
             "split_approved": split_approved,
             "allow_proposed_split_override": bool(allow_proposed_split),
             "source_forecast_run_id": source_meta.get("run_id"),
+            "source_git_commit": source_meta.get("git_commit"),
             "source_predictions_csv": str(pred_path),
             "source_predictions_sha256": preds_sha,
             "source_metadata_json": str(meta_path) if meta_path is not None else None,
@@ -347,7 +437,7 @@ def run_static_conformal_pipeline(
             "source_dataset_sha256": source_meta.get("dataset", {}).get("sha256_before"),
             "alpha": alpha,
             "nominal_coverage": 1.0 - alpha,
-            "min_calibration_samples": min_cal,
+            "expected_calibration_samples": exp_cal,
             "primary_base_model": primary_model,
             "base_model_decision_status": "OPEN",
             "negative_bound_policy": neg_policy,

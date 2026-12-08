@@ -24,6 +24,8 @@ import numpy as np
 import pandas as pd
 import yaml
 
+from agriprice_uq.validation_utils import parse_strict_bool
+
 from agriprice_uq.data.preprocessing import (
     InvalidDatasetError,
     compute_file_sha256,
@@ -92,14 +94,24 @@ def load_e1_config(config_path: Path | str | None = None) -> dict[str, Any]:
         raise ForecastingError(
             f"E1 primary_target must be 'retail_price', got {cfg['primary_target']!r}."
         )
-    if bool(cfg.get("evaluate_secondary_target", False)):
+    try:
+        eval_secondary = parse_strict_bool(
+            cfg.get("evaluate_secondary_target", False), "evaluate_secondary_target"
+        )
+        split_approved = parse_strict_bool(
+            cfg.get("split_approved", False), "split_approved"
+        )
+    except ValueError as exc:
+        raise ForecastingError(str(exc)) from exc
+
+    if eval_secondary:
         raise ForecastingError(
             "Secondary targets (e.g. mean_farmer_price) are disallowed in E1 until missingness/timing provenance is verified."
         )
 
     split = split_config_from_dict(
         cfg["temporal_design"],
-        split_approved=bool(cfg.get("split_approved", False)),
+        split_approved=split_approved,
         split_status=str(cfg.get("split_status", "PROPOSED")),
     )
     if split.horizon != 1 or split.origin_step != 1:
@@ -159,14 +171,14 @@ def _build_statistical_forecaster(spec: dict[str, Any]) -> BaseForecaster:
             return SimpleExponentialSmoothingForecaster()
         if variant == "holt_linear":
             return HoltExponentialSmoothingForecaster(
-                damped_trend=bool(spec.get("damped_trend", False))
+                damped_trend=parse_strict_bool(spec.get("damped_trend", False), "damped_trend")
             )
         if variant == "holt_winters":
             return HoltWintersForecaster(
                 seasonal_period=int(spec.get("seasonal_period", 52)),
                 trend=spec.get("trend", "add"),
                 seasonal=str(spec.get("seasonal", "add")),
-                damped_trend=bool(spec.get("damped_trend", False)),
+                damped_trend=parse_strict_bool(spec.get("damped_trend", False), "damped_trend"),
             )
         raise ForecastingError(f"Unsupported ETS variant: {variant!r}.")
     raise ForecastingError(f"Unsupported statistical candidate family: {family!r}.")
@@ -315,7 +327,10 @@ def _select_lgbm_params_dev(
 
     lags = tuple(int(x) for x in lgbm_cfg.get("lags", (1, 2, 4, 13, 52)))
     rolling_windows = tuple(int(w) for w in lgbm_cfg.get("rolling_windows", (4, 13)))
-    include_entity = bool(lgbm_cfg.get("include_entity_features", False))
+    include_entity = parse_strict_bool(
+        lgbm_cfg.get("include_entity_features", False),
+        "models.pooled_lgbm.include_entity_features",
+    )
     n_jobs = int(lgbm_cfg.get("n_jobs", 1))
     dev_fit_end = dev_origins[0][0]
 
@@ -764,14 +779,24 @@ def run_e1_baseline_pipeline(
         raise ForecastingError(
             f"E1 primary_target must be 'retail_price', got {cfg.get('primary_target')!r}."
         )
-    if bool(cfg.get("evaluate_secondary_target", False)):
+    try:
+        eval_secondary = parse_strict_bool(
+            cfg.get("evaluate_secondary_target", False), "evaluate_secondary_target"
+        )
+        split_approved = parse_strict_bool(
+            cfg.get("split_approved", False), "split_approved"
+        )
+    except ValueError as exc:
+        raise ForecastingError(str(exc)) from exc
+
+    if eval_secondary:
         raise ForecastingError(
             "Secondary targets are disallowed in E1 until upstream provenance/timing is verified."
         )
 
     split = split_config_from_dict(
         cfg["temporal_design"],
-        split_approved=bool(cfg.get("split_approved", False)),
+        split_approved=split_approved,
         split_status=str(cfg.get("split_status", "PROPOSED")),
     )
     if split.horizon != 1 or split.origin_step != 1:
@@ -854,7 +879,11 @@ def run_e1_baseline_pipeline(
             f"Allowed E1 models: {list(OFFICIAL_BASELINE_MODELS)}."
         )
 
-    enabled_models = [m for m in OFFICIAL_BASELINE_MODELS if bool(models_cfg.get(m, {}).get("enabled", False))]
+    enabled_models = [
+        m
+        for m in OFFICIAL_BASELINE_MODELS
+        if parse_strict_bool(models_cfg.get(m, {}).get("enabled", False), f"models.{m}.enabled")
+    ]
     if not enabled_models:
         raise ForecastingError("At least one official E1 model must be enabled.")
 
@@ -983,7 +1012,10 @@ def run_e1_baseline_pipeline(
                 lags=lags_cfg,
                 rolling_windows=roll_cfg,
                 weeks_per_year=split.weeks_per_year,
-                include_entity_features=bool(lgbm_cfg.get("include_entity_features", False)),
+                include_entity_features=parse_strict_bool(
+                    lgbm_cfg.get("include_entity_features", False),
+                    "models.pooled_lgbm.include_entity_features",
+                ),
                 random_seed=seed,
                 n_jobs=int(lgbm_cfg.get("n_jobs", 1)),
                 lgbm_params=selected_lgbm_params,
@@ -1185,7 +1217,10 @@ def run_e1_baseline_pipeline(
         "split_status": split.split_status,
         "allow_proposed_split_override": bool(allow_proposed_split),
         "mase_scaling_lag": mase_lag,
-        "lgbm_include_entity_features": bool(lgbm_cfg.get("include_entity_features", False)),
+        "lgbm_include_entity_features": parse_strict_bool(
+            lgbm_cfg.get("include_entity_features", False),
+            "models.pooled_lgbm.include_entity_features",
+        ),
     }
 
     split_report = _to_json_safe(

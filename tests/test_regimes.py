@@ -265,3 +265,85 @@ def test_strict_regime_join_evaluation_and_cli(tmp_path: Path) -> None:
     )
     assert proc.returncode == 0
     assert "AgriPrice-UQ Regime-Conditional Uncertainty Summary:" in proc.stdout
+
+
+def test_regime_provenance_checks_and_isolated_cli_import(tmp_path: Path) -> None:
+    panel_df, int_df = _make_panel_and_intervals(n_weeks=104, train_end=63)
+    panel_csv = tmp_path / "panel.csv"
+    int_csv = tmp_path / "intervals.csv"
+    panel_df.to_csv(panel_csv, index=False)
+    int_df.to_csv(int_csv, index=False)
+
+    # Mismatched dataset SHA-256 rejected
+    bad_sha_meta = tmp_path / "bad_sha.json"
+    bad_sha_meta.write_text(
+        json.dumps(
+            {
+                "run_id": "sc_bad_sha",
+                "split_approved": False,
+                "alpha": 0.10,
+                "source_dataset_sha256": "0" * 64,
+            }
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(RegimeError, match="Provenance mismatch"):
+        run_regime_evaluation_pipeline(
+            intervals_csv=int_csv,
+            config={"train_start_seq_idx": 0, "train_end_seq_idx": 63, "alpha": 0.10},
+            panel_csv=panel_csv,
+            source_metadata_json=bad_sha_meta,
+            output_dir=tmp_path / "bad_sha_out",
+            allow_proposed_split=True,
+        )
+
+    # Non-constant conformal_quantile within a series rejected
+    bad_q_int = int_df.copy()
+    bad_q_int.iloc[0, bad_q_int.columns.get_loc("conformal_quantile")] = 999.0
+    bad_q_csv = tmp_path / "bad_q_int.csv"
+    bad_q_int.to_csv(bad_q_csv, index=False)
+    ok_meta = tmp_path / "ok_meta.json"
+    ok_meta.write_text(
+        json.dumps({"run_id": "sc_ok", "split_approved": False, "alpha": 0.10}),
+        encoding="utf-8",
+    )
+    with pytest.raises(RegimeError, match="multiple conformal_quantile values"):
+        run_regime_evaluation_pipeline(
+            intervals_csv=bad_q_csv,
+            config={"train_start_seq_idx": 0, "train_end_seq_idx": 63, "alpha": 0.10},
+            panel_csv=panel_csv,
+            source_metadata_json=ok_meta,
+            output_dir=tmp_path / "bad_q_out",
+            allow_proposed_split=True,
+        )
+
+    # String boolean rejected
+    with pytest.raises(RegimeError, match="explicit boolean"):
+        run_regime_evaluation_pipeline(
+            intervals_csv=int_csv,
+            config={
+                "train_start_seq_idx": 0,
+                "train_end_seq_idx": 63,
+                "include_exploratory_intersections": "yes",
+            },
+            panel_csv=panel_csv,
+            source_metadata_json=ok_meta,
+            output_dir=tmp_path / "bad_bool_out",
+            allow_proposed_split=True,
+        )
+
+    # CLI works from clean working directory even with PYTHONPATH stripped
+    import os
+
+    clean_env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
+    repo_root = Path(__file__).resolve().parent.parent
+    proc_help = subprocess.run(
+        [sys.executable, str(repo_root / "experiments" / "run_regime_evaluation.py"), "--help"],
+        cwd=tmp_path,
+        env=clean_env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc_help.returncode == 0
+    assert "Evaluate calibrated prediction intervals" in proc_help.stdout

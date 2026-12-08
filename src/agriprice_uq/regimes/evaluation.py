@@ -25,6 +25,7 @@ from agriprice_uq.data.preprocessing import compute_file_sha256
 from agriprice_uq.regimes.seasonal import RegimeError, classify_seasonal_regimes
 from agriprice_uq.regimes.volatility import compute_series_volatility_regimes
 from agriprice_uq.uncertainty.metrics import summarize_interval_slice
+from agriprice_uq.validation_utils import parse_strict_bool
 
 
 REGIME_EVAL_VERSION = "1.0.0-regime-eval"
@@ -49,6 +50,17 @@ def load_regime_eval_config(config_path: Path | str | None = None) -> dict[str, 
     cfg["weeks_per_year"] = int(cfg.get("weeks_per_year", 52))
     cfg["alpha"] = float(cfg.get("alpha", 0.10))
     cfg["primary_base_model"] = str(cfg.get("primary_base_model", "pooled_lgbm"))
+    try:
+        if "include_exploratory_intersections" in cfg:
+            cfg["include_exploratory_intersections"] = parse_strict_bool(
+                cfg["include_exploratory_intersections"], "include_exploratory_intersections"
+            )
+        if "split_approved" in cfg:
+            cfg["split_approved"] = parse_strict_bool(
+                cfg["split_approved"], "split_approved"
+            )
+    except ValueError as exc:
+        raise RegimeError(str(exc)) from exc
     return cfg
 
 
@@ -468,7 +480,22 @@ def run_regime_evaluation_pipeline(
     if meta_path is not None and meta_path.is_file():
         source_meta = json.loads(meta_path.read_text(encoding="utf-8"))
 
-    split_approved = bool(source_meta.get("split_approved", cfg.get("split_approved", False)))
+    try:
+        if "split_approved" in source_meta:
+            split_approved = parse_strict_bool(
+                source_meta["split_approved"], "source_meta.split_approved"
+            )
+        else:
+            split_approved = parse_strict_bool(
+                cfg.get("split_approved", False), "split_approved"
+            )
+        include_exploratory = parse_strict_bool(
+            cfg.get("include_exploratory_intersections", True),
+            "include_exploratory_intersections",
+        )
+    except ValueError as exc:
+        raise RegimeError(str(exc)) from exc
+
     if not split_approved and not allow_proposed_split:
         raise RegimeError(
             "Chronological split gate blocked regime evaluation: split_approved=false in source metadata. "
@@ -480,7 +507,24 @@ def run_regime_evaluation_pipeline(
         if split_approved
         else "PROPOSED PROTOCOL — DIAGNOSTIC RESEARCH RESULTS"
     )
-    alpha = float(source_meta.get("alpha", cfg.get("alpha", 0.10)))
+    src_protocol = source_meta.get("protocol_label")
+    if src_protocol is not None:
+        if not split_approved and "APPROVED" in str(src_protocol).upper() and "UNAPPROVED" not in str(src_protocol).upper():
+            raise RegimeError(
+                f"Provenance mismatch: source protocol_label={src_protocol!r} claims approved while split_approved=false."
+            )
+        if split_approved and "PROPOSED" in str(src_protocol).upper():
+            raise RegimeError(
+                f"Provenance mismatch: source protocol_label={src_protocol!r} claims proposed while split_approved=true."
+            )
+
+    cfg_alpha = float(cfg.get("alpha", 0.10))
+    src_alpha = source_meta.get("alpha")
+    if src_alpha is not None and abs(float(src_alpha) - cfg_alpha) > 1e-12:
+        raise RegimeError(
+            f"Provenance mismatch: regime config alpha={cfg_alpha} disagrees with conformal source alpha={src_alpha}."
+        )
+    alpha = float(src_alpha) if src_alpha is not None else cfg_alpha
     primary_model = str(cfg.get("primary_base_model", "pooled_lgbm"))
 
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
@@ -494,10 +538,39 @@ def run_regime_evaluation_pipeline(
 
     int_sha = compute_file_sha256(int_path)
     dataset_sha_before = compute_file_sha256(dataset_path)
+    src_ds_sha = source_meta.get("source_dataset_sha256")
+    if src_ds_sha is not None and str(src_ds_sha) != str(dataset_sha_before):
+        raise RegimeError(
+            f"Provenance mismatch: source conformal run used dataset sha256={src_ds_sha}, "
+            f"but current panel CSV has sha256={dataset_sha_before}."
+        )
     meta_sha = compute_file_sha256(meta_path) if meta_path is not None and meta_path.is_file() else None
 
-    intervals_df = pd.read_csv(int_path)
-    panel_df = pd.read_csv(dataset_path)
+    intervals_df = pd.read_csv(int_path, float_precision="round_trip")
+    if "target" in intervals_df.columns:
+        targets_present = sorted(set(intervals_df["target"].astype(str)))
+        if targets_present != ["retail_price"]:
+            raise RegimeError(
+                f"Expected primary target ['retail_price'] in intervals, got {targets_present}."
+            )
+    if "alpha" in intervals_df.columns:
+        alpha_vals = pd.to_numeric(intervals_df["alpha"], errors="coerce")
+        if alpha_vals.isna().any() or not np.allclose(alpha_vals.to_numpy(dtype=np.float64), alpha, atol=1e-12, rtol=0.0):
+            raise RegimeError(
+                f"Intervals CSV contains alpha values inconsistent with configured alpha={alpha}."
+            )
+    if "conformal_quantile" in intervals_df.columns:
+        q_nunique = intervals_df.groupby(["model", "vegetable_type", "retail_market"])["conformal_quantile"].nunique()
+        if int(q_nunique.max()) > 1:
+            raise RegimeError(
+                "Intervals CSV has multiple conformal_quantile values within a single model-series group (violates static single-quantile invariant)."
+            )
+    train_end = int(cfg.get("train_end_seq_idx", 259))
+    if int(intervals_df["target_seq_idx"].min()) <= train_end:
+        raise RegimeError(
+            f"Intervals target_seq_idx min={int(intervals_df['target_seq_idx'].min())} overlaps training cutoff {train_end}."
+        )
+    panel_df = pd.read_csv(dataset_path, float_precision="round_trip")
     if "sequential_index" not in panel_df.columns:
         base_year = int(panel_df["year"].min())
         panel_df["sequential_index"] = (
@@ -527,7 +600,7 @@ def run_regime_evaluation_pipeline(
         joined_df,
         alpha=alpha,
         num_exclusions_by_model=excl_by_model,
-        include_exploratory_intersections=bool(cfg.get("include_exploratory_intersections", True)),
+        include_exploratory_intersections=include_exploratory,
     )
 
     # Export test-period/joined series-week regime labels cleanly (deduplicated across models)

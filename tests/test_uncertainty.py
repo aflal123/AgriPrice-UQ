@@ -23,6 +23,7 @@ from agriprice_uq.uncertainty import (
     compute_series_conformal_quantile,
     compute_signed_coverage_error,
     evaluate_uncertainty_intervals,
+    summarize_interval_slice,
     run_static_conformal_pipeline,
 )
 
@@ -157,9 +158,15 @@ def test_series_specific_quantiles_no_leakage_and_exclusions() -> None:
     assert bool((low_int["lower"] < 0.0).any())
     assert int(low_int["negative_lower_bound"].sum()) == len(low_int)
 
-    # Overlapping calibration/test window rejected
+    # Overlapping calibration/test window rejected (distinct test weeks inside cal [100..151])
     bad_overlap = df_clean.copy()
-    bad_overlap.loc[bad_overlap["evaluation_split"] == "test", "target_seq_idx"] = 120
+    test_mask = bad_overlap["evaluation_split"] == "test"
+    bad_overlap.loc[test_mask, "target_seq_idx"] = (
+        bad_overlap.loc[test_mask, "target_seq_idx"] - 40
+    )
+    bad_overlap.loc[test_mask, "origin_seq_idx"] = (
+        bad_overlap.loc[test_mask, "target_seq_idx"] - 1
+    )
     with pytest.raises(UncertaintyError, match="overlap"):
         calibrate_static_conformal(bad_overlap, alpha=0.10)
 
@@ -171,12 +178,159 @@ def test_series_specific_quantiles_no_leakage_and_exclusions() -> None:
     )
     df_short = df_clean.loc[~drop_mask].copy()
     _, q_short, int_short, excl_short = calibrate_static_conformal(
-        df_short, alpha=0.10, min_calibration_samples=10
+        df_short, alpha=0.10, expected_calibration_samples=52
     )
     assert len(excl_short) == 2  # BEANS excluded for both models
-    assert all(e["n_calibration"] == 6 for e in excl_short)
+    assert all(e["valid_calibration_rows"] == 6 for e in excl_short)
     assert set(q_short["vegetable_type"].unique()) == {"CARROT"}
     assert set(int_short["vegetable_type"].unique()) == {"CARROT"}
+
+
+def test_exact_sample_count_26_and_52_zero_success_group_and_strict_bools(tmp_path: Path) -> None:
+    # 52-week requirement rejects 51-week partial calibration and preserves 0-success groups in exclusions
+    df_52 = _build_synthetic_predictions_df(n_cal=52, n_test=10)
+    # Mark all calibration rows for BEANS under pooled_lgbm as failed (0 successful calibration forecasts)
+    fail_mask = (
+        (df_52["evaluation_split"] == "calibration")
+        & (df_52["vegetable_type"] == "BEANS")
+        & (df_52["model"] == "pooled_lgbm")
+    )
+    df_52.loc[fail_mask, "status"] = "failed"
+    # Remove 1 calibration week for BEANS under naive (51 rows != expected 52)
+    drop_51_mask = (
+        (df_52["evaluation_split"] == "calibration")
+        & (df_52["vegetable_type"] == "BEANS")
+        & (df_52["model"] == "naive")
+        & (df_52["target_seq_idx"] == 151)
+    )
+    df_52_bad = df_52.loc[~drop_51_mask].copy()
+    _, _, _, excl = calibrate_static_conformal(
+        df_52_bad,
+        alpha=0.10,
+        expected_calibration_samples=52,
+        expected_calibration_range=(100, 151),
+    )
+    assert len(excl) == 2
+    zero_group = next(e for e in excl if e["model"] == "pooled_lgbm")
+    assert zero_group["valid_calibration_rows"] == 0
+    assert zero_group["failed_or_excluded_calibration_rows"] == 52
+    assert zero_group["reason"] == "no_successful_calibration_forecasts"
+    partial_group = next(e for e in excl if e["model"] == "naive")
+    assert partial_group["missing_calibration_weeks"] == [151]
+    assert partial_group["valid_calibration_rows"] == 51
+
+    # Explicit 26-observation future experiment config computes exact rank k=25
+    df_26 = _build_synthetic_predictions_df(n_cal=26, n_test=10)
+    _, q_26, _, excl_26 = calibrate_static_conformal(
+        df_26, alpha=0.10, expected_calibration_samples=26
+    )
+    assert excl_26 == []
+    assert set(q_26["n_calibration"].unique()) == {26}
+    assert set(q_26["conformal_rank_k"].unique()) == {25}
+
+    # Strict boolean checks: malformed included_in_common_eval rejected
+    bad_bool_df = df_26.copy()
+    bad_bool_df["included_in_common_eval"] = "false"
+    with pytest.raises(UncertaintyError, match="strict booleans"):
+        calibrate_static_conformal(bad_bool_df, alpha=0.10, expected_calibration_samples=26)
+
+    # Round-trip float CSV precision + saved covered disagreement detection
+    tie_df = pd.DataFrame(
+        [
+            {
+                "model": "seasonal_naive",
+                "vegetable_type": "BRINJALS",
+                "retail_market": "Colombo",
+                "target_seq_idx": 335,
+                "actual": 124.24,
+                "predicted": 203.33,
+                "lower": 203.33 - 79.09,
+                "upper": 203.33 + 79.09,
+                "covered": (203.33 - 79.09) <= 124.24 <= (203.33 + 79.09),
+            }
+        ]
+    )
+    csv_tie = tmp_path / "tie.csv"
+    tie_df.to_csv(csv_tie, index=False)
+    rt_df = pd.read_csv(csv_tie, float_precision="round_trip")
+    summary_rt = summarize_interval_slice(rt_df, alpha=0.10)
+    assert summary_rt["num_forecasts"] == 1
+
+    # Disagreement between saved 'covered' and recomputed bounds raises UncertaintyError
+    corrupted = rt_df.copy()
+    corrupted["covered"] = not bool(corrupted["covered"].iloc[0])
+    with pytest.raises(UncertaintyError, match="disagrees with recomputed inclusive bounds"):
+        summarize_interval_slice(corrupted, alpha=0.10)
+
+    corrupted_str = rt_df.copy()
+    corrupted_str["covered"] = "False"
+    with pytest.raises(UncertaintyError, match="strict booleans"):
+        summarize_interval_slice(corrupted_str, alpha=0.10)
+
+
+def test_provenance_mismatches_and_strict_config_bools_rejected(tmp_path: Path) -> None:
+    preds_df = _build_synthetic_predictions_df(n_cal=52, n_test=10)
+    preds_csv = tmp_path / "preds.csv"
+    preds_df.to_csv(preds_csv, index=False)
+
+    # Spoofed protocol_label vs split_approved=false rejected
+    spoof_meta = tmp_path / "spoof_meta.json"
+    spoof_meta.write_text(
+        json.dumps(
+            {
+                "run_id": "bad_run",
+                "protocol_label": "APPROVED PROTOCOL — OFFICIAL RESULTS",
+                "split_manifest": {
+                    "split_approved": False,
+                    "calibration_range": {"start": 100, "end": 151, "length": 52},
+                    "test_range": {"start": 152, "end": 161, "length": 10},
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(UncertaintyError, match="Provenance mismatch"):
+        run_static_conformal_pipeline(
+            predictions_csv=preds_csv,
+            source_metadata_json=spoof_meta,
+            output_dir=tmp_path / "bad_out1",
+            allow_proposed_split=True,
+        )
+
+    # Incompatible expected_calibration_samples vs source split_manifest length
+    valid_meta = tmp_path / "valid_meta.json"
+    valid_meta.write_text(
+        json.dumps(
+            {
+                "run_id": "ok_run",
+                "protocol_label": "PROPOSED PROTOCOL — DIAGNOSTIC RESEARCH RESULTS",
+                "split_manifest": {
+                    "split_approved": False,
+                    "calibration_range": {"start": 100, "end": 151, "length": 52},
+                    "test_range": {"start": 152, "end": 161, "length": 10},
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(UncertaintyError, match="disagrees with source calibration_range"):
+        run_static_conformal_pipeline(
+            predictions_csv=preds_csv,
+            config={"alpha": 0.10, "expected_calibration_samples": 26},
+            source_metadata_json=valid_meta,
+            output_dir=tmp_path / "bad_out2",
+            allow_proposed_split=True,
+        )
+
+    # String boolean in config ("false") rejected rather than parsed truthy
+    with pytest.raises(UncertaintyError, match="explicit boolean"):
+        run_static_conformal_pipeline(
+            predictions_csv=preds_csv,
+            config={"alpha": 0.10, "evaluate_all_models": "false"},
+            source_metadata_json=valid_meta,
+            output_dir=tmp_path / "bad_out3",
+            allow_proposed_split=True,
+        )
 
 
 def test_static_conformal_pipeline_outputs_gate_and_cli(tmp_path: Path) -> None:

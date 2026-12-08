@@ -1,7 +1,10 @@
 experiment_id: static_split_conformal
 nominal_coverage: 0.90
 alpha: 0.10
-min_calibration_samples: 10
+
+# Primary protocol requires exactly 52 unique valid calibration weeks (rank k = 48).
+# Configurable for future reduced-history experiments (e.g. 26 weeks -> rank k = 25).
+expected_calibration_samples: 52
 
 # Predeclared primary base model for diagnostic conformal analysis (decision OPEN).
 # evaluate_all_models: true generates independent per-series conformal intervals

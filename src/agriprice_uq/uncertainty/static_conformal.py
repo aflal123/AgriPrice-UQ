@@ -9,6 +9,8 @@ from typing import Any, Sequence
 import numpy as np
 import pandas as pd
 
+from agriprice_uq.validation_utils import parse_strict_bool_series
+
 
 class UncertaintyError(ValueError):
     """Raised when uncertainty calibration inputs, bounds, or parameters are invalid."""
@@ -87,21 +89,52 @@ def calibrate_static_conformal(
     *,
     models: Sequence[str] | None = None,
     alpha: float = 0.10,
-    min_calibration_samples: int = 10,
+    expected_calibration_samples: int = 52,
+    expected_calibration_range: tuple[int, int] | None = None,
+    expected_test_range: tuple[int, int] | None = None,
     negative_bound_policy: str = "preserve_and_count",
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, list[dict[str, Any]]]:
     """Fit series-specific static conformal quantiles and construct test prediction intervals.
 
     Calibration residuals ``|actual - predicted|`` are computed strictly from the
     ``calibration`` split per ``(model, vegetable_type, retail_market)`` without pooling
-    across series or using test observations. The frozen quantile ``q`` is then applied
-    to the ``test`` split as ``[predicted - q, predicted + q]``.
+    across series or using test observations. Enforces an exact expected calibration
+    sample count (default ``52`` for primary protocol, reusable for ``26``) and rejects
+    duplicate keys, missing/failed gaps, or calibration-test overlap without silently
+    shrinking the calibration budget.
     """
     if negative_bound_policy != "preserve_and_count":
         raise UncertaintyError(
             f"Unsupported negative_bound_policy={negative_bound_policy!r}; "
             "silent bound clipping is disallowed pending decision resolution."
         )
+    if (
+        isinstance(expected_calibration_samples, bool)
+        or not isinstance(expected_calibration_samples, (int, np.integer))
+        or int(expected_calibration_samples) < 1
+    ):
+        raise UncertaintyError(
+            f"expected_calibration_samples must be an integer >= 1, got {expected_calibration_samples!r}."
+        )
+    exp_cal = int(expected_calibration_samples)
+    compute_conformal_rank(exp_cal, alpha=alpha)
+
+    if expected_calibration_range is not None:
+        cal_start, cal_end = int(expected_calibration_range[0]), int(expected_calibration_range[1])
+        cal_span = cal_end - cal_start + 1
+        if cal_span != exp_cal:
+            raise UncertaintyError(
+                f"Calibration range [{cal_start}, {cal_end}] has length {cal_span}, "
+                f"incompatible with expected_calibration_samples={exp_cal}."
+            )
+    if expected_test_range is not None:
+        test_start, test_end = int(expected_test_range[0]), int(expected_test_range[1])
+        if test_end < test_start:
+            raise UncertaintyError(f"Invalid expected_test_range [{test_start}, {test_end}].")
+        if expected_calibration_range is not None and int(expected_calibration_range[1]) >= test_start:
+            raise UncertaintyError(
+                f"Expected calibration range {expected_calibration_range} overlaps expected test range {expected_test_range}."
+            )
 
     required = {
         "evaluation_split",
@@ -126,7 +159,20 @@ def calibrate_static_conformal(
         if work_df.empty:
             raise UncertaintyError(f"No prediction rows matched requested models={requested}.")
 
-    key_cols = [
+    # Strict duplicate checks across ALL rows BEFORE filtering failed rows
+    target_key_cols = [
+        "evaluation_split",
+        "model",
+        "vegetable_type",
+        "retail_market",
+        "target_seq_idx",
+    ]
+    if work_df.duplicated(subset=target_key_cols).any():
+        dup_count = int(work_df.duplicated(subset=target_key_cols).sum())
+        raise UncertaintyError(
+            f"Duplicate model-series-target keys detected before calibration ({dup_count})."
+        )
+    origin_key_cols = [
         "evaluation_split",
         "model",
         "vegetable_type",
@@ -134,111 +180,194 @@ def calibrate_static_conformal(
         "origin_seq_idx",
         "target_seq_idx",
     ]
-    if work_df.duplicated(subset=key_cols).any():
-        dup_count = int(work_df.duplicated(subset=key_cols).sum())
+    if work_df.duplicated(subset=origin_key_cols).any():
+        dup_count = int(work_df.duplicated(subset=origin_key_cols).sum())
         raise UncertaintyError(
-            f"Duplicate forecast prediction keys detected before calibration ({dup_count})."
+            f"Duplicate forecast origin-target keys detected before calibration ({dup_count})."
         )
 
-    eligible_mask = (
-        (work_df["status"] == "success")
-        & (work_df["included_in_common_eval"].astype(bool))
-    )
-    elig_df = work_df.loc[eligible_mask].copy()
-    if elig_df.empty:
-        raise UncertaintyError("No eligible successful common-origin forecasts available.")
-
-    elig_df["actual"] = pd.to_numeric(elig_df["actual"], errors="coerce")
-    elig_df["predicted"] = pd.to_numeric(elig_df["predicted"], errors="coerce")
-    if not np.all(np.isfinite(elig_df["actual"])) or not np.all(np.isfinite(elig_df["predicted"])):
-        raise UncertaintyError("Eligible forecasts contain non-finite actual or predicted values.")
-
-    cal_df = elig_df.loc[elig_df["evaluation_split"] == "calibration"].copy()
-    test_df = elig_df.loc[elig_df["evaluation_split"] == "test"].copy()
-    if cal_df.empty:
-        raise UncertaintyError("No calibration-split rows available for conformal calibration.")
-    if test_df.empty:
-        raise UncertaintyError("No test-split rows available for interval construction.")
-
-    cal_max_target = int(cal_df["target_seq_idx"].max())
-    test_min_target = int(test_df["target_seq_idx"].min())
-    if cal_max_target >= test_min_target:
+    origin_arr = pd.to_numeric(work_df["origin_seq_idx"], errors="coerce")
+    target_arr = pd.to_numeric(work_df["target_seq_idx"], errors="coerce")
+    if origin_arr.isna().any() or target_arr.isna().any():
+        raise UncertaintyError("origin_seq_idx and target_seq_idx must be valid integers.")
+    if np.any((target_arr - origin_arr) != 1):
         raise UncertaintyError(
-            f"Calibration targets (max={cal_max_target}) overlap or follow test targets (min={test_min_target})."
+            "Calibration expects strictly 1-step-ahead forecasts (target_seq_idx - origin_seq_idx == 1)."
         )
 
-    cal_df["residual"] = np.abs(
-        cal_df["actual"].to_numpy(dtype=np.float64) - cal_df["predicted"].to_numpy(dtype=np.float64)
-    )
-    cal_df = cal_df.sort_values(
-        ["model", "vegetable_type", "retail_market", "target_seq_idx"], kind="mergesort"
-    ).reset_index(drop=True)
+    try:
+        common_eval_bool = parse_strict_bool_series(
+            work_df["included_in_common_eval"], "included_in_common_eval"
+        )
+    except ValueError as exc:
+        raise UncertaintyError(str(exc)) from exc
 
+    work_df["_actual_num"] = pd.to_numeric(work_df["actual"], errors="coerce")
+    work_df["_pred_num"] = pd.to_numeric(work_df["predicted"], errors="coerce")
+    finite_mask = (
+        np.isfinite(work_df["_actual_num"].to_numpy(dtype=np.float64))
+        & np.isfinite(work_df["_pred_num"].to_numpy(dtype=np.float64))
+    )
+    valid_mask = (work_df["status"] == "success") & common_eval_bool & finite_mask
+
+    all_series_models = sorted(
+        {
+            (str(r.model), str(r.vegetable_type), str(r.retail_market))
+            for r in work_df[["model", "vegetable_type", "retail_market"]]
+            .drop_duplicates()
+            .itertuples(index=False)
+        }
+    )
+
+    work_cal = work_df.loc[work_df["evaluation_split"] == "calibration"]
+    work_test = work_df.loc[work_df["evaluation_split"] == "test"]
+    elig_cal = work_df.loc[(work_df["evaluation_split"] == "calibration") & valid_mask].copy()
+    elig_test = work_df.loc[(work_df["evaluation_split"] == "test") & valid_mask].copy()
+
+    if work_cal.empty:
+        raise UncertaintyError("No calibration-split rows available in predictions.")
+    if work_test.empty:
+        raise UncertaintyError("No test-split rows available in predictions.")
+
+    if not elig_cal.empty and not elig_test.empty:
+        cal_max_target = int(elig_cal["target_seq_idx"].max())
+        test_min_target = int(elig_test["target_seq_idx"].min())
+        if cal_max_target >= test_min_target:
+            raise UncertaintyError(
+                f"Calibration targets (max={cal_max_target}) overlap or follow test targets (min={test_min_target})."
+            )
+
+    if not elig_cal.empty:
+        elig_cal["actual"] = elig_cal["_actual_num"].astype(np.float64)
+        elig_cal["predicted"] = elig_cal["_pred_num"].astype(np.float64)
+        elig_cal["residual"] = np.abs(
+            elig_cal["actual"].to_numpy(dtype=np.float64)
+            - elig_cal["predicted"].to_numpy(dtype=np.float64)
+        )
+    if not elig_test.empty:
+        elig_test["actual"] = elig_test["_actual_num"].astype(np.float64)
+        elig_test["predicted"] = elig_test["_pred_num"].astype(np.float64)
+
+    work_cal_groups = {
+        k: grp for k, grp in work_cal.groupby(["model", "vegetable_type", "retail_market"], sort=True)
+    }
+    work_test_groups = {
+        k: grp for k, grp in work_test.groupby(["model", "vegetable_type", "retail_market"], sort=True)
+    }
     cal_groups = {
-        k: grp for k, grp in cal_df.groupby(["model", "vegetable_type", "retail_market"], sort=True)
+        k: grp for k, grp in elig_cal.groupby(["model", "vegetable_type", "retail_market"], sort=True)
     }
     test_groups = {
-        k: grp for k, grp in test_df.groupby(["model", "vegetable_type", "retail_market"], sort=True)
+        k: grp for k, grp in elig_test.groupby(["model", "vegetable_type", "retail_market"], sort=True)
     }
-    all_keys = sorted(set(cal_groups.keys()) | set(test_groups.keys()))
 
     quantile_rows: list[dict[str, Any]] = []
     interval_frames: list[pd.DataFrame] = []
     exclusions: list[dict[str, Any]] = []
     cal_keep_frames: list[pd.DataFrame] = []
 
-    for model_name, veg, mkt in all_keys:
-        c_grp = cal_groups.get((model_name, veg, mkt))
-        t_grp = test_groups.get((model_name, veg, mkt))
+    for model_name, veg, mkt in all_series_models:
+        key = (model_name, veg, mkt)
+        raw_c = work_cal_groups.get(key)
+        raw_t = work_test_groups.get(key)
+        c_grp = cal_groups.get(key)
+        t_grp = test_groups.get(key)
 
-        if c_grp is None or c_grp.empty:
+        total_cal = 0 if raw_c is None else int(len(raw_c))
+        valid_cal = 0 if c_grp is None else int(len(c_grp))
+        failed_cal = total_cal - valid_cal
+        total_test = 0 if raw_t is None else int(len(raw_t))
+        valid_test = 0 if t_grp is None else int(len(t_grp))
+        failed_test = total_test - valid_test
+
+        def _record_exclusion(reason: str, missing_weeks: list[int] | None = None) -> None:
             exclusions.append(
                 {
                     "model": model_name,
                     "vegetable_type": veg,
                     "retail_market": mkt,
-                    "n_calibration": 0,
-                    "n_test": 0 if t_grp is None else int(len(t_grp)),
-                    "reason": "missing_calibration_residuals",
+                    "expected_calibration_samples": exp_cal,
+                    "total_calibration_rows": total_cal,
+                    "valid_calibration_rows": valid_cal,
+                    "failed_or_excluded_calibration_rows": failed_cal,
+                    "total_test_rows": total_test,
+                    "valid_test_rows": valid_test,
+                    "failed_or_excluded_test_rows": failed_test,
+                    "missing_calibration_weeks": missing_weeks or [],
+                    "reason": reason,
                 }
+            )
+
+        if valid_cal == 0 or c_grp is None:
+            _record_exclusion(
+                "no_successful_calibration_forecasts"
+                if total_cal > 0
+                else "missing_calibration_residuals"
             )
             continue
 
-        if t_grp is None or t_grp.empty:
-            exclusions.append(
-                {
-                    "model": model_name,
-                    "vegetable_type": veg,
-                    "retail_market": mkt,
-                    "n_calibration": int(len(c_grp)),
-                    "n_test": 0,
-                    "reason": "missing_test_predictions",
-                }
+        c_sorted = c_grp.sort_values("target_seq_idx", kind="mergesort").copy()
+        cal_targets = c_sorted["target_seq_idx"].astype(int).tolist()
+
+        if expected_calibration_range is not None:
+            cal_start, cal_end = int(expected_calibration_range[0]), int(expected_calibration_range[1])
+            expected_weeks = list(range(cal_start, cal_end + 1))
+            observed_set = set(cal_targets)
+            missing_weeks = [w for w in expected_weeks if w not in observed_set]
+            unexpected_weeks = [w for w in cal_targets if w < cal_start or w > cal_end]
+            if unexpected_weeks:
+                _record_exclusion(
+                    f"calibration_targets_outside_expected_range [{cal_start}, {cal_end}]: {unexpected_weeks[:5]}",
+                    missing_weeks=missing_weeks,
+                )
+                continue
+            if missing_weeks:
+                _record_exclusion(
+                    f"calibration_sample_count_mismatch: expected {exp_cal} contiguous weeks [{cal_start}..{cal_end}], got {valid_cal} (missing {len(missing_weeks)} weeks)",
+                    missing_weeks=missing_weeks,
+                )
+                continue
+
+        if valid_cal != exp_cal:
+            _record_exclusion(
+                f"calibration_sample_count_mismatch: expected exact {exp_cal}, got {valid_cal}"
             )
             continue
 
-        residuals = c_grp["residual"].to_numpy(dtype=np.float64)
+        if valid_test == 0 or t_grp is None:
+            _record_exclusion(
+                "no_successful_test_forecasts"
+                if total_test > 0
+                else "missing_test_predictions"
+            )
+            continue
+
+        t_sorted = t_grp.sort_values("target_seq_idx", kind="mergesort").copy()
+        if expected_test_range is not None:
+            t_start, t_end = int(expected_test_range[0]), int(expected_test_range[1])
+            bad_t = t_sorted.loc[
+                (t_sorted["target_seq_idx"] < t_start) | (t_sorted["target_seq_idx"] > t_end),
+                "target_seq_idx",
+            ].astype(int).tolist()
+            if bad_t:
+                _record_exclusion(
+                    f"test_targets_outside_expected_range [{t_start}, {t_end}]: {bad_t[:5]}"
+                )
+                continue
+
+        residuals = c_sorted["residual"].to_numpy(dtype=np.float64)
         try:
             q, rank_k, n_cal, num_ties = compute_series_conformal_quantile(
                 residuals,
                 alpha=alpha,
-                min_calibration_samples=min_calibration_samples,
+                min_calibration_samples=exp_cal,
             )
         except UncertaintyError as exc:
-            exclusions.append(
-                {
-                    "model": model_name,
-                    "vegetable_type": veg,
-                    "retail_market": mkt,
-                    "n_calibration": int(len(c_grp)),
-                    "n_test": int(len(t_grp)),
-                    "reason": str(exc),
-                }
-            )
+            _record_exclusion(str(exc))
             continue
 
         sorted_res = np.sort(residuals, kind="mergesort")
-        c_copy = c_grp.copy()
+        c_copy = c_sorted.drop(columns=["_actual_num", "_pred_num"]).copy()
         c_copy["alpha"] = float(alpha)
         c_copy["nominal_coverage"] = 1.0 - float(alpha)
         cal_keep_frames.append(c_copy)
@@ -260,23 +389,23 @@ def calibrate_static_conformal(
             }
         )
 
-        t_sorted = t_grp.sort_values("target_seq_idx", kind="mergesort").copy()
-        pred_vals = t_sorted["predicted"].to_numpy(dtype=np.float64)
-        actual_vals = t_sorted["actual"].to_numpy(dtype=np.float64)
+        t_clean = t_sorted.drop(columns=["_actual_num", "_pred_num"]).copy()
+        pred_vals = t_clean["predicted"].to_numpy(dtype=np.float64)
+        actual_vals = t_clean["actual"].to_numpy(dtype=np.float64)
         lower_vals = pred_vals - q
         upper_vals = pred_vals + q
-        t_sorted["alpha"] = float(alpha)
-        t_sorted["nominal_coverage"] = 1.0 - float(alpha)
-        t_sorted["n_calibration"] = n_cal
-        t_sorted["conformal_rank_k"] = rank_k
-        t_sorted["conformal_quantile"] = q
-        t_sorted["lower"] = lower_vals
-        t_sorted["upper"] = upper_vals
-        t_sorted["interval_width"] = upper_vals - lower_vals
-        t_sorted["covered"] = (lower_vals <= actual_vals) & (actual_vals <= upper_vals)
-        t_sorted["negative_lower_bound"] = lower_vals < 0.0
-        t_sorted["negative_bound_policy"] = negative_bound_policy
-        interval_frames.append(t_sorted)
+        t_clean["alpha"] = float(alpha)
+        t_clean["nominal_coverage"] = 1.0 - float(alpha)
+        t_clean["n_calibration"] = n_cal
+        t_clean["conformal_rank_k"] = rank_k
+        t_clean["conformal_quantile"] = q
+        t_clean["lower"] = lower_vals
+        t_clean["upper"] = upper_vals
+        t_clean["interval_width"] = upper_vals - lower_vals
+        t_clean["covered"] = (lower_vals <= actual_vals) & (actual_vals <= upper_vals)
+        t_clean["negative_lower_bound"] = lower_vals < 0.0
+        t_clean["negative_bound_policy"] = negative_bound_policy
+        interval_frames.append(t_clean)
 
     if not interval_frames:
         raise UncertaintyError(
