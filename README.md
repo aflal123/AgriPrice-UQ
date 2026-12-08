@@ -12,8 +12,11 @@
 | Panel Completeness (Increment 2) | `src/agriprice_uq/data/panel.py`, `experiments/run_panel_analysis.py` | **VERIFIED** | Confirms `168` continuous series (`12` vegetables × `14` markets), `0` duplicate keys, `100%` `retail_price` availability, and `2` completely missing + `3` highly incomplete `mean_farmer_price` series. |
 | Exploratory Data Analysis (EDA) | `src/agriprice_uq/data/eda.py`, `experiments/run_eda.py` | **VERIFIED** | Computes grouped distributions, trends, seasonality, separated within-series vs cross-market volatility, farmer–retail spreads/correlations, Tukey IQR flags (`0` deleted), and 300-DPI figures. |
 | Chronological Split Protocol | `configs/e1_point_baselines.yaml` | **OPEN (PROPOSED)** | Proposed 260 / 52 (`2018`) / 52 (`2019`) split on `sequential_index`, `horizon=1`, `origin_step=1`; gated (`split_approved: false`) pending supervisor confirmation. |
-| Baseline Forecasting (E1) | `src/agriprice_uq/forecasting/`, `experiments/run_baseline_forecasting.py` | **VERIFIED (SW) / OPEN (RUN)** | Implements 1-week-ahead Naive, Seasonal Naive, single dev-selected ARIMA/ETS, and Pooled LightGBM with fixed training fits and strict pre-origin updates; official dataset run awaits split approval. |
-| Regimes, Uncertainty, Explainability (E2+) | `regimes/`, `uncertainty/`, `explainability/` | **NOT DONE** | Package stubs only; deferred to subsequent milestones. |
+| Baseline Forecasting (E1) | `src/agriprice_uq/forecasting/`, `experiments/run_baseline_forecasting.py` | **VERIFIED (DIAGNOSTIC) / OPEN (APPROVAL)** | Executes 1-week-ahead Naive, Seasonal Naive, single dev-selected ARIMA/ETS (`ets_ses`), and Pooled LightGBM across `168` series (`8,736` test predictions/model) under `PROPOSED PROTOCOL — DIAGNOSTIC RESEARCH RESULTS`. |
+| Static Conformal Prediction & Metrics | `src/agriprice_uq/uncertainty/static_conformal.py`, `metrics.py`, `experiments/run_static_conformal.py` | **VERIFIED (DIAGNOSTIC)** | Series-specific exact conformal rank (`k=48` for `n=52, alpha=0.10`), unmodified symmetric intervals (`preserve_and_count`), empirical coverage, width, and Winkler interval score across `168` series. |
+| Market-Regime Evaluation | `src/agriprice_uq/regimes/`, `experiments/run_regime_evaluation.py` | **VERIFIED (DIAGNOSTIC)** | Maha/Yala seasonal labels and past-only 13-return log-volatility (`14` prior prices, frozen training median threshold) joined strictly to static intervals for G01 evaluation. |
+| Adaptive Conformal Inference (Stretch) | `src/agriprice_uq/uncertainty/aci.py` | **VERIFIED (SW) / OPEN (SCOPE)** | Implements causal online update rule (`alpha_next = alpha_curr + gamma*(0.10 - err)`), rank clipping `[1, n]`, and dev-only gamma selection; formal comparison awaits `OPEN` per-series vs global decision. |
+| Explainability & Limited-History Studies | `explainability/` | **NOT DONE** | Package stub only; deferred to subsequent milestones. |
 
 ## 2. Dataset Provenance & Attribution
 
@@ -85,7 +88,25 @@ python experiments/run_baseline_forecasting.py \
   --config configs/e1_point_baselines.yaml \
   --n-jobs 4
 ```
-For explicit diagnostic execution before formal split approval, add `--allow-proposed-split` (outputs are labeled `PROPOSED / UNAPPROVED GATE` and written into versioned folders under `results/forecasting/e1/runs/<run_id>/`).
+For explicit diagnostic execution before formal split approval, add `--allow-proposed-split` (outputs are labeled `PROPOSED PROTOCOL — DIAGNOSTIC RESEARCH RESULTS` and written into versioned folders under `results/forecasting/e1/runs/<run_id>/`).
+
+### Stage 7: Static Split Conformal Prediction (`PROPOSED PROTOCOL`)
+```bash
+python experiments/run_static_conformal.py \
+  --config configs/e2_static_conformal.yaml \
+  --predictions-csv results/forecasting/e1/runs/<e1_run_id>/forecast_predictions.csv \
+  --allow-proposed-split
+```
+Outputs in `results/uncertainty/static_conformal/runs/<run_id>/`: `calibration_residuals.csv`, `calibration_quantiles.csv`, `prediction_intervals.csv`, `uncertainty_metrics.csv`, `series_uncertainty_metrics.csv`, `exclusions.json`, `static_conformal_summary.md`, `prediction_intervals_sample_series.png`, `run_metadata.json`.
+
+### Stage 8: Regime-Conditional Uncertainty Evaluation (`PROPOSED PROTOCOL`)
+```bash
+python experiments/run_regime_evaluation.py \
+  --config configs/e3_regime_evaluation.yaml \
+  --intervals-csv results/uncertainty/static_conformal/runs/<sc_run_id>/prediction_intervals.csv \
+  --allow-proposed-split
+```
+Outputs in `results/regimes/regime_evaluation/runs/<run_id>/`: `regime_labels.csv`, `regime_thresholds.csv`, `regime_evaluation.csv`, `exclusions.json`, `regime_evaluation_summary.md`, `regime_coverage_comparison.png`, `regime_width_and_interval_score.png`, `run_metadata.json`.
 
 **E1 Methodology & Open Gates:**
 - **Approved E1 Models (`horizon = 1`, `retail_price` only):** `naive`, `seasonal_naive` (`m=52`), ONE statistical model (`arima` vs `ets` selected strictly inside the training window via development rolling origins), and `pooled_lgbm` (CPU-only, fixed `random_seed=42`, strictly pre-origin lagged/rolling/calendar features).

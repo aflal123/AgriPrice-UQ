@@ -1,0 +1,10 @@
+experiment_id: regime_conditional_evaluation
+primary_base_model: pooled_lgbm
+target_column: retail_price
+weeks_per_year: 52
+window_returns: 13
+ddof: 1
+train_start_seq_idx: 0
+train_end_seq_idx: 259
+alpha: 0.1
+include_exploratory_intersections: true
