@@ -1,0 +1,62 @@
+{
+  "run_id": "e1_20261208T130738Z_76261cc7_9ef7d2",
+  "e1_pipeline_version": "2.0.0-e1-point",
+  "generated_at_utc": "2026-12-08T13:08:27.892336+00:00",
+  "python_version": "3.12.16",
+  "platform": "macOS-26.2-arm64-arm-64bit",
+  "package_versions": {
+    "pandas": "2.3.3",
+    "numpy": "2.5.5",
+    "statsmodels": "0.15.0",
+    "lightgbm": "4.7.0",
+    "pyyaml": "6.0.4",
+    "matplotlib": "3.11.2"
+  },
+  "random_seed": 42,
+  "git_commit": "26fc956e635e56d14139bc49c8d2280e80fd0565",
+  "git_dirty": true,
+  "dataset": {
+    "path": "data/processed/agricultural_prices_cleaned.csv",
+    "sha256_before": "c10d95dc8dabb6092383020ad7ab1a5e675112d1eb7058d4de7d4c338ffbab91",
+    "sha256_after": "c10d95dc8dabb6092383020ad7ab1a5e675112d1eb7058d4de7d4c338ffbab91",
+    "source_unmodified": true
+  },
+  "split_manifest": {
+    "split_approved": false,
+    "split_status": "PROPOSED",
+    "weeks_per_year": 52,
+    "seasonal_period": 52,
+    "horizon": 1,
+    "origin_step": 1,
+    "evaluation_mode": "fixed_fit_one_step_rolling_inputs",
+    "train_range": {
+      "start": 0,
+      "end": 259,
+      "length": 260
+    },
+    "calibration_range": {
+      "start": 260,
+      "end": 311,
+      "length": 52
+    },
+    "test_range": {
+      "start": 312,
+      "end": 363,
+      "length": 52
+    },
+    "dev_origin_count": 26,
+    "calibration_origin_count": 52,
+    "test_origin_count": 52,
+    "disjointness_verified": true
+  },
+  "runtime_seconds": 49.0941,
+  "warnings_captured": [],
+  "protocol_label": "PROPOSED PROTOCOL \u2014 DIAGNOSTIC RESEARCH RESULTS",
+  "open_decisions": {
+    "split_approved": false,
+    "split_status": "PROPOSED",
+    "allow_proposed_split_override": true,
+    "mase_scaling_lag": 1,
+    "lgbm_include_entity_features": false
+  }
+}

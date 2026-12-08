@@ -13,6 +13,7 @@ import subprocess
 import sys
 import time
 from typing import Any
+import uuid
 import warnings
 
 import matplotlib
@@ -547,6 +548,7 @@ def _save_forecast_comparison_figure(
     test_eval_df: pd.DataFrame,
     output_path: Path,
     dpi: int = 300,
+    protocol_label: str = "PROPOSED PROTOCOL — DIAGNOSTIC RESEARCH RESULTS",
 ) -> None:
     overall = test_eval_df.loc[test_eval_df["aggregation_level"] == "overall"].copy()
     if overall.empty:
@@ -577,8 +579,8 @@ def _save_forecast_comparison_figure(
     axes[1].grid(axis="x", linestyle="--", alpha=0.4)
 
     fig.suptitle(
-        "AgriPrice-UQ E1 — 1-Week-Ahead Point Baselines (Retail Price Test Window)",
-        fontsize=12.5,
+        f"AgriPrice-UQ — 1-Week-Ahead Point Baselines ({protocol_label})",
+        fontsize=12.0,
         fontweight="bold",
     )
     fig.savefig(output_path, dpi=dpi, bbox_inches="tight")
@@ -590,6 +592,7 @@ def _save_actual_vs_predicted_figure(
     test_eval_df: pd.DataFrame,
     output_path: Path,
     dpi: int = 300,
+    protocol_label: str = "PROPOSED PROTOCOL — DIAGNOSTIC RESEARCH RESULTS",
 ) -> None:
     test_preds = predictions_df.loc[
         (predictions_df["evaluation_split"] == "test")
@@ -651,6 +654,11 @@ def _save_actual_vs_predicted_figure(
         ax.grid(True, linestyle="--", alpha=0.35)
         ax.legend(loc="best", ncol=3, fontsize=8.5)
 
+    fig.suptitle(
+        f"Actual vs Predicted Retail Price ({protocol_label})",
+        fontsize=12.0,
+        fontweight="bold",
+    )
     fig.savefig(output_path, dpi=dpi, bbox_inches="tight")
     plt.close(fig)
 
@@ -667,26 +675,29 @@ def _render_forecasting_summary_md(
     common_origin_stats: dict[str, Any],
 ) -> str:
     gate_label = (
-        "APPROVED" if split_manifest["split_approved"] else "PROPOSED / UNAPPROVED GATE"
+        "APPROVED PROTOCOL — OFFICIAL RESULTS"
+        if split_manifest["split_approved"]
+        else "PROPOSED PROTOCOL — DIAGNOSTIC RESEARCH RESULTS"
     )
     overall = test_eval_df.loc[test_eval_df["aggregation_level"] == "overall"].sort_values(
         "median_mase", ascending=True, na_position="last"
     )
 
     lines = [
-        "# AgriPrice-UQ — E1 Point-Forecast Baselines Summary",
+        f"# AgriPrice-UQ — Point-Forecast Baselines Summary ({gate_label})",
         "",
         f"- **Run ID:** `{run_meta['run_id']}` (Pipeline `{E1_PIPELINE_VERSION}`)",
         f"- **Experiment ID:** `{cfg['experiment_id']}`",
         f"- **Target:** `{cfg['primary_target']}` (horizon = `1`, origin_step = `1`)",
-        f"- **Chronological Split Gate Status:** **{gate_label}** (`split_status={split_manifest['split_status']}`)",
+        f"- **Protocol Status:** **{gate_label}** (`split_approved={split_manifest['split_approved']}`, `split_status={split_manifest['split_status']}`)",
         f"- **Evaluation Mode:** `{split_manifest['evaluation_mode']}` (fit once on `0..{split_manifest['train_range']['end']}`; zero refitting on calibration/test)",
         f"- **MASE Scaling Lag:** `{cfg.get('mase_scaling_lag', 1)}` (strictly training window `0..{split_manifest['train_range']['end']}`)",
         f"- **Random Seed:** `{cfg.get('random_seed', 42)}`",
         "",
         "## Test Period Overall Performance (Common Eligible Origins)",
         "",
-        f"- **Test Common Origins Evaluated:** `{common_origin_stats['test_common_origin_rows']}` (excluded `{common_origin_stats['test_excluded_origin_rows']}`)",
+        f"- **Test Common Origins:** `{common_origin_stats['test_unique_common_origins']}` unique series-origin pairs (`{common_origin_stats['test_common_origin_rows']}` model-prediction rows; excluded `{common_origin_stats['test_excluded_origin_rows']}` rows)",
+        f"- **Calibration Common Origins Saved:** `{common_origin_stats['calibration_unique_common_origins']}` unique series-origin pairs (`{common_origin_stats['calibration_common_origin_rows']}` model-prediction rows)",
         "",
         "| Model | Series Evaluated | MASE Undefined | Predictions | Mean MAE | Median MAE | Mean MASE | Median MASE |",
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
@@ -789,12 +800,21 @@ def run_e1_baseline_pipeline(
     cfg_digest = hashlib.sha256(
         json.dumps(_to_json_safe(cfg), sort_keys=True).encode("utf-8")
     ).hexdigest()[:8]
-    run_id = f"e1_{stamp}_{cfg_digest}"
+    run_id = f"e1_{stamp}_{cfg_digest}_{uuid.uuid4().hex[:6]}"
+    protocol_label = (
+        "APPROVED PROTOCOL — OFFICIAL RESULTS"
+        if split.split_approved
+        else "PROPOSED PROTOCOL — DIAGNOSTIC RESEARCH RESULTS"
+    )
 
     if output_dir is not None:
         out_dir = Path(output_dir)
     else:
         out_dir = DEFAULT_OUTPUT_ROOT / "runs" / run_id
+    if (out_dir / "run_metadata.json").exists():
+        raise ForecastingError(
+            f"Overwrite protection: existing run_metadata.json found in {out_dir}."
+        )
     out_dir.mkdir(parents=True, exist_ok=True)
 
     sha_before = compute_file_sha256(csv_path)
@@ -1022,6 +1042,19 @@ def run_e1_baseline_pipeline(
         raise InvalidDatasetError("Input dataset checksum changed unexpectedly during E1.")
 
     predictions_df = pd.DataFrame(all_pred_rows)
+    pred_key_cols = [
+        "evaluation_split",
+        "model",
+        "vegetable_type",
+        "retail_market",
+        "origin_seq_idx",
+        "target_seq_idx",
+    ]
+    if predictions_df.duplicated(subset=pred_key_cols).any():
+        dup_cnt = int(predictions_df.duplicated(subset=pred_key_cols).sum())
+        raise ForecastingError(
+            f"Duplicate model-series-origin forecast keys detected ({dup_cnt} duplicates)."
+        )
     # Enforce IDENTICAL forecast origins across all enabled models within each split
     key_cols = [
         "evaluation_split",
@@ -1111,18 +1144,25 @@ def run_e1_baseline_pipeline(
         else pd.DataFrame()
     )
 
+    origin_cols = ["vegetable_type", "retail_market", "origin_seq_idx", "target_seq_idx"]
     test_pred_rows = predictions_df.loc[predictions_df["evaluation_split"] == "test"]
+    cal_pred_rows = predictions_df.loc[predictions_df["evaluation_split"] == "calibration"]
+    test_common_df = test_pred_rows.loc[test_pred_rows["included_in_common_eval"]]
+    cal_common_df = cal_pred_rows.loc[cal_pred_rows["included_in_common_eval"]]
     common_origin_stats = {
         "test_total_origin_rows": int(len(test_pred_rows)),
-        "test_common_origin_rows": int(test_pred_rows["included_in_common_eval"].sum()),
+        "test_common_origin_rows": int(len(test_common_df)),
         "test_excluded_origin_rows": int((~test_pred_rows["included_in_common_eval"]).sum()),
-        "calibration_total_origin_rows": int(
-            len(predictions_df.loc[predictions_df["evaluation_split"] == "calibration"])
+        "test_unique_common_origins": int(
+            len(test_common_df[origin_cols].drop_duplicates())
         ),
-        "calibration_common_origin_rows": int(
-            predictions_df.loc[
-                predictions_df["evaluation_split"] == "calibration", "included_in_common_eval"
-            ].sum()
+        "calibration_total_origin_rows": int(len(cal_pred_rows)),
+        "calibration_common_origin_rows": int(len(cal_common_df)),
+        "calibration_excluded_origin_rows": int(
+            (~cal_pred_rows["included_in_common_eval"]).sum()
+        ),
+        "calibration_unique_common_origins": int(
+            len(cal_common_df[origin_cols].drop_duplicates())
         ),
     }
 
@@ -1139,6 +1179,7 @@ def run_e1_baseline_pipeline(
             csv_path=csv_path,
         )
     )
+    run_meta["protocol_label"] = protocol_label
     run_meta["open_decisions"] = {
         "split_approved": bool(split.split_approved),
         "split_status": split.split_status,
@@ -1221,9 +1262,18 @@ def run_e1_baseline_pipeline(
         ),
         encoding="utf-8",
     )
-    _save_forecast_comparison_figure(test_eval_df, output_path=comp_png_path, dpi=dpi)
+    _save_forecast_comparison_figure(
+        test_eval_df,
+        output_path=comp_png_path,
+        dpi=dpi,
+        protocol_label=protocol_label,
+    )
     _save_actual_vs_predicted_figure(
-        predictions_df, test_eval_df=test_eval_df, output_path=avp_png_path, dpi=dpi
+        predictions_df,
+        test_eval_df=test_eval_df,
+        output_path=avp_png_path,
+        dpi=dpi,
+        protocol_label=protocol_label,
     )
 
     output_paths = {

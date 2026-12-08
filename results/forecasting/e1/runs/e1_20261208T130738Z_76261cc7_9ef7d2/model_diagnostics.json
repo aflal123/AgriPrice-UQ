@@ -1,0 +1,6284 @@
+{
+  "run_id": "e1_20261208T130738Z_76261cc7_9ef7d2",
+  "e1_pipeline_version": "2.0.0-e1-point",
+  "enabled_models": [
+    "naive",
+    "seasonal_naive",
+    "statistical_single",
+    "pooled_lgbm"
+  ],
+  "selected_statistical_single": {
+    "family": "ets",
+    "variant": "ses"
+  },
+  "statistical_dev_selection": [
+    {
+      "label": "arima_100",
+      "family": "arima",
+      "spec": {
+        "family": "arima",
+        "order": [
+          1,
+          0,
+          0
+        ]
+      },
+      "series_succeeded": 168,
+      "series_excluded_or_failed": 0,
+      "eligible_for_full_panel": true,
+      "dev_mean_mae": 19.365454,
+      "dev_mean_mase": 1.325907
+    },
+    {
+      "label": "arima_110",
+      "family": "arima",
+      "spec": {
+        "family": "arima",
+        "order": [
+          1,
+          1,
+          0
+        ]
+      },
+      "series_succeeded": 168,
+      "series_excluded_or_failed": 0,
+      "eligible_for_full_panel": true,
+      "dev_mean_mae": 18.800992,
+      "dev_mean_mase": 1.270287
+    },
+    {
+      "label": "arima_111",
+      "family": "arima",
+      "spec": {
+        "family": "arima",
+        "order": [
+          1,
+          1,
+          1
+        ]
+      },
+      "series_succeeded": 168,
+      "series_excluded_or_failed": 0,
+      "eligible_for_full_panel": true,
+      "dev_mean_mae": 18.993034,
+      "dev_mean_mase": 1.284989
+    },
+    {
+      "label": "arima_011",
+      "family": "arima",
+      "spec": {
+        "family": "arima",
+        "order": [
+          0,
+          1,
+          1
+        ]
+      },
+      "series_succeeded": 168,
+      "series_excluded_or_failed": 0,
+      "eligible_for_full_panel": true,
+      "dev_mean_mae": 18.795267,
+      "dev_mean_mase": 1.272569
+    },
+    {
+      "label": "ets_ses",
+      "family": "ets",
+      "spec": {
+        "family": "ets",
+        "variant": "ses"
+      },
+      "series_succeeded": 168,
+      "series_excluded_or_failed": 0,
+      "eligible_for_full_panel": true,
+      "dev_mean_mae": 18.681928,
+      "dev_mean_mase": 1.265538
+    },
+    {
+      "label": "ets_holt_add",
+      "family": "ets",
+      "spec": {
+        "family": "ets",
+        "variant": "holt_linear",
+        "damped_trend": false
+      },
+      "series_succeeded": 168,
+      "series_excluded_or_failed": 0,
+      "eligible_for_full_panel": true,
+      "dev_mean_mae": 18.792178,
+      "dev_mean_mase": 1.271408
+    },
+    {
+      "label": "ets_holt_damped",
+      "family": "ets",
+      "spec": {
+        "family": "ets",
+        "variant": "holt_linear",
+        "damped_trend": true
+      },
+      "series_succeeded": 168,
+      "series_excluded_or_failed": 0,
+      "eligible_for_full_panel": true,
+      "dev_mean_mae": 18.807836,
+      "dev_mean_mase": 1.272495
+    },
+    {
+      "label": "ets_holt_winters",
+      "family": "ets",
+      "spec": {
+        "family": "ets",
+        "variant": "holt_winters",
+        "seasonal_period": 52,
+        "trend": "add",
+        "seasonal": "add",
+        "damped_trend": false
+      },
+      "series_succeeded": 168,
+      "series_excluded_or_failed": 0,
+      "eligible_for_full_panel": true,
+      "dev_mean_mae": 20.773688,
+      "dev_mean_mase": 1.395159
+    }
+  ],
+  "pooled_lgbm_fit": {
+    "model_name": "pooled_lgbm",
+    "include_entity_features": false,
+    "lags": [
+      1,
+      2,
+      4,
+      13,
+      52
+    ],
+    "rolling_windows": [
+      4,
+      13
+    ],
+    "weeks_per_year": 52,
+    "random_seed": 42,
+    "lgbm_params": {
+      "n_estimators": 150,
+      "learning_rate": 0.05,
+      "num_leaves": 15,
+      "min_child_samples": 20,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8
+    },
+    "feature_columns": [
+      "lag_1",
+      "lag_2",
+      "lag_4",
+      "lag_13",
+      "lag_52",
+      "diff_1",
+      "roll_mean_4",
+      "roll_std_4",
+      "roll_mean_13",
+      "roll_std_13",
+      "target_week_number",
+      "target_week_sin",
+      "target_week_cos"
+    ],
+    "train_row_count": 34944
+  },
+  "pooled_lgbm_dev_selection": [
+    {
+      "candidate_idx": 0,
+      "params": {
+        "n_estimators": 150,
+        "learning_rate": 0.05,
+        "num_leaves": 15,
+        "min_child_samples": 20,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      "include_entity_features": false,
+      "dev_mean_mae": 20.013604,
+      "dev_mean_mase": 1.376562
+    },
+    {
+      "candidate_idx": 1,
+      "params": {
+        "n_estimators": 250,
+        "learning_rate": 0.05,
+        "num_leaves": 31,
+        "min_child_samples": 20,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      "include_entity_features": false,
+      "dev_mean_mae": 21.144748,
+      "dev_mean_mase": 1.455565
+    },
+    {
+      "candidate_idx": 2,
+      "params": {
+        "n_estimators": 200,
+        "learning_rate": 0.03,
+        "num_leaves": 31,
+        "min_child_samples": 30,
+        "subsample": 0.9,
+        "colsample_bytree": 0.9
+      },
+      "include_entity_features": false,
+      "dev_mean_mae": 20.441833,
+      "dev_mean_mase": 1.395378
+    }
+  ],
+  "training_diagnostics_summary": {
+    "total_eligible_series": 168,
+    "adf_stationary_count": 146,
+    "seasonal_eta2_min": 0.112409,
+    "seasonal_eta2_median": 0.287687,
+    "seasonal_eta2_max": 0.565488
+  },
+  "series_diagnostics": [
+    {
+      "target": "retail_price",
+      "vegetable_type": "ASH PLANTAINS",
+      "retail_market": "Anuradhapura",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.189515,
+      "train_adf": {
+        "adf_stat": -2.8703,
+        "p_value": 0.048912,
+        "used_lag": 4,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 156.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.709228
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "ASH PLANTAINS",
+      "retail_market": "Badulla",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.395682,
+      "train_adf": {
+        "adf_stat": -2.2728,
+        "p_value": 0.180906,
+        "used_lag": 3,
+        "stationary_at_5pct": false
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 152.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.632823
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "ASH PLANTAINS",
+      "retail_market": "Colombo",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.209335,
+      "train_adf": {
+        "adf_stat": -2.0554,
+        "p_value": 0.262843,
+        "used_lag": 1,
+        "stationary_at_5pct": false
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 153.75
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.903429
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "ASH PLANTAINS",
+      "retail_market": "Dambulla",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.234373,
+      "train_adf": {
+        "adf_stat": -2.0895,
+        "p_value": 0.248757,
+        "used_lag": 1,
+        "stationary_at_5pct": false
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 184.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.660944
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "ASH PLANTAINS",
+      "retail_market": "Embilipitiya",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.277341,
+      "train_adf": {
+        "adf_stat": -2.4983,
+        "p_value": 0.115897,
+        "used_lag": 0,
+        "stationary_at_5pct": false
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 125.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.899645
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "ASH PLANTAINS",
+      "retail_market": "Hambanthota",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.265519,
+      "train_adf": {
+        "adf_stat": -2.7358,
+        "p_value": 0.068049,
+        "used_lag": 2,
+        "stationary_at_5pct": false
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 108.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.572152
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "ASH PLANTAINS",
+      "retail_market": "Kaluthara",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.221513,
+      "train_adf": {
+        "adf_stat": -3.1764,
+        "p_value": 0.02139,
+        "used_lag": 6,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 124.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.877727
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "ASH PLANTAINS",
+      "retail_market": "Kandy",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.304542,
+      "train_adf": {
+        "adf_stat": -2.8369,
+        "p_value": 0.053192,
+        "used_lag": 0,
+        "stationary_at_5pct": false
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 132.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "ASH PLANTAINS",
+      "retail_market": "Kurunegala",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.288956,
+      "train_adf": {
+        "adf_stat": -3.346,
+        "p_value": 0.012942,
+        "used_lag": 1,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 100.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.660477
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "ASH PLANTAINS",
+      "retail_market": "Mathara",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.212263,
+      "train_adf": {
+        "adf_stat": -2.7286,
+        "p_value": 0.069214,
+        "used_lag": 0,
+        "stationary_at_5pct": false
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 145.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "ASH PLANTAINS",
+      "retail_market": "Meegoda",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.184945,
+      "train_adf": {
+        "adf_stat": -1.8453,
+        "p_value": 0.358192,
+        "used_lag": 0,
+        "stationary_at_5pct": false
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 152.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.961188
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "ASH PLANTAINS",
+      "retail_market": "Nuwaraeliya",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.144297,
+      "train_adf": {
+        "adf_stat": -3.4678,
+        "p_value": 0.008853,
+        "used_lag": 0,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 106.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.842221
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "ASH PLANTAINS",
+      "retail_market": "Puttalam",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.168421,
+      "train_adf": {
+        "adf_stat": -2.5193,
+        "p_value": 0.110844,
+        "used_lag": 8,
+        "stationary_at_5pct": false
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 124.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.591769
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "ASH PLANTAINS",
+      "retail_market": "Thambuththegama",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.229207,
+      "train_adf": {
+        "adf_stat": -2.2654,
+        "p_value": 0.183383,
+        "used_lag": 0,
+        "stationary_at_5pct": false
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 110.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.964217
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "BEETROOT",
+      "retail_market": "Anuradhapura",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.503141,
+      "train_adf": {
+        "adf_stat": -5.3193,
+        "p_value": 5e-06,
+        "used_lag": 7,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 224.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.987153
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "BEETROOT",
+      "retail_market": "Badulla",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.466038,
+      "train_adf": {
+        "adf_stat": -4.2941,
+        "p_value": 0.000455,
+        "used_lag": 4,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 216.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.895928
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "BEETROOT",
+      "retail_market": "Colombo",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.473379,
+      "train_adf": {
+        "adf_stat": -4.7948,
+        "p_value": 5.6e-05,
+        "used_lag": 3,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 229.09
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "BEETROOT",
+      "retail_market": "Dambulla",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.501162,
+      "train_adf": {
+        "adf_stat": -4.4258,
+        "p_value": 0.000267,
+        "used_lag": 3,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 252.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.995285
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "BEETROOT",
+      "retail_market": "Embilipitiya",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.466752,
+      "train_adf": {
+        "adf_stat": -4.7649,
+        "p_value": 6.3e-05,
+        "used_lag": 5,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 248.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "BEETROOT",
+      "retail_market": "Hambanthota",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.446882,
+      "train_adf": {
+        "adf_stat": -4.4227,
+        "p_value": 0.000271,
+        "used_lag": 5,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 224.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.927221
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "BEETROOT",
+      "retail_market": "Kaluthara",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.404395,
+      "train_adf": {
+        "adf_stat": -5.0924,
+        "p_value": 1.5e-05,
+        "used_lag": 8,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 168.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "BEETROOT",
+      "retail_market": "Kandy",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.480561,
+      "train_adf": {
+        "adf_stat": -4.8217,
+        "p_value": 4.9e-05,
+        "used_lag": 7,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 224.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "BEETROOT",
+      "retail_market": "Kurunegala",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.409468,
+      "train_adf": {
+        "adf_stat": -4.7923,
+        "p_value": 5.6e-05,
+        "used_lag": 4,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 166.67
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.917428
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "BEETROOT",
+      "retail_market": "Mathara",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.39212,
+      "train_adf": {
+        "adf_stat": -3.8272,
+        "p_value": 0.002641,
+        "used_lag": 4,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 193.33
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "BEETROOT",
+      "retail_market": "Meegoda",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.456962,
+      "train_adf": {
+        "adf_stat": -4.1824,
+        "p_value": 0.000706,
+        "used_lag": 2,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 208.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "BEETROOT",
+      "retail_market": "Nuwaraeliya",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.383944,
+      "train_adf": {
+        "adf_stat": -5.2882,
+        "p_value": 6e-06,
+        "used_lag": 6,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 174.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.822844
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "BEETROOT",
+      "retail_market": "Puttalam",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.411839,
+      "train_adf": {
+        "adf_stat": -3.8562,
+        "p_value": 0.002382,
+        "used_lag": 3,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 248.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "BEETROOT",
+      "retail_market": "Thambuththegama",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.358682,
+      "train_adf": {
+        "adf_stat": -4.3611,
+        "p_value": 0.000348,
+        "used_lag": 5,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 187.5
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "BRINJALS",
+      "retail_market": "Anuradhapura",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.344353,
+      "train_adf": {
+        "adf_stat": -4.5328,
+        "p_value": 0.000171,
+        "used_lag": 2,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 224.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "BRINJALS",
+      "retail_market": "Badulla",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.258829,
+      "train_adf": {
+        "adf_stat": -2.8718,
+        "p_value": 0.048723,
+        "used_lag": 4,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 216.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "BRINJALS",
+      "retail_market": "Colombo",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.290208,
+      "train_adf": {
+        "adf_stat": -3.7969,
+        "p_value": 0.002939,
+        "used_lag": 1,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 262.06
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "BRINJALS",
+      "retail_market": "Dambulla",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.306835,
+      "train_adf": {
+        "adf_stat": -3.1031,
+        "p_value": 0.026323,
+        "used_lag": 5,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 188.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.993397
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "BRINJALS",
+      "retail_market": "Embilipitiya",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.29818,
+      "train_adf": {
+        "adf_stat": -3.8044,
+        "p_value": 0.002863,
+        "used_lag": 0,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 213.33
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.954885
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "BRINJALS",
+      "retail_market": "Hambanthota",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.24128,
+      "train_adf": {
+        "adf_stat": -3.5653,
+        "p_value": 0.00646,
+        "used_lag": 0,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 188.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.968393
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "BRINJALS",
+      "retail_market": "Kaluthara",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.326917,
+      "train_adf": {
+        "adf_stat": -1.8324,
+        "p_value": 0.364478,
+        "used_lag": 5,
+        "stationary_at_5pct": false
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 288.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "BRINJALS",
+      "retail_market": "Kandy",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.285121,
+      "train_adf": {
+        "adf_stat": -4.1015,
+        "p_value": 0.000963,
+        "used_lag": 2,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 248.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.871576
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "BRINJALS",
+      "retail_market": "Kurunegala",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.351628,
+      "train_adf": {
+        "adf_stat": -3.1884,
+        "p_value": 0.020665,
+        "used_lag": 5,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 133.33
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.994706
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "BRINJALS",
+      "retail_market": "Mathara",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.287796,
+      "train_adf": {
+        "adf_stat": -3.901,
+        "p_value": 0.002028,
+        "used_lag": 0,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 190.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.984403
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "BRINJALS",
+      "retail_market": "Meegoda",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.308522,
+      "train_adf": {
+        "adf_stat": -2.9843,
+        "p_value": 0.036382,
+        "used_lag": 0,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 244.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "BRINJALS",
+      "retail_market": "Nuwaraeliya",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.222585,
+      "train_adf": {
+        "adf_stat": -3.9318,
+        "p_value": 0.001813,
+        "used_lag": 1,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 176.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "BRINJALS",
+      "retail_market": "Puttalam",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.298342,
+      "train_adf": {
+        "adf_stat": -4.3134,
+        "p_value": 0.000421,
+        "used_lag": 3,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 160.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.930297
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "BRINJALS",
+      "retail_market": "Thambuththegama",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.285041,
+      "train_adf": {
+        "adf_stat": -4.6261,
+        "p_value": 0.000116,
+        "used_lag": 1,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 180.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "CABBAGE",
+      "retail_market": "Anuradhapura",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.28121,
+      "train_adf": {
+        "adf_stat": -4.2171,
+        "p_value": 0.000616,
+        "used_lag": 4,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 192.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.827802
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "CABBAGE",
+      "retail_market": "Badulla",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.27651,
+      "train_adf": {
+        "adf_stat": -3.1359,
+        "p_value": 0.024007,
+        "used_lag": 2,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 140.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.844355
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "CABBAGE",
+      "retail_market": "Colombo",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.264766,
+      "train_adf": {
+        "adf_stat": -4.4663,
+        "p_value": 0.000226,
+        "used_lag": 4,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 156.67
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "CABBAGE",
+      "retail_market": "Dambulla",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.32288,
+      "train_adf": {
+        "adf_stat": -4.6584,
+        "p_value": 0.000101,
+        "used_lag": 6,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 146.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.897099
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "CABBAGE",
+      "retail_market": "Embilipitiya",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.244545,
+      "train_adf": {
+        "adf_stat": -3.3172,
+        "p_value": 0.014128,
+        "used_lag": 4,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 200.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.949707
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "CABBAGE",
+      "retail_market": "Hambanthota",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.210358,
+      "train_adf": {
+        "adf_stat": -3.4914,
+        "p_value": 0.00821,
+        "used_lag": 5,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 176.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.902367
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "CABBAGE",
+      "retail_market": "Kaluthara",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.244891,
+      "train_adf": {
+        "adf_stat": -3.2147,
+        "p_value": 0.01915,
+        "used_lag": 0,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 126.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.974814
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "CABBAGE",
+      "retail_market": "Kandy",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.286596,
+      "train_adf": {
+        "adf_stat": -3.2797,
+        "p_value": 0.015811,
+        "used_lag": 0,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 108.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "CABBAGE",
+      "retail_market": "Kurunegala",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.234512,
+      "train_adf": {
+        "adf_stat": -3.3772,
+        "p_value": 0.011762,
+        "used_lag": 4,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 120.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.729888
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "CABBAGE",
+      "retail_market": "Mathara",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.28482,
+      "train_adf": {
+        "adf_stat": -4.6887,
+        "p_value": 8.8e-05,
+        "used_lag": 5,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 185.71
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.930262
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "CABBAGE",
+      "retail_market": "Meegoda",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.237594,
+      "train_adf": {
+        "adf_stat": -3.9854,
+        "p_value": 0.001489,
+        "used_lag": 6,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 148.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.821612
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "CABBAGE",
+      "retail_market": "Nuwaraeliya",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.183238,
+      "train_adf": {
+        "adf_stat": -3.9266,
+        "p_value": 0.001847,
+        "used_lag": 5,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 124.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "CABBAGE",
+      "retail_market": "Puttalam",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.264444,
+      "train_adf": {
+        "adf_stat": -3.2249,
+        "p_value": 0.018587,
+        "used_lag": 8,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 184.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.842054
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "CABBAGE",
+      "retail_market": "Thambuththegama",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.259864,
+      "train_adf": {
+        "adf_stat": -4.1648,
+        "p_value": 0.000755,
+        "used_lag": 4,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 120.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.98696
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "CARROT",
+      "retail_market": "Anuradhapura",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.353897,
+      "train_adf": {
+        "adf_stat": -3.8578,
+        "p_value": 0.002368,
+        "used_lag": 2,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 256.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.910032
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "CARROT",
+      "retail_market": "Badulla",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.386515,
+      "train_adf": {
+        "adf_stat": -3.817,
+        "p_value": 0.002738,
+        "used_lag": 3,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 176.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.796162
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "CARROT",
+      "retail_market": "Colombo",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.441386,
+      "train_adf": {
+        "adf_stat": -4.5435,
+        "p_value": 0.000164,
+        "used_lag": 4,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 205.81
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "CARROT",
+      "retail_market": "Dambulla",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.378968,
+      "train_adf": {
+        "adf_stat": -4.6235,
+        "p_value": 0.000117,
+        "used_lag": 6,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 208.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.880333
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "CARROT",
+      "retail_market": "Embilipitiya",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.397034,
+      "train_adf": {
+        "adf_stat": -4.7344,
+        "p_value": 7.2e-05,
+        "used_lag": 6,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 211.43
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.863401
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "CARROT",
+      "retail_market": "Hambanthota",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.360662,
+      "train_adf": {
+        "adf_stat": -4.1181,
+        "p_value": 0.000904,
+        "used_lag": 4,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 206.67
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.90933
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "CARROT",
+      "retail_market": "Kaluthara",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.360086,
+      "train_adf": {
+        "adf_stat": -4.9883,
+        "p_value": 2.3e-05,
+        "used_lag": 7,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 184.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.997788
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "CARROT",
+      "retail_market": "Kandy",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.376302,
+      "train_adf": {
+        "adf_stat": -4.9579,
+        "p_value": 2.7e-05,
+        "used_lag": 6,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 184.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.928238
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "CARROT",
+      "retail_market": "Kurunegala",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.415674,
+      "train_adf": {
+        "adf_stat": -4.4877,
+        "p_value": 0.000207,
+        "used_lag": 4,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 180.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.876441
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "CARROT",
+      "retail_market": "Mathara",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.392213,
+      "train_adf": {
+        "adf_stat": -4.5032,
+        "p_value": 0.000194,
+        "used_lag": 4,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 232.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.950312
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "CARROT",
+      "retail_market": "Meegoda",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.413836,
+      "train_adf": {
+        "adf_stat": -5.0054,
+        "p_value": 2.2e-05,
+        "used_lag": 6,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 160.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.932153
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "CARROT",
+      "retail_market": "Nuwaraeliya",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.408249,
+      "train_adf": {
+        "adf_stat": -4.5613,
+        "p_value": 0.000152,
+        "used_lag": 3,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 146.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.888552
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "CARROT",
+      "retail_market": "Puttalam",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.378716,
+      "train_adf": {
+        "adf_stat": -4.5598,
+        "p_value": 0.000153,
+        "used_lag": 5,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 196.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.968717
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "CARROT",
+      "retail_market": "Thambuththegama",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.315424,
+      "train_adf": {
+        "adf_stat": -4.1653,
+        "p_value": 0.000754,
+        "used_lag": 2,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 165.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "GREEN BEANS",
+      "retail_market": "Anuradhapura",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.219569,
+      "train_adf": {
+        "adf_stat": -4.4738,
+        "p_value": 0.000219,
+        "used_lag": 0,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 336.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.97678
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "GREEN BEANS",
+      "retail_market": "Badulla",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.272835,
+      "train_adf": {
+        "adf_stat": -4.2502,
+        "p_value": 0.000541,
+        "used_lag": 1,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 264.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.7642
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "GREEN BEANS",
+      "retail_market": "Colombo",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.319883,
+      "train_adf": {
+        "adf_stat": -4.5359,
+        "p_value": 0.000169,
+        "used_lag": 0,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 294.55
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.891823
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "GREEN BEANS",
+      "retail_market": "Dambulla",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.243553,
+      "train_adf": {
+        "adf_stat": -4.0402,
+        "p_value": 0.001214,
+        "used_lag": 2,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 292.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "GREEN BEANS",
+      "retail_market": "Embilipitiya",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.219692,
+      "train_adf": {
+        "adf_stat": -3.8295,
+        "p_value": 0.00262,
+        "used_lag": 2,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 303.33
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.754755
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "GREEN BEANS",
+      "retail_market": "Hambanthota",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.267291,
+      "train_adf": {
+        "adf_stat": -4.57,
+        "p_value": 0.000147,
+        "used_lag": 7,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 296.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.871447
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "GREEN BEANS",
+      "retail_market": "Kaluthara",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.279763,
+      "train_adf": {
+        "adf_stat": -3.2989,
+        "p_value": 0.014927,
+        "used_lag": 3,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 368.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.775662
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "GREEN BEANS",
+      "retail_market": "Kandy",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.2779,
+      "train_adf": {
+        "adf_stat": -5.1006,
+        "p_value": 1.4e-05,
+        "used_lag": 0,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 368.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.842415
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "GREEN BEANS",
+      "retail_market": "Kurunegala",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.249587,
+      "train_adf": {
+        "adf_stat": -3.8435,
+        "p_value": 0.002493,
+        "used_lag": 7,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 246.67
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.684051
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "GREEN BEANS",
+      "retail_market": "Mathara",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.329215,
+      "train_adf": {
+        "adf_stat": -3.7531,
+        "p_value": 0.003426,
+        "used_lag": 0,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 360.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.954276
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "GREEN BEANS",
+      "retail_market": "Meegoda",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.254015,
+      "train_adf": {
+        "adf_stat": -3.809,
+        "p_value": 0.002817,
+        "used_lag": 4,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 316.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.762496
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "GREEN BEANS",
+      "retail_market": "Nuwaraeliya",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.273055,
+      "train_adf": {
+        "adf_stat": -4.2461,
+        "p_value": 0.00055,
+        "used_lag": 2,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 252.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.834417
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "GREEN BEANS",
+      "retail_market": "Puttalam",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.276025,
+      "train_adf": {
+        "adf_stat": -4.3012,
+        "p_value": 0.000442,
+        "used_lag": 0,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 296.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.87955
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "GREEN BEANS",
+      "retail_market": "Thambuththegama",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.112409,
+      "train_adf": {
+        "adf_stat": -4.8587,
+        "p_value": 4.2e-05,
+        "used_lag": 0,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 225.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.815987
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "GREEN CHILLIES",
+      "retail_market": "Anuradhapura",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.286128,
+      "train_adf": {
+        "adf_stat": -5.0681,
+        "p_value": 1.6e-05,
+        "used_lag": 5,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 580.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.909218
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "GREEN CHILLIES",
+      "retail_market": "Badulla",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.269147,
+      "train_adf": {
+        "adf_stat": -4.659,
+        "p_value": 0.0001,
+        "used_lag": 3,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 460.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "GREEN CHILLIES",
+      "retail_market": "Colombo",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.312776,
+      "train_adf": {
+        "adf_stat": -5.272,
+        "p_value": 6e-06,
+        "used_lag": 4,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 569.09
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "GREEN CHILLIES",
+      "retail_market": "Dambulla",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.31101,
+      "train_adf": {
+        "adf_stat": -4.7976,
+        "p_value": 5.5e-05,
+        "used_lag": 5,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 630.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.975618
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "GREEN CHILLIES",
+      "retail_market": "Embilipitiya",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.256652,
+      "train_adf": {
+        "adf_stat": -4.2759,
+        "p_value": 0.000489,
+        "used_lag": 4,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 678.57
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.877943
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "GREEN CHILLIES",
+      "retail_market": "Hambanthota",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.253913,
+      "train_adf": {
+        "adf_stat": -3.7722,
+        "p_value": 0.003205,
+        "used_lag": 2,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 640.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "GREEN CHILLIES",
+      "retail_market": "Kaluthara",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.327715,
+      "train_adf": {
+        "adf_stat": -5.2418,
+        "p_value": 7e-06,
+        "used_lag": 4,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 550.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "GREEN CHILLIES",
+      "retail_market": "Kandy",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.307252,
+      "train_adf": {
+        "adf_stat": -4.8231,
+        "p_value": 4.9e-05,
+        "used_lag": 5,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 592.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "GREEN CHILLIES",
+      "retail_market": "Kurunegala",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.313592,
+      "train_adf": {
+        "adf_stat": -5.2991,
+        "p_value": 5e-06,
+        "used_lag": 5,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 733.33
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.98996
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "GREEN CHILLIES",
+      "retail_market": "Mathara",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.270525,
+      "train_adf": {
+        "adf_stat": -4.4968,
+        "p_value": 0.000199,
+        "used_lag": 5,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 750.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.892154
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "GREEN CHILLIES",
+      "retail_market": "Meegoda",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.327757,
+      "train_adf": {
+        "adf_stat": -5.2457,
+        "p_value": 7e-06,
+        "used_lag": 4,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 560.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "GREEN CHILLIES",
+      "retail_market": "Nuwaraeliya",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.284418,
+      "train_adf": {
+        "adf_stat": -3.7178,
+        "p_value": 0.00387,
+        "used_lag": 7,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 520.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "GREEN CHILLIES",
+      "retail_market": "Puttalam",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.287579,
+      "train_adf": {
+        "adf_stat": -5.2148,
+        "p_value": 8e-06,
+        "used_lag": 4,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 440.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.924048
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "GREEN CHILLIES",
+      "retail_market": "Thambuththegama",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.257212,
+      "train_adf": {
+        "adf_stat": -4.7271,
+        "p_value": 7.5e-05,
+        "used_lag": 4,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 450.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.991279
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "LADIES FINGERS",
+      "retail_market": "Anuradhapura",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.40313,
+      "train_adf": {
+        "adf_stat": -4.8124,
+        "p_value": 5.1e-05,
+        "used_lag": 4,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 124.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.975263
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "LADIES FINGERS",
+      "retail_market": "Badulla",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.517575,
+      "train_adf": {
+        "adf_stat": -3.7106,
+        "p_value": 0.003966,
+        "used_lag": 3,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 164.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.763886
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "LADIES FINGERS",
+      "retail_market": "Colombo",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.399279,
+      "train_adf": {
+        "adf_stat": -4.8563,
+        "p_value": 4.2e-05,
+        "used_lag": 4,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 161.82
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "LADIES FINGERS",
+      "retail_market": "Dambulla",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.42725,
+      "train_adf": {
+        "adf_stat": -3.8542,
+        "p_value": 0.002399,
+        "used_lag": 8,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 108.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.873831
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "LADIES FINGERS",
+      "retail_market": "Embilipitiya",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.408375,
+      "train_adf": {
+        "adf_stat": -3.7998,
+        "p_value": 0.002909,
+        "used_lag": 8,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 155.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.899661
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "LADIES FINGERS",
+      "retail_market": "Hambanthota",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.412804,
+      "train_adf": {
+        "adf_stat": -4.6344,
+        "p_value": 0.000112,
+        "used_lag": 4,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 142.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.806545
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "LADIES FINGERS",
+      "retail_market": "Kaluthara",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.386181,
+      "train_adf": {
+        "adf_stat": -4.1134,
+        "p_value": 0.00092,
+        "used_lag": 0,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 146.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.872718
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "LADIES FINGERS",
+      "retail_market": "Kandy",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.565488,
+      "train_adf": {
+        "adf_stat": -5.25,
+        "p_value": 7e-06,
+        "used_lag": 5,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 108.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.960364
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "LADIES FINGERS",
+      "retail_market": "Kurunegala",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.404625,
+      "train_adf": {
+        "adf_stat": -4.8026,
+        "p_value": 5.4e-05,
+        "used_lag": 5,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 106.67
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.91653
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "LADIES FINGERS",
+      "retail_market": "Mathara",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.336812,
+      "train_adf": {
+        "adf_stat": -5.0089,
+        "p_value": 2.1e-05,
+        "used_lag": 0,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 170.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.817977
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "LADIES FINGERS",
+      "retail_market": "Meegoda",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.463455,
+      "train_adf": {
+        "adf_stat": -4.3257,
+        "p_value": 0.000401,
+        "used_lag": 5,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 152.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "LADIES FINGERS",
+      "retail_market": "Nuwaraeliya",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.40771,
+      "train_adf": {
+        "adf_stat": -4.0852,
+        "p_value": 0.001025,
+        "used_lag": 0,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 104.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.964505
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "LADIES FINGERS",
+      "retail_market": "Puttalam",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.410216,
+      "train_adf": {
+        "adf_stat": -4.4394,
+        "p_value": 0.000253,
+        "used_lag": 3,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 142.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.895625
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "LADIES FINGERS",
+      "retail_market": "Thambuththegama",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.432835,
+      "train_adf": {
+        "adf_stat": -3.7058,
+        "p_value": 0.004033,
+        "used_lag": 8,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 137.5
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "LEEKS",
+      "retail_market": "Anuradhapura",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.202526,
+      "train_adf": {
+        "adf_stat": -2.6762,
+        "p_value": 0.078242,
+        "used_lag": 0,
+        "stationary_at_5pct": false
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 264.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.92333
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "LEEKS",
+      "retail_market": "Badulla",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.220844,
+      "train_adf": {
+        "adf_stat": -2.7983,
+        "p_value": 0.058514,
+        "used_lag": 0,
+        "stationary_at_5pct": false
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 264.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.879206
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "LEEKS",
+      "retail_market": "Colombo",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.235557,
+      "train_adf": {
+        "adf_stat": -3.073,
+        "p_value": 0.028614,
+        "used_lag": 3,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 280.56
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "LEEKS",
+      "retail_market": "Dambulla",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.193841,
+      "train_adf": {
+        "adf_stat": -2.8206,
+        "p_value": 0.055396,
+        "used_lag": 4,
+        "stationary_at_5pct": false
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 296.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.884727
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "LEEKS",
+      "retail_market": "Embilipitiya",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.226235,
+      "train_adf": {
+        "adf_stat": -3.4319,
+        "p_value": 0.009919,
+        "used_lag": 7,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 288.33
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.872667
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "LEEKS",
+      "retail_market": "Hambanthota",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.203062,
+      "train_adf": {
+        "adf_stat": -3.5184,
+        "p_value": 0.007528,
+        "used_lag": 4,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 264.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.985772
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "LEEKS",
+      "retail_market": "Kaluthara",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.204425,
+      "train_adf": {
+        "adf_stat": -3.5579,
+        "p_value": 0.006619,
+        "used_lag": 5,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 232.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.919101
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "LEEKS",
+      "retail_market": "Kandy",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.168013,
+      "train_adf": {
+        "adf_stat": -2.7543,
+        "p_value": 0.065103,
+        "used_lag": 6,
+        "stationary_at_5pct": false
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 272.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.91335
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "LEEKS",
+      "retail_market": "Kurunegala",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.217387,
+      "train_adf": {
+        "adf_stat": -2.7431,
+        "p_value": 0.066869,
+        "used_lag": 5,
+        "stationary_at_5pct": false
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 253.33
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.742973
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "LEEKS",
+      "retail_market": "Mathara",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.201992,
+      "train_adf": {
+        "adf_stat": -2.5675,
+        "p_value": 0.099911,
+        "used_lag": 3,
+        "stationary_at_5pct": false
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 330.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.863615
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "LEEKS",
+      "retail_market": "Meegoda",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.214673,
+      "train_adf": {
+        "adf_stat": -2.8953,
+        "p_value": 0.045895,
+        "used_lag": 3,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 252.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.852468
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "LEEKS",
+      "retail_market": "Nuwaraeliya",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.193804,
+      "train_adf": {
+        "adf_stat": -2.9363,
+        "p_value": 0.041285,
+        "used_lag": 4,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 226.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.931992
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "LEEKS",
+      "retail_market": "Puttalam",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.2581,
+      "train_adf": {
+        "adf_stat": -3.7919,
+        "p_value": 0.002991,
+        "used_lag": 7,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 284.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.822602
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "LEEKS",
+      "retail_market": "Thambuththegama",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.151343,
+      "train_adf": {
+        "adf_stat": -2.2584,
+        "p_value": 0.185737,
+        "used_lag": 2,
+        "stationary_at_5pct": false
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 267.5
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "PUMPKIN",
+      "retail_market": "Anuradhapura",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.360726,
+      "train_adf": {
+        "adf_stat": -3.5899,
+        "p_value": 0.005957,
+        "used_lag": 6,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 132.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "PUMPKIN",
+      "retail_market": "Badulla",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.386632,
+      "train_adf": {
+        "adf_stat": -2.8124,
+        "p_value": 0.05652,
+        "used_lag": 1,
+        "stationary_at_5pct": false
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 104.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.861277
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "PUMPKIN",
+      "retail_market": "Colombo",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.341613,
+      "train_adf": {
+        "adf_stat": -4.6701,
+        "p_value": 9.6e-05,
+        "used_lag": 2,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 118.65
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "PUMPKIN",
+      "retail_market": "Dambulla",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.311863,
+      "train_adf": {
+        "adf_stat": -4.6399,
+        "p_value": 0.000109,
+        "used_lag": 2,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 88.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.999048
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "PUMPKIN",
+      "retail_market": "Embilipitiya",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.345028,
+      "train_adf": {
+        "adf_stat": -4.1253,
+        "p_value": 0.000879,
+        "used_lag": 3,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 117.14
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.749007
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "PUMPKIN",
+      "retail_market": "Hambanthota",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.306339,
+      "train_adf": {
+        "adf_stat": -4.1637,
+        "p_value": 0.000759,
+        "used_lag": 0,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 96.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.839951
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "PUMPKIN",
+      "retail_market": "Kaluthara",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.26823,
+      "train_adf": {
+        "adf_stat": -4.0875,
+        "p_value": 0.001016,
+        "used_lag": 2,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 92.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.906987
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "PUMPKIN",
+      "retail_market": "Kandy",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.357001,
+      "train_adf": {
+        "adf_stat": -4.5863,
+        "p_value": 0.000137,
+        "used_lag": 5,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 88.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "PUMPKIN",
+      "retail_market": "Kurunegala",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.309818,
+      "train_adf": {
+        "adf_stat": -4.777,
+        "p_value": 6e-05,
+        "used_lag": 5,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 86.67
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "PUMPKIN",
+      "retail_market": "Mathara",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.283978,
+      "train_adf": {
+        "adf_stat": -2.654,
+        "p_value": 0.082349,
+        "used_lag": 7,
+        "stationary_at_5pct": false
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 113.33
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.63688
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "PUMPKIN",
+      "retail_market": "Meegoda",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.316964,
+      "train_adf": {
+        "adf_stat": -3.9944,
+        "p_value": 0.00144,
+        "used_lag": 2,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 116.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "PUMPKIN",
+      "retail_market": "Nuwaraeliya",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.203699,
+      "train_adf": {
+        "adf_stat": -3.1802,
+        "p_value": 0.021159,
+        "used_lag": 6,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 116.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.951327
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "PUMPKIN",
+      "retail_market": "Puttalam",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.258534,
+      "train_adf": {
+        "adf_stat": -3.3109,
+        "p_value": 0.0144,
+        "used_lag": 2,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 112.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "PUMPKIN",
+      "retail_market": "Thambuththegama",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.213986,
+      "train_adf": {
+        "adf_stat": -4.604,
+        "p_value": 0.000127,
+        "used_lag": 3,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 90.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "SNAKE GOURD",
+      "retail_market": "Anuradhapura",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.341106,
+      "train_adf": {
+        "adf_stat": -4.3221,
+        "p_value": 0.000407,
+        "used_lag": 5,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 184.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "SNAKE GOURD",
+      "retail_market": "Badulla",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.322408,
+      "train_adf": {
+        "adf_stat": -3.0645,
+        "p_value": 0.029294,
+        "used_lag": 0,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 180.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.914077
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "SNAKE GOURD",
+      "retail_market": "Colombo",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.349523,
+      "train_adf": {
+        "adf_stat": -2.7785,
+        "p_value": 0.061408,
+        "used_lag": 1,
+        "stationary_at_5pct": false
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 210.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "SNAKE GOURD",
+      "retail_market": "Dambulla",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.362453,
+      "train_adf": {
+        "adf_stat": -3.7593,
+        "p_value": 0.003352,
+        "used_lag": 7,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 156.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.918844
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "SNAKE GOURD",
+      "retail_market": "Embilipitiya",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.289771,
+      "train_adf": {
+        "adf_stat": -3.2621,
+        "p_value": 0.016662,
+        "used_lag": 1,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 193.33
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "SNAKE GOURD",
+      "retail_market": "Hambanthota",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.315219,
+      "train_adf": {
+        "adf_stat": -3.4868,
+        "p_value": 0.008334,
+        "used_lag": 3,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 168.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.773961
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "SNAKE GOURD",
+      "retail_market": "Kaluthara",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.282551,
+      "train_adf": {
+        "adf_stat": -3.1318,
+        "p_value": 0.024289,
+        "used_lag": 0,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 174.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.90802
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "SNAKE GOURD",
+      "retail_market": "Kandy",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.367596,
+      "train_adf": {
+        "adf_stat": -3.5509,
+        "p_value": 0.006772,
+        "used_lag": 0,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 132.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.965776
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "SNAKE GOURD",
+      "retail_market": "Kurunegala",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.372295,
+      "train_adf": {
+        "adf_stat": -4.3431,
+        "p_value": 0.000374,
+        "used_lag": 6,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 120.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.834006
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "SNAKE GOURD",
+      "retail_market": "Mathara",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.206152,
+      "train_adf": {
+        "adf_stat": -3.3193,
+        "p_value": 0.014038,
+        "used_lag": 0,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 175.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.996191
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "SNAKE GOURD",
+      "retail_market": "Meegoda",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.411853,
+      "train_adf": {
+        "adf_stat": -2.894,
+        "p_value": 0.04605,
+        "used_lag": 0,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 196.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "SNAKE GOURD",
+      "retail_market": "Nuwaraeliya",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.349326,
+      "train_adf": {
+        "adf_stat": -2.7559,
+        "p_value": 0.06485,
+        "used_lag": 2,
+        "stationary_at_5pct": false
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 152.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.925202
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "SNAKE GOURD",
+      "retail_market": "Puttalam",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.342502,
+      "train_adf": {
+        "adf_stat": -3.6111,
+        "p_value": 0.005553,
+        "used_lag": 4,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 180.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.846121
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "SNAKE GOURD",
+      "retail_market": "Thambuththegama",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.296391,
+      "train_adf": {
+        "adf_stat": -4.3581,
+        "p_value": 0.000352,
+        "used_lag": 6,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 135.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "TOMATOES",
+      "retail_market": "Anuradhapura",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.248344,
+      "train_adf": {
+        "adf_stat": -4.3398,
+        "p_value": 0.000379,
+        "used_lag": 7,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 216.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.977713
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "TOMATOES",
+      "retail_market": "Badulla",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.170807,
+      "train_adf": {
+        "adf_stat": -3.9421,
+        "p_value": 0.001746,
+        "used_lag": 0,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 184.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.942649
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "TOMATOES",
+      "retail_market": "Colombo",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.181009,
+      "train_adf": {
+        "adf_stat": -4.6631,
+        "p_value": 9.9e-05,
+        "used_lag": 7,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 174.15
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.993773
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "TOMATOES",
+      "retail_market": "Dambulla",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.205949,
+      "train_adf": {
+        "adf_stat": -4.5558,
+        "p_value": 0.000156,
+        "used_lag": 2,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 188.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.881063
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "TOMATOES",
+      "retail_market": "Embilipitiya",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.203817,
+      "train_adf": {
+        "adf_stat": -4.7,
+        "p_value": 8.4e-05,
+        "used_lag": 0,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 117.5
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.944404
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "TOMATOES",
+      "retail_market": "Hambanthota",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.250151,
+      "train_adf": {
+        "adf_stat": -4.6168,
+        "p_value": 0.00012,
+        "used_lag": 2,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 108.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.933334
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "TOMATOES",
+      "retail_market": "Kaluthara",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.191764,
+      "train_adf": {
+        "adf_stat": -4.2552,
+        "p_value": 0.000531,
+        "used_lag": 0,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 238.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.942848
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "TOMATOES",
+      "retail_market": "Kandy",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.161427,
+      "train_adf": {
+        "adf_stat": -4.1841,
+        "p_value": 0.000701,
+        "used_lag": 7,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 192.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.859086
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "TOMATOES",
+      "retail_market": "Kurunegala",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.202688,
+      "train_adf": {
+        "adf_stat": -4.0258,
+        "p_value": 0.001281,
+        "used_lag": 6,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 186.67
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.80007
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "TOMATOES",
+      "retail_market": "Mathara",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.220197,
+      "train_adf": {
+        "adf_stat": -4.0645,
+        "p_value": 0.001108,
+        "used_lag": 0,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 186.67
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.904653
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "TOMATOES",
+      "retail_market": "Meegoda",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.203934,
+      "train_adf": {
+        "adf_stat": -4.5148,
+        "p_value": 0.000185,
+        "used_lag": 7,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 176.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.901096
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "TOMATOES",
+      "retail_market": "Nuwaraeliya",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.204579,
+      "train_adf": {
+        "adf_stat": -5.1353,
+        "p_value": 1.2e-05,
+        "used_lag": 2,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 154.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 1.0
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "TOMATOES",
+      "retail_market": "Puttalam",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.223977,
+      "train_adf": {
+        "adf_stat": -4.4224,
+        "p_value": 0.000271,
+        "used_lag": 7,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 192.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.847037
+          },
+          "error_message": null
+        }
+      }
+    },
+    {
+      "target": "retail_price",
+      "vegetable_type": "TOMATOES",
+      "retail_market": "Thambuththegama",
+      "train_length": 260,
+      "train_seasonal_eta2": 0.194118,
+      "train_adf": {
+        "adf_stat": -4.2708,
+        "p_value": 0.000499,
+        "used_lag": 4,
+        "stationary_at_5pct": true
+      },
+      "model_fits": {
+        "naive": {
+          "status": "success",
+          "params": {
+            "last_value": 145.0
+          },
+          "error_message": null
+        },
+        "seasonal_naive": {
+          "status": "success",
+          "params": {
+            "seasonal_period": 52
+          },
+          "error_message": null
+        },
+        "statistical_single": {
+          "status": "success",
+          "params": {
+            "smoothing_level": 0.879638
+          },
+          "error_message": null
+        }
+      }
+    }
+  ]
+}

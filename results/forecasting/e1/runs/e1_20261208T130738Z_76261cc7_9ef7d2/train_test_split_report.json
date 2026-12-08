@@ -1,0 +1,45 @@
+{
+  "run_id": "e1_20261208T130738Z_76261cc7_9ef7d2",
+  "experiment_id": "E1_point_baselines",
+  "split_manifest": {
+    "split_approved": false,
+    "split_status": "PROPOSED",
+    "weeks_per_year": 52,
+    "seasonal_period": 52,
+    "horizon": 1,
+    "origin_step": 1,
+    "evaluation_mode": "fixed_fit_one_step_rolling_inputs",
+    "train_range": {
+      "start": 0,
+      "end": 259,
+      "length": 260
+    },
+    "calibration_range": {
+      "start": 260,
+      "end": 311,
+      "length": 52
+    },
+    "test_range": {
+      "start": 312,
+      "end": 363,
+      "length": 52
+    },
+    "dev_origin_count": 26,
+    "calibration_origin_count": 52,
+    "test_origin_count": 52,
+    "disjointness_verified": true
+  },
+  "eligible_series_count": 168,
+  "excluded_series_count": 0,
+  "excluded_series": [],
+  "common_origin_alignment": {
+    "test_total_origin_rows": 34944,
+    "test_common_origin_rows": 34944,
+    "test_excluded_origin_rows": 0,
+    "test_unique_common_origins": 8736,
+    "calibration_total_origin_rows": 34944,
+    "calibration_common_origin_rows": 34944,
+    "calibration_excluded_origin_rows": 0,
+    "calibration_unique_common_origins": 8736
+  }
+}
