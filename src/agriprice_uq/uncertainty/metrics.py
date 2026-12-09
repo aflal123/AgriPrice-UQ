@@ -141,7 +141,12 @@ def summarize_interval_slice(
     abs_err = compute_absolute_coverage_error(cov, nominal)
     widths = hi - lo
     scores = compute_interval_scores(act, lo, hi, alpha=alpha)
-    neg_count = int(np.sum(lo < 0.0))
+    raw_lo = (
+        df["lower_raw"].to_numpy(dtype=np.float64)
+        if "lower_raw" in df.columns
+        else lo
+    )
+    neg_count = int(np.sum(raw_lo < 0.0))
     n_forecasts = int(len(df))
     n_series = int(df[["vegetable_type", "retail_market"]].drop_duplicates().shape[0])
 

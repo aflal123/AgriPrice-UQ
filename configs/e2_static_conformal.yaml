@@ -2,16 +2,27 @@ experiment_id: static_split_conformal
 nominal_coverage: 0.90
 alpha: 0.10
 
-# Primary protocol requires exactly 52 unique valid calibration weeks (rank k = 48).
-# Configurable for future reduced-history experiments (e.g. 26 weeks -> rank k = 25).
-expected_calibration_samples: 52
+# Calibration-history controls: separate full available source calibration span
+# from requested experiment calibration budget without mutating source artifacts.
+# Full primary budget: 52 weeks (260..311 -> rank k = 48).
+# Reduced scarcity budget: 26 latest weeks (286..311 -> rank k = 25).
+calibration_budget: 52
+calibration_selection_mode: latest_chronological
 
-# Predeclared primary base model for diagnostic conformal analysis (decision OPEN).
-# evaluate_all_models: true generates independent per-series conformal intervals
-# for all 4 saved forecasting models without test-based selection.
+# Directed primary conformal base forecaster (OPEN formal approval).
+# evaluate_all_models: true generates independent per-series intervals for all
+# saved forecasting models without test-based selection.
 primary_base_model: pooled_lgbm
 evaluate_all_models: true
 
-# Negative lower bound treatment remains OPEN: preserve unmodified symmetric bounds
-# and count negative lower bounds explicitly without clipping.
+# Raw symmetric vs zero-constrained interval comparison control (OPEN):
+# Allowed values: preserve_and_count (raw symmetric) or zero_clipped (max(0, lower)).
 negative_bound_policy: preserve_and_count
+
+# Future per-series Adaptive Conformal Inference controls (disabled in static run;
+# gamma selection restricted strictly to pre-test development rolling validation).
+aci_controls:
+  enabled: false
+  scope: per_series
+  candidate_gammas: [0.005, 0.01, 0.02, 0.05]
+  dev_only_gamma_selection: true

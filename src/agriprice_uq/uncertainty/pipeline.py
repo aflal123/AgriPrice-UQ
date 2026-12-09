@@ -27,7 +27,13 @@ from agriprice_uq.uncertainty.static_conformal import (
     UncertaintyError,
     calibrate_static_conformal,
 )
-from agriprice_uq.validation_utils import parse_strict_bool
+from agriprice_uq.validation_utils import (
+    VALID_CALIBRATION_SELECTION_MODES,
+    parse_strict_bool,
+    resolve_calibration_window,
+    resolve_protocol_gate,
+    verify_file_provenance_sha256,
+)
 
 
 STATIC_CONFORMAL_VERSION = "1.0.0-static-conformal"
@@ -53,12 +59,20 @@ def load_static_conformal_config(config_path: Path | str | None = None) -> dict[
     if alpha <= 0.0 or alpha >= 1.0:
         raise UncertaintyError(f"alpha must lie in (0, 1), got {alpha!r}.")
     cfg["alpha"] = alpha
-    exp_cal = cfg.get("expected_calibration_samples", 52)
-    if isinstance(exp_cal, bool) or not isinstance(exp_cal, int) or exp_cal < 1:
+    budget_val = cfg.get("calibration_budget", cfg.get("expected_calibration_samples", 52))
+    if isinstance(budget_val, bool) or not isinstance(budget_val, int) or budget_val < 1:
         raise UncertaintyError(
-            f"expected_calibration_samples must be an integer >= 1, got {exp_cal!r}."
+            f"calibration_budget must be an integer >= 1, got {budget_val!r}."
         )
-    cfg["expected_calibration_samples"] = int(exp_cal)
+    sel_mode = str(cfg.get("calibration_selection_mode", "latest_chronological"))
+    if sel_mode not in VALID_CALIBRATION_SELECTION_MODES:
+        raise UncertaintyError(
+            f"Unsupported calibration_selection_mode={sel_mode!r}; "
+            f"expected one of {list(VALID_CALIBRATION_SELECTION_MODES)}."
+        )
+    cfg["calibration_budget"] = int(budget_val)
+    cfg["expected_calibration_samples"] = int(budget_val)
+    cfg["calibration_selection_mode"] = sel_mode
     cfg["primary_base_model"] = str(cfg.get("primary_base_model", "pooled_lgbm"))
     cfg["negative_bound_policy"] = str(cfg.get("negative_bound_policy", "preserve_and_count"))
     try:
@@ -70,6 +84,9 @@ def load_static_conformal_config(config_path: Path | str | None = None) -> dict[
             cfg["split_approved"] = parse_strict_bool(
                 cfg["split_approved"], "split_approved"
             )
+        aci_cfg = cfg.get("aci_controls")
+        if isinstance(aci_cfg, dict) and "enabled" in aci_cfg:
+            aci_cfg["enabled"] = parse_strict_bool(aci_cfg["enabled"], "aci_controls.enabled")
     except ValueError as exc:
         raise UncertaintyError(str(exc)) from exc
     return cfg
@@ -299,7 +316,8 @@ def run_static_conformal_pipeline(
         meta_path = candidate if candidate.is_file() else None
 
     source_meta: dict[str, Any] = {}
-    if meta_path is not None and meta_path.is_file():
+    meta_present = bool(meta_path is not None and meta_path.is_file())
+    if meta_present and meta_path is not None:
         source_meta = json.loads(meta_path.read_text(encoding="utf-8"))
 
     split_manifest = source_meta.get("split_manifest", {})
@@ -307,41 +325,17 @@ def run_static_conformal_pipeline(
         raise UncertaintyError("source_meta['split_manifest'] must be a mapping.")
 
     try:
-        if "split_approved" in split_manifest:
-            split_approved = parse_strict_bool(
-                split_manifest["split_approved"], "source_meta.split_manifest.split_approved"
-            )
-        else:
-            split_approved = parse_strict_bool(
-                cfg.get("split_approved", False), "split_approved"
-            )
+        split_approved, protocol_label, gate_warnings = resolve_protocol_gate(
+            source_meta,
+            cfg_split_approved=cfg.get("split_approved") if "split_approved" in cfg else None,
+            allow_proposed_split=allow_proposed_split,
+            source_metadata_present=meta_present,
+        )
         evaluate_all = parse_strict_bool(
             cfg.get("evaluate_all_models", True), "evaluate_all_models"
         )
     except ValueError as exc:
         raise UncertaintyError(str(exc)) from exc
-
-    if not split_approved and not allow_proposed_split:
-        raise UncertaintyError(
-            "Chronological split gate blocked conformal execution: split_approved=false in source metadata. "
-            "Pass allow_proposed_split=True (--allow-proposed-split) explicitly for diagnostic evaluation."
-        )
-
-    protocol_label = (
-        "APPROVED PROTOCOL — OFFICIAL RESULTS"
-        if split_approved
-        else "PROPOSED PROTOCOL — DIAGNOSTIC RESEARCH RESULTS"
-    )
-    src_protocol = source_meta.get("protocol_label")
-    if src_protocol is not None:
-        if not split_approved and "APPROVED" in str(src_protocol).upper() and "UNAPPROVED" not in str(src_protocol).upper():
-            raise UncertaintyError(
-                f"Provenance mismatch: source protocol_label={src_protocol!r} claims approved while split_approved=false."
-            )
-        if split_approved and "PROPOSED" in str(src_protocol).upper():
-            raise UncertaintyError(
-                f"Provenance mismatch: source protocol_label={src_protocol!r} claims proposed while split_approved=true."
-            )
 
     src_dataset = source_meta.get("dataset", {})
     if isinstance(src_dataset, dict) and src_dataset:
@@ -362,8 +356,9 @@ def run_static_conformal_pipeline(
             raise UncertaintyError("Source metadata reports mismatched dataset SHA-256 digests.")
 
     alpha = float(cfg.get("alpha", 0.10))
-    exp_cal = int(cfg.get("expected_calibration_samples", 52))
-    cal_range: tuple[int, int] | None = None
+    cal_budget = int(cfg.get("calibration_budget", cfg.get("expected_calibration_samples", 52)))
+    cal_mode = str(cfg.get("calibration_selection_mode", "latest_chronological"))
+    avail_cal_range: tuple[int, int] | None = None
     test_range: tuple[int, int] | None = None
     if isinstance(split_manifest, dict):
         if "horizon" in split_manifest and int(split_manifest["horizon"]) != 1:
@@ -372,15 +367,28 @@ def run_static_conformal_pipeline(
             )
         cal_dict = split_manifest.get("calibration_range")
         if isinstance(cal_dict, dict) and {"start", "end"}.issubset(cal_dict):
-            cal_range = (int(cal_dict["start"]), int(cal_dict["end"]))
-            cal_len = cal_range[1] - cal_range[0] + 1
-            if cal_len != exp_cal:
-                raise UncertaintyError(
-                    f"Config expected_calibration_samples={exp_cal} disagrees with source calibration_range length={cal_len}."
-                )
+            avail_cal_range = (int(cal_dict["start"]), int(cal_dict["end"]))
         tst_dict = split_manifest.get("test_range")
         if isinstance(tst_dict, dict) and {"start", "end"}.issubset(tst_dict):
             test_range = (int(tst_dict["start"]), int(tst_dict["end"]))
+
+    try:
+        cal_history_manifest = resolve_calibration_window(
+            avail_cal_range,
+            calibration_budget=cal_budget,
+            selection_mode=cal_mode,
+        )
+    except ValueError as exc:
+        raise UncertaintyError(str(exc)) from exc
+
+    expected_preds_sha = (source_meta.get("output_files_sha256") or {}).get("forecast_predictions_csv")
+    try:
+        preds_sha, sha_warnings = verify_file_provenance_sha256(
+            pred_path, expected_preds_sha, label="forecast_predictions_csv"
+        )
+    except ValueError as exc:
+        raise UncertaintyError(str(exc)) from exc
+    provenance_warnings = gate_warnings + sha_warnings
 
     primary_model = str(cfg.get("primary_base_model", "pooled_lgbm"))
     neg_policy = str(cfg.get("negative_bound_policy", "preserve_and_count"))
@@ -397,7 +405,6 @@ def run_static_conformal_pipeline(
         )
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    preds_sha = compute_file_sha256(pred_path)
     meta_sha = compute_file_sha256(meta_path) if meta_path is not None and meta_path.is_file() else None
     predictions_df = pd.read_csv(pred_path, float_precision="round_trip")
     if "target" in predictions_df.columns:
@@ -411,9 +418,10 @@ def run_static_conformal_pipeline(
         predictions_df,
         models=requested_models,
         alpha=alpha,
-        expected_calibration_samples=exp_cal,
-        expected_calibration_range=cal_range,
+        expected_calibration_samples=cal_budget,
+        available_calibration_range=avail_cal_range,
         expected_test_range=test_range,
+        calibration_selection_mode=cal_mode,
         negative_bound_policy=neg_policy,
     )
     overall_df, series_df = evaluate_uncertainty_intervals(intervals_df, alpha=alpha)
@@ -437,7 +445,9 @@ def run_static_conformal_pipeline(
             "source_dataset_sha256": source_meta.get("dataset", {}).get("sha256_before"),
             "alpha": alpha,
             "nominal_coverage": 1.0 - alpha,
-            "expected_calibration_samples": exp_cal,
+            "expected_calibration_samples": cal_budget,
+            "calibration_history_manifest": cal_history_manifest,
+            "provenance_warnings": provenance_warnings,
             "primary_base_model": primary_model,
             "base_model_decision_status": "OPEN",
             "negative_bound_policy": neg_policy,
@@ -469,6 +479,14 @@ def run_static_conformal_pipeline(
     intervals_df.to_csv(int_out, index=False)
     overall_df.to_csv(ov_out, index=False)
     series_df.to_csv(ser_out, index=False)
+    run_meta["output_files_sha256"] = {
+        "calibration_residuals_csv": compute_file_sha256(cal_res_out),
+        "calibration_quantiles_csv": compute_file_sha256(cal_q_out),
+        "prediction_intervals_csv": compute_file_sha256(int_out),
+        "uncertainty_metrics_csv": compute_file_sha256(ov_out),
+        "series_uncertainty_metrics_csv": compute_file_sha256(ser_out),
+    }
+    meta_out.write_text(json.dumps(run_meta, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     md_out.write_text(
         _render_summary_md(
             run_meta=run_meta,

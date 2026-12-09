@@ -297,7 +297,7 @@ def test_provenance_mismatches_and_strict_config_bools_rejected(tmp_path: Path) 
             allow_proposed_split=True,
         )
 
-    # Incompatible expected_calibration_samples vs source split_manifest length
+    # Invalid budget > available calibration_range length (53 > 52) rejected cleanly
     valid_meta = tmp_path / "valid_meta.json"
     valid_meta.write_text(
         json.dumps(
@@ -313,12 +313,62 @@ def test_provenance_mismatches_and_strict_config_bools_rejected(tmp_path: Path) 
         ),
         encoding="utf-8",
     )
-    with pytest.raises(UncertaintyError, match="disagrees with source calibration_range"):
+    with pytest.raises(UncertaintyError, match="exceeds available source calibration"):
         run_static_conformal_pipeline(
             predictions_csv=preds_csv,
-            config={"alpha": 0.10, "expected_calibration_samples": 26},
+            config={"alpha": 0.10, "calibration_budget": 53},
             source_metadata_json=valid_meta,
             output_dir=tmp_path / "bad_out2",
+            allow_proposed_split=True,
+        )
+
+    # Zero, negative, tiny (k > n), and random selection mode rejected cleanly
+    for bad_cfg, pat in (
+        ({"alpha": 0.10, "calibration_budget": 0}, "integer >= 1"),
+        ({"alpha": 0.10, "calibration_budget": 5}, "exceeds n=5"),
+        ({"alpha": 0.10, "calibration_budget": 26, "calibration_selection_mode": "random"}, "latest_chronological"),
+    ):
+        with pytest.raises(UncertaintyError, match=pat):
+            run_static_conformal_pipeline(
+                predictions_csv=preds_csv,
+                config=bad_cfg,
+                source_metadata_json=valid_meta,
+                output_dir=tmp_path / f"bad_mode_{bad_cfg.get('calibration_budget')}_{bad_cfg.get('calibration_selection_mode', 'chron')}",
+                allow_proposed_split=True,
+            )
+
+    # Recorded output_files_sha256 mismatch rejected cleanly
+    bad_sha_meta = tmp_path / "bad_sha_meta.json"
+    bad_sha_meta.write_text(
+        json.dumps(
+            {
+                "run_id": "ok_run",
+                "protocol_label": "PROPOSED PROTOCOL — DIAGNOSTIC RESEARCH RESULTS",
+                "split_manifest": {
+                    "split_approved": False,
+                    "calibration_range": {"start": 100, "end": 151, "length": 52},
+                    "test_range": {"start": 152, "end": 161, "length": 10},
+                },
+                "output_files_sha256": {"forecast_predictions_csv": "0" * 64},
+            }
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(UncertaintyError, match="Provenance SHA-256 mismatch"):
+        run_static_conformal_pipeline(
+            predictions_csv=preds_csv,
+            source_metadata_json=bad_sha_meta,
+            output_dir=tmp_path / "bad_sha_out",
+            allow_proposed_split=True,
+        )
+
+    # Missing source metadata cannot authorize an official approved run
+    with pytest.raises(UncertaintyError, match="cannot authorize an official approved run"):
+        run_static_conformal_pipeline(
+            predictions_csv=preds_csv,
+            config={"alpha": 0.10, "split_approved": True},
+            source_metadata_json=tmp_path / "nonexistent_meta.json",
+            output_dir=tmp_path / "missing_meta_approved",
             allow_proposed_split=True,
         )
 
@@ -331,6 +381,166 @@ def test_provenance_mismatches_and_strict_config_bools_rejected(tmp_path: Path) 
             output_dir=tmp_path / "bad_out3",
             allow_proposed_split=True,
         )
+
+
+def test_controlled_available_vs_selected_calibration_52_vs_26_and_zero_clip(tmp_path: Path) -> None:
+    from agriprice_uq.data.preprocessing import compute_file_sha256
+
+    # Source 52-week run on proposed indices [260..311] and test [312..363]
+    rows = []
+    for model_name, mult in (("pooled_lgbm", 1.0), ("naive", 1.2)):
+        for veg, mkt, off in (("CARROT", "Colombo", 3.0), ("BEANS", "Kandy", 8.0)):
+            for seq in range(260, 312):
+                pred = 120.0 + (seq - 260) * 0.25
+                # Make latest 26 weeks (286..311) distinct in residual magnitude from earlier 26 (260..285)
+                res = (off * mult * 0.5) if seq < 286 else (off * mult * 3.0)
+                act = pred + (res if seq % 2 == 0 else -res)
+                rows.append(
+                    {
+                        "target": "retail_price",
+                        "evaluation_split": "calibration",
+                        "vegetable_type": veg,
+                        "retail_market": mkt,
+                        "model": model_name,
+                        "origin_seq_idx": seq - 1,
+                        "target_seq_idx": seq,
+                        "origin_year_week": f"2018-W{(seq - 260) + 1:02d}",
+                        "target_year_week": f"2018-W{(seq - 260) + 1:02d}",
+                        "actual": act,
+                        "predicted": pred,
+                        "status": "success",
+                        "included_in_common_eval": True,
+                    }
+                )
+            for seq in range(312, 364):
+                pred = 25.0 + (seq - 312) * 0.5
+                act = pred + ((seq % 5) - 2) * off
+                rows.append(
+                    {
+                        "target": "retail_price",
+                        "evaluation_split": "test",
+                        "vegetable_type": veg,
+                        "retail_market": mkt,
+                        "model": model_name,
+                        "origin_seq_idx": seq - 1,
+                        "target_seq_idx": seq,
+                        "origin_year_week": f"2019-W{(seq - 312) + 1:02d}",
+                        "target_year_week": f"2019-W{(seq - 312) + 1:02d}",
+                        "actual": act,
+                        "predicted": pred,
+                        "status": "success",
+                        "included_in_common_eval": True,
+                    }
+                )
+    src_df = pd.DataFrame(rows)
+    src_csv = tmp_path / "source_preds.csv"
+    src_df.to_csv(src_csv, index=False)
+    src_csv_sha_before = compute_file_sha256(src_csv)
+
+    src_meta = tmp_path / "source_meta.json"
+    meta_payload = {
+        "run_id": "e1_source_52",
+        "protocol_label": "PROPOSED PROTOCOL — DIAGNOSTIC RESEARCH RESULTS",
+        "split_manifest": {
+            "split_approved": False,
+            "horizon": 1,
+            "calibration_range": {"start": 260, "end": 311, "length": 52},
+            "test_range": {"start": 312, "end": 363, "length": 52},
+        },
+        "output_files_sha256": {"forecast_predictions_csv": src_csv_sha_before},
+    }
+    src_meta.write_text(json.dumps(meta_payload), encoding="utf-8")
+    src_meta_sha_before = compute_file_sha256(src_meta)
+
+    # Run 52-week full calibration & 26-week latest chronological calibration on SAME source CSV
+    _, paths_52 = run_static_conformal_pipeline(
+        predictions_csv=src_csv,
+        config={"alpha": 0.10, "calibration_budget": 52, "calibration_selection_mode": "latest_chronological"},
+        source_metadata_json=src_meta,
+        output_dir=tmp_path / "run_52",
+        dpi=80,
+        allow_proposed_split=True,
+    )
+    _, paths_26 = run_static_conformal_pipeline(
+        predictions_csv=src_csv,
+        config={"alpha": 0.10, "calibration_budget": 26, "calibration_selection_mode": "latest_chronological"},
+        source_metadata_json=src_meta,
+        output_dir=tmp_path / "run_26",
+        dpi=80,
+        allow_proposed_split=True,
+    )
+
+    # Original 52-week source files MUST remain completely unmodified
+    assert compute_file_sha256(src_csv) == src_csv_sha_before
+    assert compute_file_sha256(src_meta) == src_meta_sha_before
+
+    meta_52 = json.loads(paths_52["run_metadata_json"].read_text(encoding="utf-8"))
+    meta_26 = json.loads(paths_26["run_metadata_json"].read_text(encoding="utf-8"))
+    assert meta_52["calibration_history_manifest"]["available_calibration_range"] == [260, 311]
+    assert meta_52["calibration_history_manifest"]["selected_calibration_range"] == [260, 311]
+    assert meta_26["calibration_history_manifest"]["available_calibration_range"] == [260, 311]
+    assert meta_26["calibration_history_manifest"]["available_calibration_samples"] == 52
+    assert meta_26["calibration_history_manifest"]["requested_calibration_budget"] == 26
+    assert meta_26["calibration_history_manifest"]["selected_calibration_range"] == [286, 311]
+
+    cal_res_26 = pd.read_csv(paths_26["calibration_residuals_csv"], float_precision="round_trip")
+    assert int(cal_res_26["target_seq_idx"].min()) == 286
+    assert int(cal_res_26["target_seq_idx"].max()) == 311
+
+    q_52 = pd.read_csv(paths_52["calibration_quantiles_csv"], float_precision="round_trip")
+    q_26 = pd.read_csv(paths_26["calibration_quantiles_csv"], float_precision="round_trip")
+    assert set(q_52["conformal_rank_k"]) == {48}
+    assert set(q_26["conformal_rank_k"]) == {25}
+
+    # Identical test forecasts, origins, and actuals preserved across budgets
+    int_52 = pd.read_csv(paths_52["prediction_intervals_csv"], float_precision="round_trip")
+    int_26 = pd.read_csv(paths_26["prediction_intervals_csv"], float_precision="round_trip")
+    key_eval_cols = ["model", "vegetable_type", "retail_market", "origin_seq_idx", "target_seq_idx", "actual", "predicted"]
+    pd.testing.assert_frame_equal(int_52[key_eval_cols], int_26[key_eval_cols])
+
+    # Zero leakage for 26-week selection: perturbing 2019 test actuals leaves 26-week quantiles unchanged
+    pert_df = src_df.copy()
+    pert_df.loc[pert_df["evaluation_split"] == "test", "actual"] = 99999.0
+    _, q_26_pert, _, _ = calibrate_static_conformal(
+        pert_df,
+        alpha=0.10,
+        expected_calibration_samples=26,
+        available_calibration_range=(260, 311),
+    )
+    pd.testing.assert_frame_equal(q_26[["model", "vegetable_type", "retail_market", "quantile_q"]], q_26_pert[["model", "vegetable_type", "retail_market", "quantile_q"]])
+
+    # Missing week inside selected [286..311] excludes series cleanly (NEVER backfills from week 285!)
+    missing_in_26 = src_df.loc[
+        ~(
+            (src_df["evaluation_split"] == "calibration")
+            & (src_df["vegetable_type"] == "BEANS")
+            & (src_df["model"] == "naive")
+            & (src_df["target_seq_idx"] == 300)
+        )
+    ].copy()
+    _, q_m26, _, excl_m26 = calibrate_static_conformal(
+        missing_in_26,
+        alpha=0.10,
+        expected_calibration_samples=26,
+        available_calibration_range=(260, 311),
+    )
+    assert len(excl_m26) == 1
+    assert excl_m26[0]["missing_calibration_weeks"] == [300]
+    assert len(q_m26) == 3
+
+    # Negative bound policy zero_clipped clips lower >= 0 while preserving negative_lower_bound counts
+    _, paths_clip = run_static_conformal_pipeline(
+        predictions_csv=src_csv,
+        config={"alpha": 0.10, "calibration_budget": 26, "negative_bound_policy": "zero_clipped"},
+        source_metadata_json=src_meta,
+        output_dir=tmp_path / "run_26_clipped",
+        dpi=80,
+        allow_proposed_split=True,
+    )
+    int_clip = pd.read_csv(paths_clip["prediction_intervals_csv"], float_precision="round_trip")
+    assert float(int_clip["lower"].min()) >= 0.0
+    assert int(int_clip["negative_lower_bound"].sum()) > 0
+    assert bool((int_clip["lower_raw"] < 0.0).any())
 
 
 def test_static_conformal_pipeline_outputs_gate_and_cli(tmp_path: Path) -> None:

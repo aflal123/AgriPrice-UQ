@@ -1,11 +1,18 @@
-"""Shared strict boolean and provenance validation helpers."""
+"""Shared strict boolean, provenance, and calibration-window validation helpers."""
 
 from __future__ import annotations
 
+import hashlib
+from pathlib import Path
 from typing import Any
 
 import numpy as np
 import pandas as pd
+
+
+VALID_CALIBRATION_SELECTION_MODES: tuple[str, ...] = ("latest_chronological",)
+PROTOCOL_APPROVED_LABEL = "APPROVED PROTOCOL — OFFICIAL RESULTS"
+PROTOCOL_PROPOSED_LABEL = "PROPOSED PROTOCOL — DIAGNOSTIC RESEARCH RESULTS"
 
 
 def parse_strict_bool(value: Any, field_name: str) -> bool:
@@ -48,3 +55,165 @@ def parse_strict_bool_series(series: pd.Series, column_name: str) -> np.ndarray:
                 f"({type(val).__name__}) at position {idx}; expected strict booleans."
             )
     return out
+
+
+def compute_sha256(file_path: Path | str) -> str:
+    """Compute hex SHA-256 digest of a file cleanly."""
+    path = Path(file_path)
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(65536), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def verify_file_provenance_sha256(
+    file_path: Path | str,
+    expected_sha256: str | None,
+    *,
+    label: str,
+) -> tuple[str, list[str]]:
+    """Verify a file's SHA-256 against recorded provenance when available."""
+    actual_sha = compute_sha256(file_path)
+    if expected_sha256 is not None:
+        if str(expected_sha256) != actual_sha:
+            raise ValueError(
+                f"Provenance SHA-256 mismatch for {label}: "
+                f"expected {expected_sha256}, actual {actual_sha}."
+            )
+        return actual_sha, []
+    return actual_sha, [
+        f"Legacy provenance notice: source metadata lacked recorded {label} SHA-256; "
+        "restricted to diagnostic evaluation."
+    ]
+
+
+def resolve_protocol_gate(
+    source_meta: dict[str, Any] | None,
+    *,
+    cfg_split_approved: bool | None = None,
+    allow_proposed_split: bool = False,
+    source_metadata_present: bool = False,
+) -> tuple[bool, str, list[str]]:
+    """Validate protocol approval status and ensure missing metadata stays diagnostic-only."""
+    warnings_out: list[str] = []
+    if cfg_split_approved is not None:
+        cfg_flag = parse_strict_bool(cfg_split_approved, "split_approved")
+    else:
+        cfg_flag = None
+
+    has_valid_meta = bool(
+        source_metadata_present
+        and isinstance(source_meta, dict)
+        and str(source_meta.get("run_id", "")).strip()
+    )
+
+    if not has_valid_meta:
+        if cfg_flag is True:
+            raise ValueError(
+                "Missing or invalid source metadata cannot authorize an official approved run (split_approved=true)."
+            )
+        warnings_out.append(
+            "Source run metadata is missing or incomplete; execution restricted to diagnostic protocol."
+        )
+        if not allow_proposed_split:
+            raise ValueError(
+                "Chronological split gate blocked execution: source metadata missing/unapproved. "
+                "Pass allow_proposed_split=True (--allow-proposed-split) explicitly for diagnostic runs."
+            )
+        return False, PROTOCOL_PROPOSED_LABEL, warnings_out
+
+    assert source_meta is not None
+    split_manifest = source_meta.get("split_manifest")
+    if isinstance(split_manifest, dict) and "split_approved" in split_manifest:
+        split_approved = parse_strict_bool(
+            split_manifest["split_approved"], "source_meta.split_manifest.split_approved"
+        )
+    elif "split_approved" in source_meta:
+        split_approved = parse_strict_bool(
+            source_meta["split_approved"], "source_meta.split_approved"
+        )
+    else:
+        raise ValueError(
+            "Source metadata missing explicit boolean split_approved status."
+        )
+
+    if cfg_flag is True and not split_approved:
+        raise ValueError(
+            "Provenance mismatch: config split_approved=true conflicts with source metadata split_approved=false."
+        )
+
+    src_protocol = source_meta.get("protocol_label")
+    if src_protocol is not None:
+        upper_p = str(src_protocol).upper()
+        if not split_approved and "APPROVED" in upper_p and "UNAPPROVED" not in upper_p:
+            raise ValueError(
+                f"Provenance mismatch: source protocol_label={src_protocol!r} claims approved while split_approved=false."
+            )
+        if split_approved and "PROPOSED" in upper_p:
+            raise ValueError(
+                f"Provenance mismatch: source protocol_label={src_protocol!r} claims proposed while split_approved=true."
+            )
+
+    if not split_approved and not allow_proposed_split:
+        raise ValueError(
+            "Chronological split gate blocked execution: split_approved=false in source metadata. "
+            "Pass allow_proposed_split=True (--allow-proposed-split) explicitly for diagnostic evaluation."
+        )
+
+    label = PROTOCOL_APPROVED_LABEL if split_approved else PROTOCOL_PROPOSED_LABEL
+    return split_approved, label, warnings_out
+
+
+def resolve_calibration_window(
+    available_range: tuple[int, int] | None,
+    *,
+    calibration_budget: int,
+    selection_mode: str = "latest_chronological",
+) -> dict[str, Any]:
+    """Select an explicit chronological calibration window without mutating source history."""
+    if selection_mode not in VALID_CALIBRATION_SELECTION_MODES:
+        raise ValueError(
+            f"Unsupported calibration_selection_mode={selection_mode!r}; "
+            f"must be one of {list(VALID_CALIBRATION_SELECTION_MODES)}."
+        )
+    if (
+        isinstance(calibration_budget, bool)
+        or not isinstance(calibration_budget, (int, np.integer))
+        or int(calibration_budget) < 1
+    ):
+        raise ValueError(
+            f"calibration_budget must be an integer >= 1, got {calibration_budget!r}."
+        )
+    budget = int(calibration_budget)
+
+    if available_range is None:
+        return {
+            "available_calibration_range": None,
+            "available_calibration_samples": None,
+            "requested_calibration_budget": budget,
+            "selected_calibration_range": None,
+            "calibration_selection_mode": selection_mode,
+        }
+
+    avail_start, avail_end = int(available_range[0]), int(available_range[1])
+    if avail_end < avail_start:
+        raise ValueError(
+            f"Invalid available calibration range [{avail_start}, {avail_end}]."
+        )
+    avail_samples = avail_end - avail_start + 1
+    if budget > avail_samples:
+        raise ValueError(
+            f"Requested calibration_budget={budget} exceeds available source calibration "
+            f"samples={avail_samples} in [{avail_start}, {avail_end}]."
+        )
+
+    sel_start = avail_end - budget + 1
+    sel_end = avail_end
+    return {
+        "available_calibration_range": [avail_start, avail_end],
+        "available_calibration_samples": avail_samples,
+        "requested_calibration_budget": budget,
+        "selected_calibration_range": [sel_start, sel_end],
+        "calibration_selection_mode": selection_mode,
+    }

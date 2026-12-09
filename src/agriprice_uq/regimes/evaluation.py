@@ -25,7 +25,11 @@ from agriprice_uq.data.preprocessing import compute_file_sha256
 from agriprice_uq.regimes.seasonal import RegimeError, classify_seasonal_regimes
 from agriprice_uq.regimes.volatility import compute_series_volatility_regimes
 from agriprice_uq.uncertainty.metrics import summarize_interval_slice
-from agriprice_uq.validation_utils import parse_strict_bool
+from agriprice_uq.validation_utils import (
+    parse_strict_bool,
+    resolve_protocol_gate,
+    verify_file_provenance_sha256,
+)
 
 
 REGIME_EVAL_VERSION = "1.0.0-regime-eval"
@@ -477,46 +481,23 @@ def run_regime_evaluation_pipeline(
         meta_path = cand if cand.is_file() else None
 
     source_meta: dict[str, Any] = {}
-    if meta_path is not None and meta_path.is_file():
+    meta_present = bool(meta_path is not None and meta_path.is_file())
+    if meta_present and meta_path is not None:
         source_meta = json.loads(meta_path.read_text(encoding="utf-8"))
 
     try:
-        if "split_approved" in source_meta:
-            split_approved = parse_strict_bool(
-                source_meta["split_approved"], "source_meta.split_approved"
-            )
-        else:
-            split_approved = parse_strict_bool(
-                cfg.get("split_approved", False), "split_approved"
-            )
+        split_approved, protocol_label, gate_warnings = resolve_protocol_gate(
+            source_meta,
+            cfg_split_approved=cfg.get("split_approved") if "split_approved" in cfg else None,
+            allow_proposed_split=allow_proposed_split,
+            source_metadata_present=meta_present,
+        )
         include_exploratory = parse_strict_bool(
             cfg.get("include_exploratory_intersections", True),
             "include_exploratory_intersections",
         )
     except ValueError as exc:
         raise RegimeError(str(exc)) from exc
-
-    if not split_approved and not allow_proposed_split:
-        raise RegimeError(
-            "Chronological split gate blocked regime evaluation: split_approved=false in source metadata. "
-            "Pass allow_proposed_split=True (--allow-proposed-split) explicitly for diagnostic runs."
-        )
-
-    protocol_label = (
-        "APPROVED PROTOCOL — OFFICIAL RESULTS"
-        if split_approved
-        else "PROPOSED PROTOCOL — DIAGNOSTIC RESEARCH RESULTS"
-    )
-    src_protocol = source_meta.get("protocol_label")
-    if src_protocol is not None:
-        if not split_approved and "APPROVED" in str(src_protocol).upper() and "UNAPPROVED" not in str(src_protocol).upper():
-            raise RegimeError(
-                f"Provenance mismatch: source protocol_label={src_protocol!r} claims approved while split_approved=false."
-            )
-        if split_approved and "PROPOSED" in str(src_protocol).upper():
-            raise RegimeError(
-                f"Provenance mismatch: source protocol_label={src_protocol!r} claims proposed while split_approved=true."
-            )
 
     cfg_alpha = float(cfg.get("alpha", 0.10))
     src_alpha = source_meta.get("alpha")
@@ -527,6 +508,15 @@ def run_regime_evaluation_pipeline(
     alpha = float(src_alpha) if src_alpha is not None else cfg_alpha
     primary_model = str(cfg.get("primary_base_model", "pooled_lgbm"))
 
+    expected_int_sha = (source_meta.get("output_files_sha256") or {}).get("prediction_intervals_csv")
+    try:
+        int_sha, sha_warnings = verify_file_provenance_sha256(
+            int_path, expected_int_sha, label="prediction_intervals_csv"
+        )
+    except ValueError as exc:
+        raise RegimeError(str(exc)) from exc
+    provenance_warnings = gate_warnings + sha_warnings
+
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     run_id = f"rg_{stamp}_{uuid.uuid4().hex[:6]}"
     out_dir = Path(output_dir) if output_dir is not None else DEFAULT_OUTPUT_ROOT / "runs" / run_id
@@ -536,7 +526,6 @@ def run_regime_evaluation_pipeline(
         )
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    int_sha = compute_file_sha256(int_path)
     dataset_sha_before = compute_file_sha256(dataset_path)
     src_ds_sha = source_meta.get("source_dataset_sha256")
     if src_ds_sha is not None and str(src_ds_sha) != str(dataset_sha_before):
@@ -635,6 +624,9 @@ def run_regime_evaluation_pipeline(
             "allow_proposed_split_override": bool(allow_proposed_split),
             "source_conformal_run_id": source_meta.get("run_id"),
             "source_forecast_run_id": source_meta.get("source_forecast_run_id"),
+            "source_git_commit": source_meta.get("git_commit"),
+            "calibration_history_manifest": source_meta.get("calibration_history_manifest"),
+            "provenance_warnings": provenance_warnings,
             "source_intervals_csv": str(int_path),
             "source_intervals_sha256": int_sha,
             "source_metadata_json": str(meta_path) if meta_path is not None else None,
@@ -679,6 +671,12 @@ def run_regime_evaluation_pipeline(
     regime_labels_df.to_csv(labels_out, index=False)
     thresholds_df.to_csv(thresh_out, index=False)
     eval_df.to_csv(eval_out, index=False)
+    run_meta["output_files_sha256"] = {
+        "regime_labels_csv": compute_file_sha256(labels_out),
+        "regime_thresholds_csv": compute_file_sha256(thresh_out),
+        "regime_evaluation_csv": compute_file_sha256(eval_out),
+    }
+    meta_out.write_text(json.dumps(run_meta, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     md_out.write_text(
         _render_summary_md(
             run_meta=run_meta,

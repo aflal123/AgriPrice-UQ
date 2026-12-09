@@ -1284,6 +1284,14 @@ def run_e1_baseline_pipeline(
     eval_df.to_csv(eval_out_path, index=False)
     series_df.to_csv(series_out_path, index=False)
     predictions_df.to_csv(preds_out_path, index=False)
+    run_meta["output_files_sha256"] = {
+        "model_evaluation_csv": compute_file_sha256(eval_out_path),
+        "series_level_metrics_csv": compute_file_sha256(series_out_path),
+        "forecast_predictions_csv": compute_file_sha256(preds_out_path),
+    }
+    with meta_out_path.open("w", encoding="utf-8") as handle:
+        json.dump(run_meta, handle, indent=2, allow_nan=False)
+        handle.write("\n")
     summary_md_path.write_text(
         _render_forecasting_summary_md(
             cfg=cfg,

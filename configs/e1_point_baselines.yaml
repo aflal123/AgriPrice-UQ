@@ -63,6 +63,8 @@ models:
   pooled_lgbm:
     enabled: true
     # Decision O04 / OM-5 (OPEN): whether vegetable_type and retail_market IDs are included.
+    # Planned development-only comparison (inside training window 0..259 only; never tuned on 2019):
+    # false (entity-agnostic) vs true (categorical vegetable_type & retail_market codes).
     include_entity_features: false
     lags: [1, 2, 4, 13, 52]
     rolling_windows: [4, 13]

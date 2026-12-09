@@ -347,3 +347,62 @@ def test_regime_provenance_checks_and_isolated_cli_import(tmp_path: Path) -> Non
     )
     assert proc_help.returncode == 0
     assert "Evaluate calibrated prediction intervals" in proc_help.stdout
+
+    # Output intervals SHA-256 mismatch rejected
+    bad_int_sha_meta = tmp_path / "bad_int_sha.json"
+    bad_int_sha_meta.write_text(
+        json.dumps(
+            {
+                "run_id": "sc_bad_int_sha",
+                "split_approved": False,
+                "alpha": 0.10,
+                "output_files_sha256": {"prediction_intervals_csv": "f" * 64},
+            }
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(RegimeError, match="Provenance SHA-256 mismatch"):
+        run_regime_evaluation_pipeline(
+            intervals_csv=int_csv,
+            config={"train_start_seq_idx": 0, "train_end_seq_idx": 63, "alpha": 0.10},
+            panel_csv=panel_csv,
+            source_metadata_json=bad_int_sha_meta,
+            output_dir=tmp_path / "bad_int_sha_out",
+            allow_proposed_split=True,
+        )
+
+    # Identical regime labels & thresholds across 52-week vs 26-week conformal intervals
+    int_alt = int_df.copy()
+    int_alt["conformal_quantile"] = 22.0
+    int_alt["lower"] = int_alt["predicted"] - 22.0
+    int_alt["upper"] = int_alt["predicted"] + 22.0
+    int_alt["covered"] = (int_alt["lower"] <= int_alt["actual"]) & (int_alt["actual"] <= int_alt["upper"])
+    int_alt_csv = tmp_path / "int_alt.csv"
+    int_alt.to_csv(int_alt_csv, index=False)
+
+    _, p_reg_a = run_regime_evaluation_pipeline(
+        intervals_csv=int_csv,
+        config={"train_start_seq_idx": 0, "train_end_seq_idx": 63, "alpha": 0.10},
+        panel_csv=panel_csv,
+        source_metadata_json=ok_meta,
+        output_dir=tmp_path / "reg_budget_a",
+        dpi=80,
+        allow_proposed_split=True,
+    )
+    _, p_reg_b = run_regime_evaluation_pipeline(
+        intervals_csv=int_alt_csv,
+        config={"train_start_seq_idx": 0, "train_end_seq_idx": 63, "alpha": 0.10},
+        panel_csv=panel_csv,
+        source_metadata_json=ok_meta,
+        output_dir=tmp_path / "reg_budget_b",
+        dpi=80,
+        allow_proposed_split=True,
+    )
+    pd.testing.assert_frame_equal(
+        pd.read_csv(p_reg_a["regime_labels_csv"], float_precision="round_trip"),
+        pd.read_csv(p_reg_b["regime_labels_csv"], float_precision="round_trip"),
+    )
+    pd.testing.assert_frame_equal(
+        pd.read_csv(p_reg_a["regime_thresholds_csv"], float_precision="round_trip"),
+        pd.read_csv(p_reg_b["regime_thresholds_csv"], float_precision="round_trip"),
+    )

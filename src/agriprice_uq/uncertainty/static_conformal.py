@@ -9,7 +9,13 @@ from typing import Any, Sequence
 import numpy as np
 import pandas as pd
 
-from agriprice_uq.validation_utils import parse_strict_bool_series
+from agriprice_uq.validation_utils import (
+    parse_strict_bool_series,
+    resolve_calibration_window,
+)
+
+
+VALID_NEGATIVE_BOUND_POLICIES: tuple[str, ...] = ("preserve_and_count", "zero_clipped")
 
 
 class UncertaintyError(ValueError):
@@ -90,23 +96,25 @@ def calibrate_static_conformal(
     models: Sequence[str] | None = None,
     alpha: float = 0.10,
     expected_calibration_samples: int = 52,
+    available_calibration_range: tuple[int, int] | None = None,
     expected_calibration_range: tuple[int, int] | None = None,
     expected_test_range: tuple[int, int] | None = None,
+    calibration_selection_mode: str = "latest_chronological",
     negative_bound_policy: str = "preserve_and_count",
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, list[dict[str, Any]]]:
     """Fit series-specific static conformal quantiles and construct test prediction intervals.
 
     Calibration residuals ``|actual - predicted|`` are computed strictly from the
-    ``calibration`` split per ``(model, vegetable_type, retail_market)`` without pooling
-    across series or using test observations. Enforces an exact expected calibration
-    sample count (default ``52`` for primary protocol, reusable for ``26``) and rejects
-    duplicate keys, missing/failed gaps, or calibration-test overlap without silently
-    shrinking the calibration budget.
+    selected chronological ``calibration`` window per ``(model, vegetable_type, retail_market)``
+    without pooling across series or using test observations. Enforces an exact requested
+    calibration budget (e.g. ``52`` full or ``26`` latest chronological weeks) within the
+    available source calibration range without mutating upstream files or backfilling
+    missing/failed observations.
     """
-    if negative_bound_policy != "preserve_and_count":
+    if negative_bound_policy not in VALID_NEGATIVE_BOUND_POLICIES:
         raise UncertaintyError(
             f"Unsupported negative_bound_policy={negative_bound_policy!r}; "
-            "silent bound clipping is disallowed pending decision resolution."
+            f"must be one of {list(VALID_NEGATIVE_BOUND_POLICIES)}."
         )
     if (
         isinstance(expected_calibration_samples, bool)
@@ -119,7 +127,25 @@ def calibrate_static_conformal(
     exp_cal = int(expected_calibration_samples)
     compute_conformal_rank(exp_cal, alpha=alpha)
 
-    if expected_calibration_range is not None:
+    if available_calibration_range is not None:
+        try:
+            cal_win = resolve_calibration_window(
+                available_calibration_range,
+                calibration_budget=exp_cal,
+                selection_mode=calibration_selection_mode,
+            )
+        except ValueError as exc:
+            raise UncertaintyError(str(exc)) from exc
+        effective_cal_range: tuple[int, int] | None = tuple(cal_win["selected_calibration_range"])  # type: ignore[arg-type]
+    elif expected_calibration_range is not None:
+        try:
+            resolve_calibration_window(
+                None,
+                calibration_budget=exp_cal,
+                selection_mode=calibration_selection_mode,
+            )
+        except ValueError as exc:
+            raise UncertaintyError(str(exc)) from exc
         cal_start, cal_end = int(expected_calibration_range[0]), int(expected_calibration_range[1])
         cal_span = cal_end - cal_start + 1
         if cal_span != exp_cal:
@@ -127,13 +153,25 @@ def calibrate_static_conformal(
                 f"Calibration range [{cal_start}, {cal_end}] has length {cal_span}, "
                 f"incompatible with expected_calibration_samples={exp_cal}."
             )
+        effective_cal_range = (cal_start, cal_end)
+    else:
+        try:
+            resolve_calibration_window(
+                None,
+                calibration_budget=exp_cal,
+                selection_mode=calibration_selection_mode,
+            )
+        except ValueError as exc:
+            raise UncertaintyError(str(exc)) from exc
+        effective_cal_range = None
+
     if expected_test_range is not None:
         test_start, test_end = int(expected_test_range[0]), int(expected_test_range[1])
         if test_end < test_start:
             raise UncertaintyError(f"Invalid expected_test_range [{test_start}, {test_end}].")
-        if expected_calibration_range is not None and int(expected_calibration_range[1]) >= test_start:
+        if effective_cal_range is not None and int(effective_cal_range[1]) >= test_start:
             raise UncertaintyError(
-                f"Expected calibration range {expected_calibration_range} overlaps expected test range {expected_test_range}."
+                f"Selected calibration range {effective_cal_range} overlaps expected test range {expected_test_range}."
             )
 
     required = {
@@ -229,6 +267,23 @@ def calibrate_static_conformal(
     if work_test.empty:
         raise UncertaintyError("No test-split rows available in predictions.")
 
+    if effective_cal_range is None:
+        avail_span = (
+            int(work_cal["target_seq_idx"].min()),
+            int(work_cal["target_seq_idx"].max()),
+        )
+        try:
+            cal_win = resolve_calibration_window(
+                avail_span,
+                calibration_budget=exp_cal,
+                selection_mode=calibration_selection_mode,
+            )
+        except ValueError as exc:
+            raise UncertaintyError(str(exc)) from exc
+        effective_cal_range = tuple(cal_win["selected_calibration_range"])  # type: ignore[arg-type]
+
+    sel_cal_start, sel_cal_end = int(effective_cal_range[0]), int(effective_cal_range[1])
+
     if not elig_cal.empty and not elig_test.empty:
         cal_max_target = int(elig_cal["target_seq_idx"].max())
         test_min_target = int(elig_test["target_seq_idx"].min())
@@ -307,30 +362,42 @@ def calibrate_static_conformal(
             continue
 
         c_sorted = c_grp.sort_values("target_seq_idx", kind="mergesort").copy()
+        if available_calibration_range is not None or effective_cal_range is not None:
+            # Slice strictly to the selected chronological calibration window (no backfilling from earlier weeks)
+            c_in_window = c_sorted.loc[
+                (c_sorted["target_seq_idx"] >= sel_cal_start)
+                & (c_sorted["target_seq_idx"] <= sel_cal_end)
+            ].copy()
+            if (
+                available_calibration_range is None
+                and expected_calibration_range is None
+                and c_sorted["target_seq_idx"].max() <= sel_cal_end
+            ):
+                # When inferred directly from raw work_cal, enforce exact membership across [sel_cal_start..sel_cal_end]
+                pass
+            c_sorted = c_in_window
+
+        valid_cal_in_window = int(len(c_sorted))
         cal_targets = c_sorted["target_seq_idx"].astype(int).tolist()
-
-        if expected_calibration_range is not None:
-            cal_start, cal_end = int(expected_calibration_range[0]), int(expected_calibration_range[1])
-            expected_weeks = list(range(cal_start, cal_end + 1))
-            observed_set = set(cal_targets)
-            missing_weeks = [w for w in expected_weeks if w not in observed_set]
-            unexpected_weeks = [w for w in cal_targets if w < cal_start or w > cal_end]
-            if unexpected_weeks:
-                _record_exclusion(
-                    f"calibration_targets_outside_expected_range [{cal_start}, {cal_end}]: {unexpected_weeks[:5]}",
-                    missing_weeks=missing_weeks,
-                )
-                continue
-            if missing_weeks:
-                _record_exclusion(
-                    f"calibration_sample_count_mismatch: expected {exp_cal} contiguous weeks [{cal_start}..{cal_end}], got {valid_cal} (missing {len(missing_weeks)} weeks)",
-                    missing_weeks=missing_weeks,
-                )
-                continue
-
-        if valid_cal != exp_cal:
+        expected_weeks = list(range(sel_cal_start, sel_cal_end + 1))
+        observed_set = set(cal_targets)
+        missing_weeks = [w for w in expected_weeks if w not in observed_set]
+        if valid_cal_in_window == 0:
             _record_exclusion(
-                f"calibration_sample_count_mismatch: expected exact {exp_cal}, got {valid_cal}"
+                f"no_valid_calibration_observations_in_selected_window [{sel_cal_start}..{sel_cal_end}]",
+                missing_weeks=missing_weeks,
+            )
+            continue
+        if missing_weeks:
+            _record_exclusion(
+                f"calibration_sample_count_mismatch: expected {exp_cal} contiguous weeks [{sel_cal_start}..{sel_cal_end}], got {valid_cal_in_window} (missing {len(missing_weeks)} weeks)",
+                missing_weeks=missing_weeks,
+            )
+            continue
+
+        if valid_cal_in_window != exp_cal:
+            _record_exclusion(
+                f"calibration_sample_count_mismatch: expected exact {exp_cal}, got {valid_cal_in_window}"
             )
             continue
 
@@ -392,18 +459,23 @@ def calibrate_static_conformal(
         t_clean = t_sorted.drop(columns=["_actual_num", "_pred_num"]).copy()
         pred_vals = t_clean["predicted"].to_numpy(dtype=np.float64)
         actual_vals = t_clean["actual"].to_numpy(dtype=np.float64)
-        lower_vals = pred_vals - q
+        lower_raw = pred_vals - q
         upper_vals = pred_vals + q
+        if negative_bound_policy == "zero_clipped":
+            lower_vals = np.maximum(lower_raw, 0.0)
+        else:
+            lower_vals = lower_raw
         t_clean["alpha"] = float(alpha)
         t_clean["nominal_coverage"] = 1.0 - float(alpha)
         t_clean["n_calibration"] = n_cal
         t_clean["conformal_rank_k"] = rank_k
         t_clean["conformal_quantile"] = q
+        t_clean["lower_raw"] = lower_raw
         t_clean["lower"] = lower_vals
         t_clean["upper"] = upper_vals
         t_clean["interval_width"] = upper_vals - lower_vals
         t_clean["covered"] = (lower_vals <= actual_vals) & (actual_vals <= upper_vals)
-        t_clean["negative_lower_bound"] = lower_vals < 0.0
+        t_clean["negative_lower_bound"] = lower_raw < 0.0
         t_clean["negative_bound_policy"] = negative_bound_policy
         interval_frames.append(t_clean)
 
