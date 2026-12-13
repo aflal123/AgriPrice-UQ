@@ -1,6 +1,41 @@
 # AgriPrice-UQ
 
-**Reusable Regime-Aware, Uncertainty-Calibrated and Explainable Framework for Agricultural Price Forecasting in Sri Lanka**
+**A Reusable Regime-Aware, Uncertainty-Calibrated and Explainable Framework for Agricultural Price Forecasting in Sri Lanka.**
+
+## About the Project
+
+AgriPrice-UQ is a final-year Computer Science research project investigating the reliability of uncertainty estimates in Sri Lankan weekly agricultural price forecasting.
+
+Rather than focusing solely on point-forecast accuracy, this research investigates whether prediction intervals remain reliable across different agricultural market conditions and limited historical-data settings.
+
+The project focuses on:
+
+- **Agricultural Price Forecasting:** Forecasting weekly vegetable prices in Sri Lanka.
+- **Uncertainty Quantification:** Generating prediction intervals around price forecasts.
+- **Uncertainty Calibration:** Evaluating whether prediction intervals achieve their intended empirical coverage.
+- **Market Regime Analysis:** Investigating uncertainty reliability across Maha and Yala seasons and low- and high-volatility conditions.
+- **Limited-History Evaluation:** Examining how reduced training and calibration histories affect forecasting and uncertainty reliability.
+- **Explainability:** Investigating the reliability and stability of model explanations.
+- **Framework Reusability:** Supporting reproducible experiments through configurable research components.
+
+## Research Objective
+
+The primary objective is to design, develop and evaluate a configurable research framework that investigates the reliability of agricultural price prediction intervals under changing market regimes and limited historical-data conditions.
+
+## Technology
+
+- Python
+- Pandas and NumPy
+- Scikit-learn
+- LightGBM
+- Statistical forecasting methods
+- Conformal Prediction
+- SHAP / TreeSHAP
+- Pytest
+
+## Research Focus
+
+The project evaluates forecasting performance, prediction-interval coverage, interval width, uncertainty calibration and explanation reliability using reproducible chronological experiments.
 
 ## 1. Current Research & Implementation Status
 
