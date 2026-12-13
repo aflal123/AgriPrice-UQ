@@ -15,6 +15,7 @@
 | Baseline Forecasting (E1) | `src/agriprice_uq/forecasting/`, `experiments/run_baseline_forecasting.py` | **VERIFIED (DIAGNOSTIC) / OPEN (APPROVAL)** | Executes 1-week-ahead Naive, Seasonal Naive, single dev-selected ARIMA/ETS (`ets_ses`), and Pooled LightGBM across `168` series (`8,736` test predictions/model) under `PROPOSED PROTOCOL — DIAGNOSTIC RESEARCH RESULTS`. |
 | Static Conformal Prediction & Metrics | `src/agriprice_uq/uncertainty/static_conformal.py`, `metrics.py`, `experiments/run_static_conformal.py` | **VERIFIED (DIAGNOSTIC)** | Series-specific exact conformal rank (`k=48` for `n=52, alpha=0.10`), unmodified symmetric intervals (`preserve_and_count`), empirical coverage, width, and Winkler interval score across `168` series. |
 | Market-Regime Evaluation | `src/agriprice_uq/regimes/`, `experiments/run_regime_evaluation.py` | **VERIFIED (DIAGNOSTIC)** | Maha/Yala seasonal labels and past-only 13-return log-volatility (`14` prior prices, frozen training median threshold) joined strictly to static intervals for G01 evaluation. |
+| Calibration-History Sensitivity (G02) | `src/agriprice_uq/uncertainty/history_comparison.py`, `experiments/run_calibration_history_comparison.py` | **VERIFIED (DIAGNOSTIC) / OPEN (APPROVAL)** | Controlled `52`-week (`k=48`) vs latest `26`-week (`k=25`) conformal comparison across `34,944` matched intervals (`8,736`/model) and regimes (`delta = 26w - 52w`); seasonal window imbalance documented. |
 | Adaptive Conformal Inference (Stretch) | `src/agriprice_uq/uncertainty/aci.py` | **VERIFIED (SW) / OPEN (SCOPE)** | Implements causal online update rule (`alpha_next = alpha_curr + gamma*(0.10 - err)`), rank clipping `[1, n]`, and dev-only gamma selection; formal comparison awaits `OPEN` per-series vs global decision. |
 | Explainability & Limited-History Studies | `explainability/` | **NOT DONE** | Package stub only; deferred to subsequent milestones. |
 
@@ -107,6 +108,16 @@ python experiments/run_regime_evaluation.py \
   --allow-proposed-split
 ```
 Outputs in `results/regimes/regime_evaluation/runs/<run_id>/`: `regime_labels.csv`, `regime_thresholds.csv`, `regime_evaluation.csv`, `exclusions.json`, `regime_evaluation_summary.md`, `regime_coverage_comparison.png`, `regime_width_and_interval_score.png`, `run_metadata.json`.
+
+### Stage 9: Calibration-History Sensitivity Comparison (`PROPOSED PROTOCOL`)
+```bash
+python experiments/run_calibration_history_comparison.py \
+  --config configs/calibration_history_comparison.yaml \
+  --predictions-csv results/forecasting/e1/runs/<e1_run_id>/forecast_predictions.csv \
+  --source-metadata results/forecasting/e1/runs/<e1_run_id>/run_metadata.json \
+  --allow-proposed-split
+```
+Outputs in `results/uncertainty/calibration_history/runs/<run_id>/`: `prediction_intervals_52w.csv`, `prediction_intervals_26w.csv`, `calibration_quantiles_52w.csv`, `calibration_quantiles_26w.csv`, `comparative_overall_metrics.csv`, `comparative_regime_metrics.csv`, `paired_series_comparison.csv`, `paired_quantile_differences.csv`, `exclusions.json`, `calibration_history_summary.md`, comparison PNG figures, `run_metadata.json`.
 
 **E1 Methodology & Open Gates:**
 - **Approved E1 Models (`horizon = 1`, `retail_price` only):** `naive`, `seasonal_naive` (`m=52`), ONE statistical model (`arima` vs `ets` selected strictly inside the training window via development rolling origins), and `pooled_lgbm` (CPU-only, fixed `random_seed=42`, strictly pre-origin lagged/rolling/calendar features).

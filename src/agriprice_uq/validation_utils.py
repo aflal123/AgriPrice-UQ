@@ -30,6 +30,25 @@ def parse_strict_bool(value: Any, field_name: str) -> bool:
     )
 
 
+def parse_strict_positive_int(value: Any, field_name: str) -> int:
+    """Validate a strict positive integer before any numeric cast.
+
+    Rejects booleans (``True``/``False``), floats (including whole-valued floats
+    like ``26.0`` or fractional ``26.5``), strings, ``None``, zero, and negatives.
+    """
+    if isinstance(value, (bool, np.bool_)) or not isinstance(value, (int, np.integer)):
+        raise ValueError(
+            f"Configuration field '{field_name}' must be a strict integer >= 1, "
+            f"got {value!r} ({type(value).__name__})."
+        )
+    int_val = int(value)
+    if int_val < 1:
+        raise ValueError(
+            f"Configuration field '{field_name}' must be >= 1, got {int_val!r}."
+        )
+    return int_val
+
+
 def parse_strict_bool_series(series: pd.Series, column_name: str) -> np.ndarray:
     """Validate and convert a DataFrame column containing strictly boolean values.
 
@@ -94,9 +113,10 @@ def resolve_protocol_gate(
     cfg_split_approved: bool | None = None,
     allow_proposed_split: bool = False,
     source_metadata_present: bool = False,
+    incomplete_provenance_reasons: list[str] | tuple[str, ...] | None = None,
 ) -> tuple[bool, str, list[str]]:
-    """Validate protocol approval status and ensure missing metadata stays diagnostic-only."""
-    warnings_out: list[str] = []
+    """Validate protocol approval status and ensure missing/incomplete metadata stays diagnostic-only."""
+    warnings_out: list[str] = list(incomplete_provenance_reasons or [])
     if cfg_split_approved is not None:
         cfg_flag = parse_strict_bool(cfg_split_approved, "split_approved")
     else:
@@ -108,17 +128,49 @@ def resolve_protocol_gate(
         and str(source_meta.get("run_id", "")).strip()
     )
 
-    if not has_valid_meta:
-        if cfg_flag is True:
-            raise ValueError(
-                "Missing or invalid source metadata cannot authorize an official approved run (split_approved=true)."
+    if has_valid_meta and isinstance(source_meta, dict):
+        split_manifest_chk = source_meta.get("split_manifest")
+        chk_approved: bool | None = None
+        if isinstance(split_manifest_chk, dict) and "split_approved" in split_manifest_chk:
+            chk_approved = parse_strict_bool(
+                split_manifest_chk["split_approved"], "source_meta.split_manifest.split_approved"
             )
-        warnings_out.append(
-            "Source run metadata is missing or incomplete; execution restricted to diagnostic protocol."
-        )
+        elif "split_approved" in source_meta:
+            chk_approved = parse_strict_bool(
+                source_meta["split_approved"], "source_meta.split_approved"
+            )
+        src_protocol_chk = source_meta.get("protocol_label")
+        if chk_approved is not None and src_protocol_chk is not None:
+            upper_p = str(src_protocol_chk).upper()
+            if not chk_approved and "APPROVED" in upper_p and "UNAPPROVED" not in upper_p:
+                raise ValueError(
+                    f"Provenance mismatch: source protocol_label={src_protocol_chk!r} claims approved while split_approved=false."
+                )
+            if chk_approved and "PROPOSED" in upper_p:
+                raise ValueError(
+                    f"Provenance mismatch: source protocol_label={src_protocol_chk!r} claims proposed while split_approved=true."
+                )
+
+    if not has_valid_meta or warnings_out:
+        if not has_valid_meta:
+            warnings_out.append(
+                "Source run metadata is missing or incomplete; execution restricted to diagnostic protocol."
+            )
+        if cfg_flag is True or (
+            has_valid_meta
+            and isinstance(source_meta, dict)
+            and (
+                (isinstance(source_meta.get("split_manifest"), dict) and source_meta["split_manifest"].get("split_approved") is True)
+                or source_meta.get("split_approved") is True
+            )
+        ):
+            raise ValueError(
+                "Missing or incomplete source provenance cannot authorize an official approved experiment "
+                f"(reasons: {warnings_out})."
+            )
         if not allow_proposed_split:
             raise ValueError(
-                "Chronological split gate blocked execution: source metadata missing/unapproved. "
+                "Chronological split gate blocked execution: source metadata missing/incomplete or unapproved. "
                 "Pass allow_proposed_split=True (--allow-proposed-split) explicitly for diagnostic runs."
             )
         return False, PROTOCOL_PROPOSED_LABEL, warnings_out
@@ -177,15 +229,7 @@ def resolve_calibration_window(
             f"Unsupported calibration_selection_mode={selection_mode!r}; "
             f"must be one of {list(VALID_CALIBRATION_SELECTION_MODES)}."
         )
-    if (
-        isinstance(calibration_budget, bool)
-        or not isinstance(calibration_budget, (int, np.integer))
-        or int(calibration_budget) < 1
-    ):
-        raise ValueError(
-            f"calibration_budget must be an integer >= 1, got {calibration_budget!r}."
-        )
-    budget = int(calibration_budget)
+    budget = parse_strict_positive_int(calibration_budget, "calibration_budget")
 
     if available_range is None:
         return {

@@ -30,6 +30,7 @@ from agriprice_uq.uncertainty.static_conformal import (
 from agriprice_uq.validation_utils import (
     VALID_CALIBRATION_SELECTION_MODES,
     parse_strict_bool,
+    parse_strict_positive_int,
     resolve_calibration_window,
     resolve_protocol_gate,
     verify_file_provenance_sha256,
@@ -60,18 +61,18 @@ def load_static_conformal_config(config_path: Path | str | None = None) -> dict[
         raise UncertaintyError(f"alpha must lie in (0, 1), got {alpha!r}.")
     cfg["alpha"] = alpha
     budget_val = cfg.get("calibration_budget", cfg.get("expected_calibration_samples", 52))
-    if isinstance(budget_val, bool) or not isinstance(budget_val, int) or budget_val < 1:
-        raise UncertaintyError(
-            f"calibration_budget must be an integer >= 1, got {budget_val!r}."
-        )
+    try:
+        budget_int = parse_strict_positive_int(budget_val, "calibration_budget")
+    except ValueError as exc:
+        raise UncertaintyError(str(exc)) from exc
     sel_mode = str(cfg.get("calibration_selection_mode", "latest_chronological"))
     if sel_mode not in VALID_CALIBRATION_SELECTION_MODES:
         raise UncertaintyError(
             f"Unsupported calibration_selection_mode={sel_mode!r}; "
             f"expected one of {list(VALID_CALIBRATION_SELECTION_MODES)}."
         )
-    cfg["calibration_budget"] = int(budget_val)
-    cfg["expected_calibration_samples"] = int(budget_val)
+    cfg["calibration_budget"] = budget_int
+    cfg["expected_calibration_samples"] = budget_int
     cfg["calibration_selection_mode"] = sel_mode
     cfg["primary_base_model"] = str(cfg.get("primary_base_model", "pooled_lgbm"))
     cfg["negative_bound_policy"] = str(cfg.get("negative_bound_policy", "preserve_and_count"))
@@ -324,20 +325,37 @@ def run_static_conformal_pipeline(
     if split_manifest and not isinstance(split_manifest, dict):
         raise UncertaintyError("source_meta['split_manifest'] must be a mapping.")
 
+    expected_preds_sha = (source_meta.get("output_files_sha256") or {}).get("forecast_predictions_csv")
+    try:
+        preds_sha, sha_warnings = verify_file_provenance_sha256(
+            pred_path, expected_preds_sha, label="forecast_predictions_csv"
+        )
+    except ValueError as exc:
+        raise UncertaintyError(str(exc)) from exc
+
+    incomplete_reasons: list[str] = list(sha_warnings)
+    src_dataset = source_meta.get("dataset", {})
+    if meta_present and (not isinstance(src_dataset, dict) or not src_dataset.get("sha256_before")):
+        incomplete_reasons.append("Source metadata missing recorded dataset sha256_before checksum.")
+
     try:
         split_approved, protocol_label, gate_warnings = resolve_protocol_gate(
             source_meta,
             cfg_split_approved=cfg.get("split_approved") if "split_approved" in cfg else None,
             allow_proposed_split=allow_proposed_split,
             source_metadata_present=meta_present,
+            incomplete_provenance_reasons=incomplete_reasons,
         )
         evaluate_all = parse_strict_bool(
             cfg.get("evaluate_all_models", True), "evaluate_all_models"
         )
+        cal_budget = parse_strict_positive_int(
+            cfg.get("calibration_budget", cfg.get("expected_calibration_samples", 52)),
+            "calibration_budget",
+        )
     except ValueError as exc:
         raise UncertaintyError(str(exc)) from exc
 
-    src_dataset = source_meta.get("dataset", {})
     if isinstance(src_dataset, dict) and src_dataset:
         if "source_unmodified" in src_dataset:
             try:
@@ -356,7 +374,6 @@ def run_static_conformal_pipeline(
             raise UncertaintyError("Source metadata reports mismatched dataset SHA-256 digests.")
 
     alpha = float(cfg.get("alpha", 0.10))
-    cal_budget = int(cfg.get("calibration_budget", cfg.get("expected_calibration_samples", 52)))
     cal_mode = str(cfg.get("calibration_selection_mode", "latest_chronological"))
     avail_cal_range: tuple[int, int] | None = None
     test_range: tuple[int, int] | None = None
@@ -381,14 +398,7 @@ def run_static_conformal_pipeline(
     except ValueError as exc:
         raise UncertaintyError(str(exc)) from exc
 
-    expected_preds_sha = (source_meta.get("output_files_sha256") or {}).get("forecast_predictions_csv")
-    try:
-        preds_sha, sha_warnings = verify_file_provenance_sha256(
-            pred_path, expected_preds_sha, label="forecast_predictions_csv"
-        )
-    except ValueError as exc:
-        raise UncertaintyError(str(exc)) from exc
-    provenance_warnings = gate_warnings + sha_warnings
+    provenance_warnings = gate_warnings
 
     primary_model = str(cfg.get("primary_base_model", "pooled_lgbm"))
     neg_policy = str(cfg.get("negative_bound_policy", "preserve_and_count"))

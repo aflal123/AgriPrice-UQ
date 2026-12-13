@@ -1,0 +1,8 @@
+{
+  "full_calibration_exclusions": [],
+  "reduced_calibration_exclusions": [],
+  "volatility_threshold_exclusions": [],
+  "join_exclusions_full": [],
+  "join_exclusions_reduced": [],
+  "unmatched_between_conditions": []
+}

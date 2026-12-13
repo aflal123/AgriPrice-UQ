@@ -1,0 +1,28 @@
+experiment_id: calibration_history_comparison
+nominal_coverage: 0.90
+alpha: 0.10
+
+# Calibration-history comparison (G02 / internal E4B):
+# Condition A uses full 52 calibration weeks (260..311 -> rank k = 48).
+# Condition B uses latest 26 calibration weeks (286..311 -> rank k = 25).
+full_calibration_budget: 52
+reduced_calibration_budget: 26
+calibration_selection_mode: latest_chronological
+
+# Directed primary conformal forecaster (OPEN formal approval);
+# all four saved models evaluated under identical controls as comparators.
+primary_base_model: pooled_lgbm
+evaluate_all_models: true
+
+# Raw symmetric lower-bound handling policy (OPEN):
+negative_bound_policy: preserve_and_count
+
+# Matched market-regime evaluation settings (reference thresholds frozen on 0..259):
+regime_config:
+  target_column: retail_price
+  weeks_per_year: 52
+  window_returns: 13
+  ddof: 1
+  train_start_seq_idx: 0
+  train_end_seq_idx: 259
+  include_exploratory_intersections: true

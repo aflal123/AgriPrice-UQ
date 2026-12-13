@@ -11,6 +11,7 @@ import pandas as pd
 
 from agriprice_uq.validation_utils import (
     parse_strict_bool_series,
+    parse_strict_positive_int,
     resolve_calibration_window,
 )
 
@@ -116,15 +117,12 @@ def calibrate_static_conformal(
             f"Unsupported negative_bound_policy={negative_bound_policy!r}; "
             f"must be one of {list(VALID_NEGATIVE_BOUND_POLICIES)}."
         )
-    if (
-        isinstance(expected_calibration_samples, bool)
-        or not isinstance(expected_calibration_samples, (int, np.integer))
-        or int(expected_calibration_samples) < 1
-    ):
-        raise UncertaintyError(
-            f"expected_calibration_samples must be an integer >= 1, got {expected_calibration_samples!r}."
+    try:
+        exp_cal = parse_strict_positive_int(
+            expected_calibration_samples, "expected_calibration_samples"
         )
-    exp_cal = int(expected_calibration_samples)
+    except ValueError as exc:
+        raise UncertaintyError(str(exc)) from exc
     compute_conformal_rank(exp_cal, alpha=alpha)
 
     if available_calibration_range is not None:

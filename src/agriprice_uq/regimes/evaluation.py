@@ -485,12 +485,25 @@ def run_regime_evaluation_pipeline(
     if meta_present and meta_path is not None:
         source_meta = json.loads(meta_path.read_text(encoding="utf-8"))
 
+    expected_int_sha = (source_meta.get("output_files_sha256") or {}).get("prediction_intervals_csv")
+    try:
+        int_sha, sha_warnings = verify_file_provenance_sha256(
+            int_path, expected_int_sha, label="prediction_intervals_csv"
+        )
+    except ValueError as exc:
+        raise RegimeError(str(exc)) from exc
+
+    incomplete_reasons: list[str] = list(sha_warnings)
+    if meta_present and not source_meta.get("source_dataset_sha256"):
+        incomplete_reasons.append("Source conformal metadata missing source_dataset_sha256 checksum.")
+
     try:
         split_approved, protocol_label, gate_warnings = resolve_protocol_gate(
             source_meta,
             cfg_split_approved=cfg.get("split_approved") if "split_approved" in cfg else None,
             allow_proposed_split=allow_proposed_split,
             source_metadata_present=meta_present,
+            incomplete_provenance_reasons=incomplete_reasons,
         )
         include_exploratory = parse_strict_bool(
             cfg.get("include_exploratory_intersections", True),
@@ -507,15 +520,7 @@ def run_regime_evaluation_pipeline(
         )
     alpha = float(src_alpha) if src_alpha is not None else cfg_alpha
     primary_model = str(cfg.get("primary_base_model", "pooled_lgbm"))
-
-    expected_int_sha = (source_meta.get("output_files_sha256") or {}).get("prediction_intervals_csv")
-    try:
-        int_sha, sha_warnings = verify_file_provenance_sha256(
-            int_path, expected_int_sha, label="prediction_intervals_csv"
-        )
-    except ValueError as exc:
-        raise RegimeError(str(exc)) from exc
-    provenance_warnings = gate_warnings + sha_warnings
+    provenance_warnings = gate_warnings
 
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     run_id = f"rg_{stamp}_{uuid.uuid4().hex[:6]}"

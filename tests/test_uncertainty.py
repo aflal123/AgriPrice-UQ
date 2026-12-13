@@ -322,9 +322,11 @@ def test_provenance_mismatches_and_strict_config_bools_rejected(tmp_path: Path) 
             allow_proposed_split=True,
         )
 
-    # Zero, negative, tiny (k > n), and random selection mode rejected cleanly
+    # Zero, negative, tiny (k > n), fractional, boolean, and random selection mode rejected cleanly
     for bad_cfg, pat in (
-        ({"alpha": 0.10, "calibration_budget": 0}, "integer >= 1"),
+        ({"alpha": 0.10, "calibration_budget": 0}, ">= 1"),
+        ({"alpha": 0.10, "calibration_budget": 26.5}, "integer"),
+        ({"alpha": 0.10, "calibration_budget": True}, "bool"),
         ({"alpha": 0.10, "calibration_budget": 5}, "exceeds n=5"),
         ({"alpha": 0.10, "calibration_budget": 26, "calibration_selection_mode": "random"}, "latest_chronological"),
     ):
@@ -363,7 +365,7 @@ def test_provenance_mismatches_and_strict_config_bools_rejected(tmp_path: Path) 
         )
 
     # Missing source metadata cannot authorize an official approved run
-    with pytest.raises(UncertaintyError, match="cannot authorize an official approved run"):
+    with pytest.raises(UncertaintyError, match="cannot authorize an official approved"):
         run_static_conformal_pipeline(
             predictions_csv=preds_csv,
             config={"alpha": 0.10, "split_approved": True},
