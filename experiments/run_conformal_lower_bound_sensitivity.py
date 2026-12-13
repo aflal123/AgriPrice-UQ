@@ -12,7 +12,7 @@ SRC_DIR = PROJECT_ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from agriprice_uq.uncertainty.lower_bound_sensitivity import (
+from agriprice_uq.uncertainty.conformal_lower_bound_sensitivity import (
     DEFAULT_CLEANED_CSV,
     DEFAULT_CONFIG_PATH,
     run_lower_bound_sensitivity,

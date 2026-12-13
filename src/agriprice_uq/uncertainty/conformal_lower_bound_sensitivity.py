@@ -29,7 +29,7 @@ from agriprice_uq.uncertainty.static_conformal import (
     UncertaintyError,
     calibrate_static_conformal,
 )
-from agriprice_uq.validation_utils import (
+from agriprice_uq.experiment_protocol_validation import (
     VALID_CALIBRATION_SELECTION_MODES,
     parse_strict_bool,
     parse_strict_positive_int,
@@ -40,7 +40,7 @@ from agriprice_uq.validation_utils import (
 
 
 LOWER_BOUND_SENSITIVITY_VERSION = "1.0.0-lower-bound-sensitivity"
-DEFAULT_CONFIG_PATH = Path("configs") / "lower_bound_sensitivity.yaml"
+DEFAULT_CONFIG_PATH = Path("configs") / "conformal_lower_bound_sensitivity.yaml"
 DEFAULT_CLEANED_CSV = Path("data") / "processed" / "agricultural_prices_cleaned.csv"
 DEFAULT_OUTPUT_ROOT = Path("results") / "uncertainty" / "lower_bound_sensitivity"
 

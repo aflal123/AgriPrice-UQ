@@ -8,7 +8,7 @@ from agriprice_uq.forecasting.base import (
     validate_horizon,
     validate_training_series,
 )
-from agriprice_uq.forecasting.entity_sensitivity import (
+from agriprice_uq.forecasting.entity_feature_sensitivity import (
     ENTITY_SENSITIVITY_VERSION,
     load_entity_sensitivity_config,
     run_dev_entity_feature_sensitivity,

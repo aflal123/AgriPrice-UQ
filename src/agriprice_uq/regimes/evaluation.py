@@ -25,7 +25,7 @@ from agriprice_uq.data.preprocessing import compute_file_sha256
 from agriprice_uq.regimes.seasonal import RegimeError, classify_seasonal_regimes
 from agriprice_uq.regimes.volatility import compute_series_volatility_regimes
 from agriprice_uq.uncertainty.metrics import summarize_interval_slice
-from agriprice_uq.validation_utils import (
+from agriprice_uq.experiment_protocol_validation import (
     parse_strict_bool,
     resolve_protocol_gate,
     verify_file_provenance_sha256,

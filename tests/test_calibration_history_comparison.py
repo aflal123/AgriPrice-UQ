@@ -19,7 +19,7 @@ from agriprice_uq.uncertainty import (
     run_calibration_history_comparison,
     run_static_conformal_pipeline,
 )
-from agriprice_uq.validation_utils import (
+from agriprice_uq.experiment_protocol_validation import (
     parse_strict_positive_int,
     resolve_protocol_gate,
 )

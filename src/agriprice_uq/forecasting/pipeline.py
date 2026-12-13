@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from agriprice_uq.validation_utils import parse_strict_bool
+from agriprice_uq.experiment_protocol_validation import parse_strict_bool
 
 from agriprice_uq.data.preprocessing import (
     InvalidDatasetError,

@@ -6,12 +6,12 @@ from agriprice_uq.uncertainty.aci import (
     run_series_aci,
     select_aci_gamma_dev,
 )
-from agriprice_uq.uncertainty.history_comparison import (
+from agriprice_uq.uncertainty.calibration_history_comparison import (
     CALIBRATION_HISTORY_VERSION,
     load_calibration_history_config,
     run_calibration_history_comparison,
 )
-from agriprice_uq.uncertainty.lower_bound_sensitivity import (
+from agriprice_uq.uncertainty.conformal_lower_bound_sensitivity import (
     LOWER_BOUND_SENSITIVITY_VERSION,
     load_lower_bound_sensitivity_config,
     run_lower_bound_sensitivity,

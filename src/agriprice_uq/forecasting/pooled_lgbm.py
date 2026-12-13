@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 
 from agriprice_uq.forecasting.base import ForecastingError, validate_training_series
-from agriprice_uq.validation_utils import (
+from agriprice_uq.experiment_protocol_validation import (
     compute_sha256,
     parse_strict_bool,
     parse_strict_non_negative_int,

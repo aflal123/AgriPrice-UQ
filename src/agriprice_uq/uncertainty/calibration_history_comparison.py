@@ -31,7 +31,7 @@ from agriprice_uq.uncertainty.static_conformal import (
     UncertaintyError,
     calibrate_static_conformal,
 )
-from agriprice_uq.validation_utils import (
+from agriprice_uq.experiment_protocol_validation import (
     VALID_CALIBRATION_SELECTION_MODES,
     parse_strict_bool,
     parse_strict_positive_int,

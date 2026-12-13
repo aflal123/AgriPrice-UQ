@@ -33,7 +33,7 @@ from agriprice_uq.forecasting.validation import (
     generate_dev_origins,
     prepare_sequential_panel,
 )
-from agriprice_uq.validation_utils import (
+from agriprice_uq.experiment_protocol_validation import (
     PROTOCOL_APPROVED_LABEL,
     PROTOCOL_PROPOSED_LABEL,
     compute_sha256,

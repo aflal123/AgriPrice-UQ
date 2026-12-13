@@ -14,7 +14,7 @@ if str(SRC_DIR) not in sys.path:
 
 from agriprice_uq.data.preprocessing import InvalidDatasetError
 from agriprice_uq.forecasting.base import ForecastingError
-from agriprice_uq.forecasting.entity_sensitivity import (
+from agriprice_uq.forecasting.entity_feature_sensitivity import (
     DEFAULT_CLEANED_CSV,
     DEFAULT_CONFIG_PATH,
     run_dev_entity_feature_sensitivity,

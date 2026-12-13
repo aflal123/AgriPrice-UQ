@@ -13,13 +13,13 @@ import pandas as pd
 import pytest
 
 from agriprice_uq.forecasting.base import ForecastingError
-from agriprice_uq.forecasting.entity_sensitivity import run_dev_entity_feature_sensitivity
+from agriprice_uq.forecasting.entity_feature_sensitivity import run_dev_entity_feature_sensitivity
 from agriprice_uq.forecasting.pipeline import run_e1_baseline_pipeline
 from agriprice_uq.forecasting.pooled_lgbm import (
     PooledLightGBMForecaster,
     verify_booster_predictions_match,
 )
-from agriprice_uq.uncertainty.lower_bound_sensitivity import run_lower_bound_sensitivity
+from agriprice_uq.uncertainty.conformal_lower_bound_sensitivity import run_lower_bound_sensitivity
 from agriprice_uq.uncertainty.static_conformal import UncertaintyError
 
 
@@ -416,7 +416,7 @@ def test_lower_bound_sensitivity_invariant_controls_and_cli(tmp_path: Path) -> N
     proc = subprocess.run(
         [
             sys.executable,
-            str(repo_root / "experiments" / "run_lower_bound_sensitivity.py"),
+            str(repo_root / "experiments" / "run_conformal_lower_bound_sensitivity.py"),
             "--config",
             str(lb_cfg_path),
             "--predictions-csv",

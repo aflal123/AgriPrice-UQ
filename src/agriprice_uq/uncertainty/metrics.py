@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 from agriprice_uq.uncertainty.static_conformal import UncertaintyError
-from agriprice_uq.validation_utils import parse_strict_bool_series
+from agriprice_uq.experiment_protocol_validation import parse_strict_bool_series
 
 
 def validate_interval_arrays(

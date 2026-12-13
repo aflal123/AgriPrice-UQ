@@ -9,7 +9,7 @@ from typing import Any, Sequence
 import numpy as np
 import pandas as pd
 
-from agriprice_uq.validation_utils import (
+from agriprice_uq.experiment_protocol_validation import (
     parse_strict_bool_series,
     parse_strict_positive_int,
     resolve_calibration_window,

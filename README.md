@@ -15,7 +15,7 @@
 | Baseline Forecasting (E1) | `src/agriprice_uq/forecasting/`, `experiments/run_baseline_forecasting.py` | **VERIFIED (DIAGNOSTIC) / OPEN (APPROVAL)** | Executes 1-week-ahead Naive, Seasonal Naive, single dev-selected ARIMA/ETS (`ets_ses`), and Pooled LightGBM (`pooled_lgbm_model.txt` persisted with `1e-10` round-trip check & `output_files_sha256`) across `168` series (`8,736` test predictions/model) plus pre-test D-03 entity sensitivity. |
 | Static Conformal Prediction & Metrics | `src/agriprice_uq/uncertainty/static_conformal.py`, `metrics.py`, `experiments/run_static_conformal.py` | **VERIFIED (DIAGNOSTIC)** | Series-specific exact conformal rank (`k=48` for `n=52, alpha=0.10`), unmodified symmetric intervals (`preserve_and_count`), empirical coverage, width, and Winkler interval score across `168` series. |
 | Market-Regime Evaluation | `src/agriprice_uq/regimes/`, `experiments/run_regime_evaluation.py` | **VERIFIED (DIAGNOSTIC)** | Maha/Yala seasonal labels and past-only 13-return log-volatility (`14` prior prices, frozen training median threshold) joined strictly to static intervals for G01 evaluation. |
-| Calibration-History Sensitivity (G02) | `src/agriprice_uq/uncertainty/history_comparison.py`, `experiments/run_calibration_history_comparison.py` | **VERIFIED (DIAGNOSTIC) / OPEN (APPROVAL)** | Controlled `52`-week (`k=48`) vs latest `26`-week (`k=25`) conformal comparison across `34,944` matched intervals (`8,736`/model) and regimes (`delta = 26w - 52w`); seasonal window imbalance documented. |
+| Calibration-History Sensitivity (G02) | `src/agriprice_uq/uncertainty/calibration_history_comparison.py`, `experiments/run_calibration_history_comparison.py` | **VERIFIED (DIAGNOSTIC) / OPEN (APPROVAL)** | Controlled `52`-week (`k=48`) vs latest `26`-week (`k=25`) conformal comparison across `34,944` matched intervals (`8,736`/model) and regimes (`delta = 26w - 52w`); seasonal window imbalance documented. |
 | Adaptive Conformal Inference (Stretch) | `src/agriprice_uq/uncertainty/aci.py` | **VERIFIED (SW) / OPEN (SCOPE)** | Implements causal online update rule (`alpha_next = alpha_curr + gamma*(0.10 - err)`), rank clipping `[1, n]`, and dev-only gamma selection; formal comparison awaits `OPEN` per-series vs global decision. |
 | Explainability & Limited-History Studies | `explainability/` | **NOT DONE** | Package stub only; deferred to subsequent milestones. |
 
@@ -125,8 +125,8 @@ python experiments/run_dev_entity_feature_sensitivity.py \
   --config configs/dev_entity_feature_sensitivity.yaml \
   --allow-proposed-split
 
-python experiments/run_lower_bound_sensitivity.py \
-  --config configs/lower_bound_sensitivity.yaml \
+python experiments/run_conformal_lower_bound_sensitivity.py \
+  --config configs/conformal_lower_bound_sensitivity.yaml \
   --predictions-csv results/forecasting/e1/runs/<e1_run_id>/forecast_predictions.csv \
   --source-metadata results/forecasting/e1/runs/<e1_run_id>/run_metadata.json \
   --allow-proposed-split
