@@ -44,7 +44,10 @@ from agriprice_uq.forecasting.exponential_smoothing import (
     SimpleExponentialSmoothingForecaster,
 )
 from agriprice_uq.forecasting.naive import NaiveForecaster
-from agriprice_uq.forecasting.pooled_lgbm import PooledLightGBMForecaster
+from agriprice_uq.forecasting.pooled_lgbm import (
+    PooledLightGBMForecaster,
+    verify_booster_predictions_match,
+)
 from agriprice_uq.forecasting.seasonal_naive import SeasonalNaiveForecaster
 from agriprice_uq.forecasting.validation import (
     TemporalSplitConfig,
@@ -319,6 +322,9 @@ def _select_lgbm_params_dev(
     weeks_per_year: int,
     random_seed: int,
     mase_lag: int,
+    *,
+    train_start_seq_idx: int = 0,
+    allow_pre_window_warmup: bool = False,
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """Tune Pooled LightGBM hyperparameters strictly inside the training window."""
     candidate_params = list(lgbm_cfg.get("candidate_params", []))
@@ -345,7 +351,12 @@ def _select_lgbm_params_dev(
             n_jobs=n_jobs,
             lgbm_params=dict(params),
         )
-        forecaster.fit_pooled(series_records=series_records, train_end_seq_idx=dev_fit_end)
+        forecaster.fit_pooled(
+            series_records=series_records,
+            train_end_seq_idx=dev_fit_end,
+            train_start_seq_idx=train_start_seq_idx,
+            allow_pre_window_warmup=allow_pre_window_warmup,
+        )
 
         series_maes: list[float] = []
         series_mases: list[float] = []
@@ -366,7 +377,10 @@ def _select_lgbm_params_dev(
                 y_pred.append(pred)
             series_maes.append(compute_mae(y_true, y_pred))
             mase_val = compute_mase(
-                y_true, y_pred, y_train=y[: dev_fit_end + 1], mase_lag=mase_lag
+                y_true,
+                y_pred,
+                y_train=y[train_start_seq_idx : dev_fit_end + 1],
+                mase_lag=mase_lag,
             )
             if mase_val is not None:
                 series_mases.append(mase_val)
@@ -380,6 +394,7 @@ def _select_lgbm_params_dev(
                 "dev_mean_mase": round(float(np.mean(series_mases)), 6)
                 if series_mases
                 else None,
+                "training_boundary": forecaster.fitted_metadata.get("training_boundary", {}),
             }
         )
 
@@ -951,6 +966,7 @@ def run_e1_baseline_pipeline(
                 weeks_per_year=split.weeks_per_year,
                 random_seed=seed,
                 mase_lag=mase_lag,
+                train_start_seq_idx=split.train_start_seq_idx,
             )
 
         enabled_local = [m for m in enabled_models if m in ("naive", "seasonal_naive", "statistical_single")]
@@ -1007,6 +1023,7 @@ def run_e1_baseline_pipeline(
             diag_series.append(res["diagnostics"])
 
         lgbm_fit_meta: dict[str, Any] = {}
+        lgbm_model: PooledLightGBMForecaster | None = None
         if "pooled_lgbm" in enabled_models:
             lgbm_model = PooledLightGBMForecaster(
                 lags=lags_cfg,
@@ -1020,10 +1037,11 @@ def run_e1_baseline_pipeline(
                 n_jobs=int(lgbm_cfg.get("n_jobs", 1)),
                 lgbm_params=selected_lgbm_params,
             )
-            # Fitted ONCE strictly on training window [0..train_end_seq_idx]
+            # Fitted ONCE strictly on training window [train_start_seq_idx..train_end_seq_idx]
             lgbm_model.fit_pooled(
                 series_records=series_records,
                 train_end_seq_idx=split.train_end_seq_idx,
+                train_start_seq_idx=split.train_start_seq_idx,
             )
             lgbm_fit_meta = lgbm_model.fitted_metadata
             for rec in series_records:
@@ -1109,7 +1127,9 @@ def run_e1_baseline_pipeline(
     predictions_df["included_in_common_eval"] = valid_mask & (success_counts == n_models)
 
     series_lookup = {
-        (rec["vegetable_type"], rec["retail_market"]): rec["y"][: split.train_end_seq_idx + 1]
+        (rec["vegetable_type"], rec["retail_market"]): rec["y"][
+            split.train_start_seq_idx : split.train_end_seq_idx + 1
+        ]
         for rec in series_records
     }
     series_rows: list[dict[str, Any]] = []
@@ -1284,11 +1304,41 @@ def run_e1_baseline_pipeline(
     eval_df.to_csv(eval_out_path, index=False)
     series_df.to_csv(series_out_path, index=False)
     predictions_df.to_csv(preds_out_path, index=False)
-    run_meta["output_files_sha256"] = {
+    output_sha256: dict[str, str] = {
         "model_evaluation_csv": compute_file_sha256(eval_out_path),
         "series_level_metrics_csv": compute_file_sha256(series_out_path),
         "forecast_predictions_csv": compute_file_sha256(preds_out_path),
     }
+    model_artifacts: dict[str, Any] = {}
+    extra_artifact_paths: dict[str, Path] = {}
+    if lgbm_model is not None:
+        lgbm_model_path = out_dir / "pooled_lgbm_model.txt"
+        lgbm_meta_path = out_dir / "pooled_lgbm_artifact.json"
+        save_info = lgbm_model.save_artifact(lgbm_model_path, lgbm_meta_path)
+        reloaded_lgbm = PooledLightGBMForecaster.load_artifact(
+            lgbm_model_path, lgbm_meta_path, verify_sha256=True
+        )
+        roundtrip_info = verify_booster_predictions_match(
+            reloaded_lgbm, series_records, predictions_df, tolerance=1e-10
+        )
+        output_sha256["pooled_lgbm_model_txt"] = str(save_info["booster_sha256"])
+        output_sha256["pooled_lgbm_artifact_json"] = str(save_info["metadata_sha256"])
+        model_artifacts["pooled_lgbm"] = {
+            "model_file": "pooled_lgbm_model.txt",
+            "model_path": str(lgbm_model_path),
+            "model_sha256": str(save_info["booster_sha256"]),
+            "artifact_metadata_file": "pooled_lgbm_artifact.json",
+            "artifact_metadata_path": str(lgbm_meta_path),
+            "artifact_metadata_sha256": str(save_info["metadata_sha256"]),
+            "feature_columns": list(save_info["feature_columns"]),
+            "num_trees": int(save_info["num_trees"]),
+            "roundtrip_verification": roundtrip_info,
+        }
+        extra_artifact_paths["pooled_lgbm_model_txt"] = lgbm_model_path
+        extra_artifact_paths["pooled_lgbm_artifact_json"] = lgbm_meta_path
+
+    run_meta["output_files_sha256"] = output_sha256
+    run_meta["model_artifacts"] = _to_json_safe(model_artifacts)
     with meta_out_path.open("w", encoding="utf-8") as handle:
         json.dump(run_meta, handle, indent=2, allow_nan=False)
         handle.write("\n")
@@ -1330,5 +1380,6 @@ def run_e1_baseline_pipeline(
         "forecasting_summary_md": summary_md_path,
         "forecast_comparison_png": comp_png_path,
         "actual_vs_predicted_png": avp_png_path,
+        **extra_artifact_paths,
     }
     return eval_df, output_paths

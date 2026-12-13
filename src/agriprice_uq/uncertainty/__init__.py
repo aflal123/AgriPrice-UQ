@@ -11,6 +11,11 @@ from agriprice_uq.uncertainty.history_comparison import (
     load_calibration_history_config,
     run_calibration_history_comparison,
 )
+from agriprice_uq.uncertainty.lower_bound_sensitivity import (
+    LOWER_BOUND_SENSITIVITY_VERSION,
+    load_lower_bound_sensitivity_config,
+    run_lower_bound_sensitivity,
+)
 from agriprice_uq.uncertainty.metrics import (
     compute_absolute_coverage_error,
     compute_empirical_coverage,
@@ -37,6 +42,7 @@ from agriprice_uq.uncertainty.static_conformal import (
 __all__ = [
     "CALIBRATION_HISTORY_VERSION",
     "CANDIDATE_GAMMAS",
+    "LOWER_BOUND_SENSITIVITY_VERSION",
     "STATIC_CONFORMAL_VERSION",
     "UncertaintyError",
     "calibrate_static_conformal",
@@ -51,8 +57,10 @@ __all__ = [
     "compute_signed_coverage_error",
     "evaluate_uncertainty_intervals",
     "load_calibration_history_config",
+    "load_lower_bound_sensitivity_config",
     "load_static_conformal_config",
     "run_calibration_history_comparison",
+    "run_lower_bound_sensitivity",
     "run_series_aci",
     "run_static_conformal_pipeline",
     "select_aci_gamma_dev",

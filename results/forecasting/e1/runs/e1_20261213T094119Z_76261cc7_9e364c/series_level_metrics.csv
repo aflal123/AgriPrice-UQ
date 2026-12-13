@@ -1,0 +1,1345 @@
+target,evaluation_split,vegetable_type,retail_market,model,status,error_message,num_predictions,mae,mase,rmse,smape,mase_scaling_lag
+retail_price,calibration,ASH PLANTAINS,Anuradhapura,naive,success,,52,3.615385,0.571663,7.295942,3.403658,1
+retail_price,calibration,ASH PLANTAINS,Anuradhapura,pooled_lgbm,success,,52,5.315391,0.840468,7.53376,5.031319,1
+retail_price,calibration,ASH PLANTAINS,Anuradhapura,seasonal_naive,success,,52,10.288462,1.626808,13.876516,9.783069,1
+retail_price,calibration,ASH PLANTAINS,Anuradhapura,statistical_single,success,,52,3.886369,0.614511,6.919841,3.705338,1
+retail_price,calibration,ASH PLANTAINS,Badulla,naive,success,,52,4.423077,0.61458,9.697343,3.487458,1
+retail_price,calibration,ASH PLANTAINS,Badulla,pooled_lgbm,success,,52,7.260124,1.008783,10.160975,5.517204,1
+retail_price,calibration,ASH PLANTAINS,Badulla,seasonal_naive,success,,52,8.865385,1.231832,13.485747,6.913128,1
+retail_price,calibration,ASH PLANTAINS,Badulla,statistical_single,success,,52,4.924091,0.684195,9.221245,3.846315,1
+retail_price,calibration,ASH PLANTAINS,Colombo,naive,success,,52,4.635,0.943435,5.791812,3.376061,1
+retail_price,calibration,ASH PLANTAINS,Colombo,pooled_lgbm,success,,52,5.544092,1.128477,6.887464,3.968844,1
+retail_price,calibration,ASH PLANTAINS,Colombo,seasonal_naive,success,,52,9.7575,1.9861,12.955659,7.196173,1
+retail_price,calibration,ASH PLANTAINS,Colombo,statistical_single,success,,52,4.651966,0.946889,5.721988,3.387283,1
+retail_price,calibration,ASH PLANTAINS,Dambulla,naive,success,,52,6.576923,1.012339,9.573602,5.849632,1
+retail_price,calibration,ASH PLANTAINS,Dambulla,pooled_lgbm,success,,52,6.470904,0.996021,9.472207,5.641545,1
+retail_price,calibration,ASH PLANTAINS,Dambulla,seasonal_naive,success,,52,14.777692,2.274626,21.088408,12.401419,1
+retail_price,calibration,ASH PLANTAINS,Dambulla,statistical_single,success,,52,6.184489,0.951935,8.820023,5.384954,1
+retail_price,calibration,ASH PLANTAINS,Embilipitiya,naive,success,,52,4.832692,1.072551,8.599337,5.234573,1
+retail_price,calibration,ASH PLANTAINS,Embilipitiya,pooled_lgbm,success,,52,6.872044,1.525158,8.943987,7.495182,1
+retail_price,calibration,ASH PLANTAINS,Embilipitiya,seasonal_naive,success,,52,11.896827,2.640341,14.977503,12.781586,1
+retail_price,calibration,ASH PLANTAINS,Embilipitiya,statistical_single,success,,52,5.032439,1.116882,8.567829,5.457777,1
+retail_price,calibration,ASH PLANTAINS,Hambanthota,naive,success,,52,3.307692,0.453877,6.861262,4.540823,1
+retail_price,calibration,ASH PLANTAINS,Hambanthota,pooled_lgbm,success,,52,5.866941,0.805053,8.199375,7.96773,1
+retail_price,calibration,ASH PLANTAINS,Hambanthota,seasonal_naive,success,,52,9.096154,1.248161,12.725655,11.871541,1
+retail_price,calibration,ASH PLANTAINS,Hambanthota,statistical_single,success,,52,4.66044,0.639499,7.397312,6.411318,1
+retail_price,calibration,ASH PLANTAINS,Kaluthara,naive,success,,52,8.846154,1.61499,13.214923,7.518301,1
+retail_price,calibration,ASH PLANTAINS,Kaluthara,pooled_lgbm,success,,52,8.690874,1.586641,12.32894,7.348583,1
+retail_price,calibration,ASH PLANTAINS,Kaluthara,seasonal_naive,success,,52,11.185962,2.042155,14.343494,9.518692,1
+retail_price,calibration,ASH PLANTAINS,Kaluthara,statistical_single,success,,52,8.458516,1.544221,12.501829,7.200213,1
+retail_price,calibration,ASH PLANTAINS,Kandy,naive,success,,52,2.0,0.458407,5.602197,1.792566,1
+retail_price,calibration,ASH PLANTAINS,Kandy,pooled_lgbm,success,,52,5.060629,1.159914,6.91545,4.396066,1
+retail_price,calibration,ASH PLANTAINS,Kandy,seasonal_naive,success,,52,9.307692,2.133356,15.942203,8.197399,1
+retail_price,calibration,ASH PLANTAINS,Kandy,statistical_single,success,,52,2.0,0.458407,5.602197,1.792566,1
+retail_price,calibration,ASH PLANTAINS,Kurunegala,naive,success,,52,10.403654,1.793972,15.957342,8.953565,1
+retail_price,calibration,ASH PLANTAINS,Kurunegala,pooled_lgbm,success,,52,11.178382,1.927564,15.573976,9.666007,1
+retail_price,calibration,ASH PLANTAINS,Kurunegala,seasonal_naive,success,,52,12.707531,2.191245,17.142975,10.868001,1
+retail_price,calibration,ASH PLANTAINS,Kurunegala,statistical_single,success,,52,10.047427,1.732546,13.995397,8.806795,1
+retail_price,calibration,ASH PLANTAINS,Mathara,naive,success,,52,6.423077,1.310935,12.706373,5.804643,1
+retail_price,calibration,ASH PLANTAINS,Mathara,pooled_lgbm,success,,52,8.797296,1.795508,13.331137,8.195207,1
+retail_price,calibration,ASH PLANTAINS,Mathara,seasonal_naive,success,,52,26.25,5.357565,31.410128,25.083718,1
+retail_price,calibration,ASH PLANTAINS,Mathara,statistical_single,success,,52,6.423077,1.310935,12.706373,5.804643,1
+retail_price,calibration,ASH PLANTAINS,Meegoda,naive,success,,52,2.846154,0.916516,4.502136,2.067857,1
+retail_price,calibration,ASH PLANTAINS,Meegoda,pooled_lgbm,success,,52,4.967881,1.599753,5.857799,3.549442,1
+retail_price,calibration,ASH PLANTAINS,Meegoda,seasonal_naive,success,,52,8.586538,2.76503,12.524783,6.28816,1
+retail_price,calibration,ASH PLANTAINS,Meegoda,statistical_single,success,,52,2.892043,0.931293,4.517078,2.101549,1
+retail_price,calibration,ASH PLANTAINS,Nuwaraeliya,naive,success,,52,3.769231,1.439868,8.530488,3.49514,1
+retail_price,calibration,ASH PLANTAINS,Nuwaraeliya,pooled_lgbm,success,,52,6.325485,2.416373,8.909445,5.786148,1
+retail_price,calibration,ASH PLANTAINS,Nuwaraeliya,seasonal_naive,success,,52,17.490385,6.68143,20.082462,16.270385,1
+retail_price,calibration,ASH PLANTAINS,Nuwaraeliya,statistical_single,success,,52,4.41618,1.687007,8.637008,4.071499,1
+retail_price,calibration,ASH PLANTAINS,Puttalam,naive,success,,52,4.307692,0.72589,6.864999,4.294219,1
+retail_price,calibration,ASH PLANTAINS,Puttalam,pooled_lgbm,success,,52,6.519008,1.098519,8.103654,6.465758,1
+retail_price,calibration,ASH PLANTAINS,Puttalam,seasonal_naive,success,,52,16.602564,2.797699,20.066449,16.077737,1
+retail_price,calibration,ASH PLANTAINS,Puttalam,statistical_single,success,,52,5.438124,0.916379,7.262853,5.403561,1
+retail_price,calibration,ASH PLANTAINS,Thambuththegama,naive,success,,52,11.634615,4.434811,14.911598,12.976276,1
+retail_price,calibration,ASH PLANTAINS,Thambuththegama,pooled_lgbm,success,,52,10.92942,4.166009,13.932096,12.039803,1
+retail_price,calibration,ASH PLANTAINS,Thambuththegama,seasonal_naive,success,,52,18.990481,7.238674,23.372407,22.718125,1
+retail_price,calibration,ASH PLANTAINS,Thambuththegama,statistical_single,success,,52,11.517152,4.390037,14.669688,12.836381,1
+retail_price,calibration,BEETROOT,Anuradhapura,naive,success,,52,15.0,0.857741,21.519222,10.028317,1
+retail_price,calibration,BEETROOT,Anuradhapura,pooled_lgbm,success,,52,14.583401,0.833919,19.093797,9.631579,1
+retail_price,calibration,BEETROOT,Anuradhapura,seasonal_naive,success,,52,50.269231,2.874532,64.79613,34.335259,1
+retail_price,calibration,BEETROOT,Anuradhapura,statistical_single,success,,52,15.066435,0.86154,21.56141,10.074048,1
+retail_price,calibration,BEETROOT,Badulla,naive,success,,52,18.0,1.266387,30.904319,10.668813,1
+retail_price,calibration,BEETROOT,Badulla,pooled_lgbm,success,,52,19.624365,1.380669,28.593244,11.751819,1
+retail_price,calibration,BEETROOT,Badulla,seasonal_naive,success,,52,49.269231,3.466328,59.244604,30.919763,1
+retail_price,calibration,BEETROOT,Badulla,statistical_single,success,,52,18.727023,1.317536,30.765611,11.24214,1
+retail_price,calibration,BEETROOT,Colombo,naive,success,,52,12.472885,1.077002,16.958238,7.34802,1
+retail_price,calibration,BEETROOT,Colombo,pooled_lgbm,success,,52,11.003808,0.950151,15.66563,6.415158,1
+retail_price,calibration,BEETROOT,Colombo,seasonal_naive,success,,52,43.872308,3.788261,56.823156,27.01993,1
+retail_price,calibration,BEETROOT,Colombo,statistical_single,success,,52,12.472885,1.077002,16.958238,7.34802,1
+retail_price,calibration,BEETROOT,Dambulla,naive,success,,52,17.545192,1.236182,23.334465,14.602777,1
+retail_price,calibration,BEETROOT,Dambulla,pooled_lgbm,success,,52,17.11492,1.205866,22.370212,14.019442,1
+retail_price,calibration,BEETROOT,Dambulla,seasonal_naive,success,,52,44.223269,3.11584,57.14944,34.980171,1
+retail_price,calibration,BEETROOT,Dambulla,statistical_single,success,,52,17.559013,1.237156,23.349981,14.606392,1
+retail_price,calibration,BEETROOT,Embilipitiya,naive,success,,52,15.744038,1.189245,26.860102,10.054436,1
+retail_price,calibration,BEETROOT,Embilipitiya,pooled_lgbm,success,,52,16.93795,1.279428,25.824561,10.768899,1
+retail_price,calibration,BEETROOT,Embilipitiya,seasonal_naive,success,,52,55.75,4.211143,69.393043,35.477071,1
+retail_price,calibration,BEETROOT,Embilipitiya,statistical_single,success,,52,15.744039,1.189245,26.860103,10.054436,1
+retail_price,calibration,BEETROOT,Hambanthota,naive,success,,52,15.897692,0.988793,22.395455,13.058012,1
+retail_price,calibration,BEETROOT,Hambanthota,pooled_lgbm,success,,52,15.978675,0.99383,21.297736,12.561577,1
+retail_price,calibration,BEETROOT,Hambanthota,seasonal_naive,success,,52,54.089808,3.364238,65.375361,42.487469,1
+retail_price,calibration,BEETROOT,Hambanthota,statistical_single,success,,52,16.203702,1.007826,22.54125,13.222718,1
+retail_price,calibration,BEETROOT,Kaluthara,naive,success,,52,17.139231,1.373064,30.033093,11.994983,1
+retail_price,calibration,BEETROOT,Kaluthara,pooled_lgbm,success,,52,16.456814,1.318394,27.335924,11.547267,1
+retail_price,calibration,BEETROOT,Kaluthara,seasonal_naive,success,,52,34.733077,2.782548,43.548034,26.946385,1
+retail_price,calibration,BEETROOT,Kaluthara,statistical_single,success,,52,17.139231,1.373064,30.033092,11.994983,1
+retail_price,calibration,BEETROOT,Kandy,naive,success,,52,10.846154,0.981261,18.61761,8.653451,1
+retail_price,calibration,BEETROOT,Kandy,pooled_lgbm,success,,52,12.769039,1.155226,17.304854,10.35785,1
+retail_price,calibration,BEETROOT,Kandy,seasonal_naive,success,,52,45.846154,4.147741,55.329781,39.172805,1
+retail_price,calibration,BEETROOT,Kandy,statistical_single,success,,52,10.846154,0.981261,18.61761,8.653451,1
+retail_price,calibration,BEETROOT,Kurunegala,naive,success,,52,31.397115,2.367593,44.451263,20.67336,1
+retail_price,calibration,BEETROOT,Kurunegala,pooled_lgbm,success,,52,30.549175,2.303651,41.001652,20.762196,1
+retail_price,calibration,BEETROOT,Kurunegala,seasonal_naive,success,,52,60.304684,4.547454,71.338879,40.195491,1
+retail_price,calibration,BEETROOT,Kurunegala,statistical_single,success,,52,31.264255,2.357574,43.50861,20.841543,1
+retail_price,calibration,BEETROOT,Mathara,naive,success,,52,11.454808,1.023707,17.155301,7.517539,1
+retail_price,calibration,BEETROOT,Mathara,pooled_lgbm,success,,52,12.290772,1.098416,16.340963,8.173305,1
+retail_price,calibration,BEETROOT,Mathara,seasonal_naive,success,,52,34.019904,3.040332,45.472575,23.935608,1
+retail_price,calibration,BEETROOT,Mathara,statistical_single,success,,52,11.454808,1.023707,17.155301,7.517539,1
+retail_price,calibration,BEETROOT,Meegoda,naive,success,,52,12.653846,1.127398,17.097008,8.764048,1
+retail_price,calibration,BEETROOT,Meegoda,pooled_lgbm,success,,52,12.045356,1.073184,16.406101,8.494056,1
+retail_price,calibration,BEETROOT,Meegoda,seasonal_naive,success,,52,45.519231,4.055549,57.688987,33.742912,1
+retail_price,calibration,BEETROOT,Meegoda,statistical_single,success,,52,12.653846,1.127398,17.097008,8.764048,1
+retail_price,calibration,BEETROOT,Nuwaraeliya,naive,success,,52,9.692308,1.091116,16.834031,8.709594,1
+retail_price,calibration,BEETROOT,Nuwaraeliya,pooled_lgbm,success,,52,11.620407,1.308172,16.421213,10.686402,1
+retail_price,calibration,BEETROOT,Nuwaraeliya,seasonal_naive,success,,52,44.224423,4.978583,53.835255,40.280746,1
+retail_price,calibration,BEETROOT,Nuwaraeliya,statistical_single,success,,52,11.407377,1.28419,17.793904,10.309696,1
+retail_price,calibration,BEETROOT,Puttalam,naive,success,,52,15.346154,1.096759,21.961505,11.574496,1
+retail_price,calibration,BEETROOT,Puttalam,pooled_lgbm,success,,52,17.850741,1.275757,21.930111,14.778186,1
+retail_price,calibration,BEETROOT,Puttalam,seasonal_naive,success,,52,60.211538,4.303198,79.06436,42.354907,1
+retail_price,calibration,BEETROOT,Puttalam,statistical_single,success,,52,15.346154,1.096759,21.961505,11.574496,1
+retail_price,calibration,BEETROOT,Thambuththegama,naive,success,,52,16.105769,1.57938,24.623365,14.226607,1
+retail_price,calibration,BEETROOT,Thambuththegama,pooled_lgbm,success,,52,16.17584,1.586251,23.127232,13.740068,1
+retail_price,calibration,BEETROOT,Thambuththegama,seasonal_naive,success,,52,53.105769,5.20771,67.11328,42.726532,1
+retail_price,calibration,BEETROOT,Thambuththegama,statistical_single,success,,52,16.105769,1.57938,24.623365,14.226607,1
+retail_price,calibration,BRINJALS,Anuradhapura,naive,success,,52,17.769231,1.240493,25.473969,13.262988,1
+retail_price,calibration,BRINJALS,Anuradhapura,pooled_lgbm,success,,52,18.217146,1.271763,25.556793,13.532845,1
+retail_price,calibration,BRINJALS,Anuradhapura,seasonal_naive,success,,52,33.0,2.303774,45.787133,25.780955,1
+retail_price,calibration,BRINJALS,Anuradhapura,statistical_single,success,,52,17.769231,1.240493,25.473969,13.262989,1
+retail_price,calibration,BRINJALS,Badulla,naive,success,,52,14.5,1.219318,23.225483,10.95631,1
+retail_price,calibration,BRINJALS,Badulla,pooled_lgbm,success,,52,16.082575,1.352398,22.86628,11.858496,1
+retail_price,calibration,BRINJALS,Badulla,seasonal_naive,success,,52,34.403846,2.893051,47.156246,26.111376,1
+retail_price,calibration,BRINJALS,Badulla,statistical_single,success,,52,14.5,1.219318,23.225483,10.95631,1
+retail_price,calibration,BRINJALS,Colombo,naive,success,,52,11.998462,1.038717,19.499578,6.94482,1
+retail_price,calibration,BRINJALS,Colombo,pooled_lgbm,success,,52,12.392868,1.072861,19.495581,7.137249,1
+retail_price,calibration,BRINJALS,Colombo,seasonal_naive,success,,52,31.202308,2.70121,46.723422,19.83967,1
+retail_price,calibration,BRINJALS,Colombo,statistical_single,success,,52,11.998462,1.038717,19.499578,6.94482,1
+retail_price,calibration,BRINJALS,Dambulla,naive,success,,52,14.923077,1.044051,19.138915,12.458211,1
+retail_price,calibration,BRINJALS,Dambulla,pooled_lgbm,success,,52,14.667577,1.026176,19.143143,11.926752,1
+retail_price,calibration,BRINJALS,Dambulla,seasonal_naive,success,,52,30.528846,2.135865,39.583954,25.949119,1
+retail_price,calibration,BRINJALS,Dambulla,statistical_single,success,,52,14.918705,1.043745,19.14633,12.455154,1
+retail_price,calibration,BRINJALS,Embilipitiya,naive,success,,52,17.558846,1.14583,27.079634,12.992611,1
+retail_price,calibration,BRINJALS,Embilipitiya,pooled_lgbm,success,,52,19.545887,1.275497,28.235125,14.34146,1
+retail_price,calibration,BRINJALS,Embilipitiya,seasonal_naive,success,,52,39.658269,2.587962,51.258632,34.822777,1
+retail_price,calibration,BRINJALS,Embilipitiya,statistical_single,success,,52,17.985903,1.173698,27.283404,13.3192,1
+retail_price,calibration,BRINJALS,Hambanthota,naive,success,,52,14.923077,1.199403,21.213203,14.500541,1
+retail_price,calibration,BRINJALS,Hambanthota,pooled_lgbm,success,,52,16.053754,1.290278,21.353349,15.16185,1
+retail_price,calibration,BRINJALS,Hambanthota,seasonal_naive,success,,52,30.923077,2.485361,42.420967,30.080306,1
+retail_price,calibration,BRINJALS,Hambanthota,statistical_single,success,,52,15.132514,1.216236,21.281433,14.681564,1
+retail_price,calibration,BRINJALS,Kaluthara,naive,success,,52,19.615385,1.470597,27.25696,13.684174,1
+retail_price,calibration,BRINJALS,Kaluthara,pooled_lgbm,success,,52,18.924482,1.418799,26.053111,13.059153,1
+retail_price,calibration,BRINJALS,Kaluthara,seasonal_naive,success,,52,33.907885,2.542129,45.490888,25.919442,1
+retail_price,calibration,BRINJALS,Kaluthara,statistical_single,success,,52,19.615385,1.470597,27.25696,13.684174,1
+retail_price,calibration,BRINJALS,Kandy,naive,success,,52,14.615385,1.090889,22.226111,11.94663,1
+retail_price,calibration,BRINJALS,Kandy,pooled_lgbm,success,,52,16.492625,1.231006,22.533677,13.452823,1
+retail_price,calibration,BRINJALS,Kandy,seasonal_naive,success,,52,30.0,2.239193,46.211887,26.177268,1
+retail_price,calibration,BRINJALS,Kandy,statistical_single,success,,52,15.475296,1.155073,23.201186,12.768798,1
+retail_price,calibration,BRINJALS,Kurunegala,naive,success,,52,15.346538,1.467419,23.789728,11.90221,1
+retail_price,calibration,BRINJALS,Kurunegala,pooled_lgbm,success,,52,15.135459,1.447236,23.402696,11.477622,1
+retail_price,calibration,BRINJALS,Kurunegala,seasonal_naive,success,,52,28.59429,2.734154,35.223744,21.14126,1
+retail_price,calibration,BRINJALS,Kurunegala,statistical_single,success,,52,15.349764,1.467727,23.766491,11.90021,1
+retail_price,calibration,BRINJALS,Mathara,naive,success,,52,9.576923,0.997291,15.431121,7.43149,1
+retail_price,calibration,BRINJALS,Mathara,pooled_lgbm,success,,52,10.573621,1.101082,16.201005,8.343092,1
+retail_price,calibration,BRINJALS,Mathara,seasonal_naive,success,,52,39.783141,4.142811,46.958191,35.702175,1
+retail_price,calibration,BRINJALS,Mathara,statistical_single,success,,52,9.656602,1.005589,15.440453,7.495785,1
+retail_price,calibration,BRINJALS,Meegoda,naive,success,,52,12.269231,1.080126,20.177101,7.953831,1
+retail_price,calibration,BRINJALS,Meegoda,pooled_lgbm,success,,52,13.95673,1.228686,21.214086,8.973877,1
+retail_price,calibration,BRINJALS,Meegoda,seasonal_naive,success,,52,28.971154,2.550486,41.354297,20.359717,1
+retail_price,calibration,BRINJALS,Meegoda,statistical_single,success,,52,12.269231,1.080126,20.177101,7.953831,1
+retail_price,calibration,BRINJALS,Nuwaraeliya,naive,success,,52,13.615385,1.629568,21.739719,11.8166,1
+retail_price,calibration,BRINJALS,Nuwaraeliya,pooled_lgbm,success,,52,14.451561,1.729646,21.22087,12.150795,1
+retail_price,calibration,BRINJALS,Nuwaraeliya,seasonal_naive,success,,52,30.278846,3.623947,37.777658,27.75084,1
+retail_price,calibration,BRINJALS,Nuwaraeliya,statistical_single,success,,52,13.615385,1.629568,21.739719,11.8166,1
+retail_price,calibration,BRINJALS,Puttalam,naive,success,,52,15.615385,1.023032,22.59368,11.722736,1
+retail_price,calibration,BRINJALS,Puttalam,pooled_lgbm,success,,52,16.449263,1.077663,22.012843,12.278355,1
+retail_price,calibration,BRINJALS,Puttalam,seasonal_naive,success,,52,42.185897,2.763783,52.777614,31.051719,1
+retail_price,calibration,BRINJALS,Puttalam,statistical_single,success,,52,15.998363,1.048123,22.685646,12.041388,1
+retail_price,calibration,BRINJALS,Thambuththegama,naive,success,,52,17.307692,1.57758,24.014219,15.307003,1
+retail_price,calibration,BRINJALS,Thambuththegama,pooled_lgbm,success,,52,18.191621,1.658149,23.870122,15.640378,1
+retail_price,calibration,BRINJALS,Thambuththegama,seasonal_naive,success,,52,28.605769,2.607388,41.848772,29.425544,1
+retail_price,calibration,BRINJALS,Thambuththegama,statistical_single,success,,52,17.307692,1.57758,24.014219,15.307003,1
+retail_price,calibration,CABBAGE,Anuradhapura,naive,success,,52,15.384615,1.190859,21.342446,10.779595,1
+retail_price,calibration,CABBAGE,Anuradhapura,pooled_lgbm,success,,52,16.190828,1.253265,22.757592,11.108119,1
+retail_price,calibration,CABBAGE,Anuradhapura,seasonal_naive,success,,52,46.730769,3.617235,57.801051,32.556707,1
+retail_price,calibration,CABBAGE,Anuradhapura,statistical_single,success,,52,16.149228,1.250045,21.603134,11.416649,1
+retail_price,calibration,CABBAGE,Badulla,naive,success,,52,16.538462,1.636158,23.990775,13.181978,1
+retail_price,calibration,CABBAGE,Badulla,pooled_lgbm,success,,52,18.120102,1.79263,23.780413,14.410627,1
+retail_price,calibration,CABBAGE,Badulla,seasonal_naive,success,,52,47.217885,4.671288,57.650927,40.691328,1
+retail_price,calibration,CABBAGE,Badulla,statistical_single,success,,52,17.505007,1.731779,24.002417,13.919105,1
+retail_price,calibration,CABBAGE,Colombo,naive,success,,52,11.750962,1.275881,15.481531,7.468066,1
+retail_price,calibration,CABBAGE,Colombo,pooled_lgbm,success,,52,12.59826,1.367878,15.950587,7.810019,1
+retail_price,calibration,CABBAGE,Colombo,seasonal_naive,success,,52,44.7575,4.859623,54.499331,30.989191,1
+retail_price,calibration,CABBAGE,Colombo,statistical_single,success,,52,11.750962,1.275881,15.481531,7.468066,1
+retail_price,calibration,CABBAGE,Dambulla,naive,success,,52,11.730769,1.078931,14.913533,10.585736,1
+retail_price,calibration,CABBAGE,Dambulla,pooled_lgbm,success,,52,12.639832,1.162541,15.819774,11.168038,1
+retail_price,calibration,CABBAGE,Dambulla,seasonal_naive,success,,52,37.242436,3.425352,46.630504,31.860348,1
+retail_price,calibration,CABBAGE,Dambulla,statistical_single,success,,52,12.060854,1.10929,15.317562,10.802434,1
+retail_price,calibration,CABBAGE,Embilipitiya,naive,success,,52,12.114808,1.317125,20.148766,8.318877,1
+retail_price,calibration,CABBAGE,Embilipitiya,pooled_lgbm,success,,52,14.751951,1.603836,20.16956,9.990018,1
+retail_price,calibration,CABBAGE,Embilipitiya,seasonal_naive,success,,52,37.820385,4.111843,43.017474,29.462194,1
+retail_price,calibration,CABBAGE,Embilipitiya,statistical_single,success,,52,12.30455,1.337754,20.146182,8.456829,1
+retail_price,calibration,CABBAGE,Hambanthota,naive,success,,52,12.923077,1.005026,18.397436,10.920492,1
+retail_price,calibration,CABBAGE,Hambanthota,pooled_lgbm,success,,52,14.998346,1.166419,18.619162,12.308541,1
+retail_price,calibration,CABBAGE,Hambanthota,seasonal_naive,success,,52,49.057885,3.815224,59.343762,44.111527,1
+retail_price,calibration,CABBAGE,Hambanthota,statistical_single,success,,52,13.591228,1.056988,18.44001,11.459598,1
+retail_price,calibration,CABBAGE,Kaluthara,naive,success,,52,21.397308,2.163673,30.060406,16.854444,1
+retail_price,calibration,CABBAGE,Kaluthara,pooled_lgbm,success,,52,20.794022,2.10267,28.434775,16.065049,1
+retail_price,calibration,CABBAGE,Kaluthara,seasonal_naive,success,,52,41.952115,4.242154,49.30941,36.756749,1
+retail_price,calibration,CABBAGE,Kaluthara,statistical_single,success,,52,21.395092,2.163449,29.919977,16.828743,1
+retail_price,calibration,CABBAGE,Kandy,naive,success,,52,11.461538,1.306,17.628648,10.333705,1
+retail_price,calibration,CABBAGE,Kandy,pooled_lgbm,success,,52,13.675389,1.55826,17.585218,12.560877,1
+retail_price,calibration,CABBAGE,Kandy,seasonal_naive,success,,52,38.538462,4.391316,45.899556,38.434454,1
+retail_price,calibration,CABBAGE,Kandy,statistical_single,success,,52,11.461539,1.306,17.628648,10.333705,1
+retail_price,calibration,CABBAGE,Kurunegala,naive,success,,52,21.653269,1.897661,30.922553,15.481314,1
+retail_price,calibration,CABBAGE,Kurunegala,pooled_lgbm,success,,52,21.243778,1.861774,28.735864,15.206529,1
+retail_price,calibration,CABBAGE,Kurunegala,seasonal_naive,success,,52,46.245223,4.052865,54.109424,32.345025,1
+retail_price,calibration,CABBAGE,Kurunegala,statistical_single,success,,52,21.798008,1.910346,29.069986,15.71135,1
+retail_price,calibration,CABBAGE,Mathara,naive,success,,52,14.674038,1.490311,23.338156,12.099541,1
+retail_price,calibration,CABBAGE,Mathara,pooled_lgbm,success,,52,16.702732,1.696347,23.23419,13.504271,1
+retail_price,calibration,CABBAGE,Mathara,seasonal_naive,success,,52,30.352885,3.082671,39.11168,23.569769,1
+retail_price,calibration,CABBAGE,Mathara,statistical_single,success,,52,14.890807,1.512326,23.273426,12.26653,1
+retail_price,calibration,CABBAGE,Meegoda,naive,success,,52,9.230769,0.920943,15.481999,6.280149,1
+retail_price,calibration,CABBAGE,Meegoda,pooled_lgbm,success,,52,12.301964,1.227353,16.254394,8.017838,1
+retail_price,calibration,CABBAGE,Meegoda,seasonal_naive,success,,52,37.480769,3.739414,42.846152,26.933546,1
+retail_price,calibration,CABBAGE,Meegoda,statistical_single,success,,52,10.431417,1.040731,15.97607,7.082723,1
+retail_price,calibration,CABBAGE,Nuwaraeliya,naive,success,,52,7.769231,1.048037,15.023059,6.950353,1
+retail_price,calibration,CABBAGE,Nuwaraeliya,pooled_lgbm,success,,52,10.99534,1.483226,15.274645,10.373243,1
+retail_price,calibration,CABBAGE,Nuwaraeliya,seasonal_naive,success,,52,39.557692,5.336168,48.455149,40.264362,1
+retail_price,calibration,CABBAGE,Nuwaraeliya,statistical_single,success,,52,7.769231,1.048037,15.023059,6.950354,1
+retail_price,calibration,CABBAGE,Puttalam,naive,success,,52,14.384615,1.197562,21.368561,11.33996,1
+retail_price,calibration,CABBAGE,Puttalam,pooled_lgbm,success,,52,16.541554,1.377134,21.667232,13.072684,1
+retail_price,calibration,CABBAGE,Puttalam,seasonal_naive,success,,52,45.019231,3.747985,58.677082,34.457095,1
+retail_price,calibration,CABBAGE,Puttalam,statistical_single,success,,52,15.089031,1.256207,21.403378,12.011186,1
+retail_price,calibration,CABBAGE,Thambuththegama,naive,success,,52,17.371923,2.122144,24.974565,13.719184,1
+retail_price,calibration,CABBAGE,Thambuththegama,pooled_lgbm,success,,52,17.105516,2.0896,24.266306,13.541394,1
+retail_price,calibration,CABBAGE,Thambuththegama,seasonal_naive,success,,52,42.375865,5.176612,49.512186,40.835963,1
+retail_price,calibration,CABBAGE,Thambuththegama,statistical_single,success,,52,17.352658,2.119791,24.898642,13.717795,1
+retail_price,calibration,CARROT,Anuradhapura,naive,success,,52,24.833462,1.232631,34.406539,9.821075,1
+retail_price,calibration,CARROT,Anuradhapura,pooled_lgbm,success,,52,32.667738,1.621492,46.871145,11.759009,1
+retail_price,calibration,CARROT,Anuradhapura,seasonal_naive,success,,52,68.339808,3.392106,85.07636,27.576822,1
+retail_price,calibration,CARROT,Anuradhapura,statistical_single,success,,52,25.099047,1.245813,34.463678,9.900271,1
+retail_price,calibration,CARROT,Badulla,naive,success,,52,31.076923,1.696653,47.359106,13.493235,1
+retail_price,calibration,CARROT,Badulla,pooled_lgbm,success,,52,36.716258,2.004534,52.387719,15.319367,1
+retail_price,calibration,CARROT,Badulla,seasonal_naive,success,,52,59.294808,3.237217,79.886719,28.487669,1
+retail_price,calibration,CARROT,Badulla,statistical_single,success,,52,32.006653,1.747412,45.716702,14.159355,1
+retail_price,calibration,CARROT,Colombo,naive,success,,52,19.371346,1.335489,27.534746,8.392608,1
+retail_price,calibration,CARROT,Colombo,pooled_lgbm,success,,52,23.653834,1.63073,32.029945,9.666711,1
+retail_price,calibration,CARROT,Colombo,seasonal_naive,success,,52,65.049231,4.48459,82.405681,30.462221,1
+retail_price,calibration,CARROT,Colombo,statistical_single,success,,52,19.371346,1.335489,27.534746,8.392608,1
+retail_price,calibration,CARROT,Dambulla,naive,success,,52,25.769231,1.28285,36.896659,11.037771,1
+retail_price,calibration,CARROT,Dambulla,pooled_lgbm,success,,52,28.117403,1.399747,39.439475,11.722455,1
+retail_price,calibration,CARROT,Dambulla,seasonal_naive,success,,52,64.097179,3.1909,86.635436,31.260114,1
+retail_price,calibration,CARROT,Dambulla,statistical_single,success,,52,26.718819,1.330122,37.171685,11.355215,1
+retail_price,calibration,CARROT,Embilipitiya,naive,success,,52,31.183846,1.630661,46.367901,12.330474,1
+retail_price,calibration,CARROT,Embilipitiya,pooled_lgbm,success,,52,39.449942,2.062911,54.286829,14.829029,1
+retail_price,calibration,CARROT,Embilipitiya,seasonal_naive,success,,52,67.569327,3.533326,93.078568,30.026392,1
+retail_price,calibration,CARROT,Embilipitiya,statistical_single,success,,52,31.375786,1.640698,45.639959,12.551744,1
+retail_price,calibration,CARROT,Hambanthota,naive,success,,52,27.487115,1.379055,39.792206,12.057889,1
+retail_price,calibration,CARROT,Hambanthota,pooled_lgbm,success,,52,31.427098,1.576727,42.538613,13.330681,1
+retail_price,calibration,CARROT,Hambanthota,seasonal_naive,success,,52,70.243654,3.524191,93.995665,34.067092,1
+retail_price,calibration,CARROT,Hambanthota,statistical_single,success,,52,27.940658,1.401809,39.770229,12.317203,1
+retail_price,calibration,CARROT,Kaluthara,naive,success,,52,23.846154,1.475657,34.522461,10.670901,1
+retail_price,calibration,CARROT,Kaluthara,pooled_lgbm,success,,52,27.918056,1.727636,38.380595,12.029149,1
+retail_price,calibration,CARROT,Kaluthara,seasonal_naive,success,,52,62.269519,3.853385,81.736024,30.54153,1
+retail_price,calibration,CARROT,Kaluthara,statistical_single,success,,52,23.8598,1.476501,34.52206,10.675742,1
+retail_price,calibration,CARROT,Kandy,naive,success,,52,20.846154,1.281242,34.476302,9.285557,1
+retail_price,calibration,CARROT,Kandy,pooled_lgbm,success,,52,28.571546,1.756058,43.455784,11.639274,1
+retail_price,calibration,CARROT,Kandy,seasonal_naive,success,,52,71.961538,4.422885,95.537749,34.159282,1
+retail_price,calibration,CARROT,Kandy,statistical_single,success,,52,21.320475,1.310395,34.970355,9.441075,1
+retail_price,calibration,CARROT,Kurunegala,naive,success,,52,24.114615,1.65056,33.653978,11.438968,1
+retail_price,calibration,CARROT,Kurunegala,pooled_lgbm,success,,52,27.54577,1.88541,37.366903,12.127015,1
+retail_price,calibration,CARROT,Kurunegala,seasonal_naive,success,,52,65.501089,4.483317,79.518416,30.965845,1
+retail_price,calibration,CARROT,Kurunegala,statistical_single,success,,52,24.575199,1.682085,34.013963,11.493373,1
+retail_price,calibration,CARROT,Mathara,naive,success,,52,17.525769,0.959214,29.23661,6.86523,1
+retail_price,calibration,CARROT,Mathara,pooled_lgbm,success,,52,24.66982,1.35022,37.003297,9.356611,1
+retail_price,calibration,CARROT,Mathara,seasonal_naive,success,,52,82.877019,4.535996,98.356667,38.303897,1
+retail_price,calibration,CARROT,Mathara,statistical_single,success,,52,18.200375,0.996137,29.732399,7.131322,1
+retail_price,calibration,CARROT,Meegoda,naive,success,,52,26.25,1.485741,35.38334,11.36757,1
+retail_price,calibration,CARROT,Meegoda,pooled_lgbm,success,,52,29.362528,1.661909,40.051306,11.826018,1
+retail_price,calibration,CARROT,Meegoda,seasonal_naive,success,,52,63.403846,3.588636,83.846357,29.181227,1
+retail_price,calibration,CARROT,Meegoda,statistical_single,success,,52,26.918434,1.523574,35.803408,11.551566,1
+retail_price,calibration,CARROT,Nuwaraeliya,naive,success,,52,26.576923,1.827781,40.709572,12.968252,1
+retail_price,calibration,CARROT,Nuwaraeliya,pooled_lgbm,success,,52,29.518331,2.030071,42.596579,13.720686,1
+retail_price,calibration,CARROT,Nuwaraeliya,seasonal_naive,success,,52,73.509615,5.055494,90.054351,39.101819,1
+retail_price,calibration,CARROT,Nuwaraeliya,statistical_single,success,,52,27.360124,1.881644,40.775043,13.308693,1
+retail_price,calibration,CARROT,Puttalam,naive,success,,52,24.038462,1.449246,34.349449,9.994459,1
+retail_price,calibration,CARROT,Puttalam,pooled_lgbm,success,,52,26.959693,1.625363,38.987416,10.644254,1
+retail_price,calibration,CARROT,Puttalam,seasonal_naive,success,,52,63.961538,3.856154,77.121034,29.337319,1
+retail_price,calibration,CARROT,Puttalam,statistical_single,success,,52,24.210266,1.459604,34.256716,10.075731,1
+retail_price,calibration,CARROT,Thambuththegama,naive,success,,52,30.576923,1.849546,41.56494,13.184423,1
+retail_price,calibration,CARROT,Thambuththegama,pooled_lgbm,success,,52,32.987925,1.995383,43.119117,13.991247,1
+retail_price,calibration,CARROT,Thambuththegama,seasonal_naive,success,,52,68.548077,4.146356,87.921676,34.512323,1
+retail_price,calibration,CARROT,Thambuththegama,statistical_single,success,,52,30.576923,1.849546,41.56494,13.184423,1
+retail_price,calibration,GREEN BEANS,Anuradhapura,naive,success,,52,25.0,1.122281,35.542499,9.60956,1
+retail_price,calibration,GREEN BEANS,Anuradhapura,pooled_lgbm,success,,52,24.467298,1.098367,36.501115,9.121059,1
+retail_price,calibration,GREEN BEANS,Anuradhapura,seasonal_naive,success,,52,73.173077,3.28483,88.097957,30.236778,1
+retail_price,calibration,GREEN BEANS,Anuradhapura,statistical_single,success,,52,25.129091,1.128076,35.652092,9.669538,1
+retail_price,calibration,GREEN BEANS,Badulla,naive,success,,52,32.615385,1.476129,46.904883,18.16908,1
+retail_price,calibration,GREEN BEANS,Badulla,pooled_lgbm,success,,52,35.321729,1.598615,45.460928,18.924807,1
+retail_price,calibration,GREEN BEANS,Badulla,seasonal_naive,success,,52,73.974423,3.347984,91.939981,40.940555,1
+retail_price,calibration,GREEN BEANS,Badulla,statistical_single,success,,52,35.393084,1.601844,47.157318,19.560211,1
+retail_price,calibration,GREEN BEANS,Colombo,naive,success,,52,25.546731,1.238114,31.851847,11.850605,1
+retail_price,calibration,GREEN BEANS,Colombo,pooled_lgbm,success,,52,23.818789,1.15437,29.506758,11.188274,1
+retail_price,calibration,GREEN BEANS,Colombo,seasonal_naive,success,,52,63.258077,3.065781,76.549098,30.249948,1
+retail_price,calibration,GREEN BEANS,Colombo,statistical_single,success,,52,26.391803,1.27907,32.654212,12.289827,1
+retail_price,calibration,GREEN BEANS,Dambulla,naive,success,,52,32.269231,1.539177,44.907919,15.438155,1
+retail_price,calibration,GREEN BEANS,Dambulla,pooled_lgbm,success,,52,32.092077,1.530727,45.506933,15.226519,1
+retail_price,calibration,GREEN BEANS,Dambulla,seasonal_naive,success,,52,74.971154,3.575972,91.826146,37.659262,1
+retail_price,calibration,GREEN BEANS,Dambulla,statistical_single,success,,52,32.269231,1.539177,44.907919,15.438155,1
+retail_price,calibration,GREEN BEANS,Embilipitiya,naive,success,,52,35.205192,1.471739,45.316151,18.106659,1
+retail_price,calibration,GREEN BEANS,Embilipitiya,pooled_lgbm,success,,52,35.531052,1.485362,44.04848,17.709758,1
+retail_price,calibration,GREEN BEANS,Embilipitiya,seasonal_naive,success,,52,73.4925,3.072325,90.085093,37.660675,1
+retail_price,calibration,GREEN BEANS,Embilipitiya,statistical_single,success,,52,36.460721,1.524226,45.738748,18.372461,1
+retail_price,calibration,GREEN BEANS,Hambanthota,naive,success,,52,28.783846,1.330303,40.598426,14.523216,1
+retail_price,calibration,GREEN BEANS,Hambanthota,pooled_lgbm,success,,52,28.949056,1.337938,38.261618,14.499549,1
+retail_price,calibration,GREEN BEANS,Hambanthota,seasonal_naive,success,,52,76.646538,3.542372,93.511557,40.377115,1
+retail_price,calibration,GREEN BEANS,Hambanthota,statistical_single,success,,52,29.196517,1.349375,40.636371,14.852343,1
+retail_price,calibration,GREEN BEANS,Kaluthara,naive,success,,52,32.256538,1.379076,44.153412,15.521013,1
+retail_price,calibration,GREEN BEANS,Kaluthara,pooled_lgbm,success,,52,34.570616,1.478011,45.542963,16.254463,1
+retail_price,calibration,GREEN BEANS,Kaluthara,seasonal_naive,success,,52,76.746154,3.281158,95.715495,37.050711,1
+retail_price,calibration,GREEN BEANS,Kaluthara,statistical_single,success,,52,33.186032,1.418815,44.619321,15.947886,1
+retail_price,calibration,GREEN BEANS,Kandy,naive,success,,52,28.384615,1.072915,43.141984,14.505726,1
+retail_price,calibration,GREEN BEANS,Kandy,pooled_lgbm,success,,52,29.240055,1.10525,40.405788,15.042139,1
+retail_price,calibration,GREEN BEANS,Kandy,seasonal_naive,success,,52,73.769231,2.788417,94.963961,38.602684,1
+retail_price,calibration,GREEN BEANS,Kandy,statistical_single,success,,52,29.931722,1.131395,43.368765,15.319306,1
+retail_price,calibration,GREEN BEANS,Kurunegala,naive,success,,52,31.846346,1.65405,40.926921,15.966581,1
+retail_price,calibration,GREEN BEANS,Kurunegala,pooled_lgbm,success,,52,30.960336,1.608032,39.491765,15.479517,1
+retail_price,calibration,GREEN BEANS,Kurunegala,seasonal_naive,success,,52,63.125931,3.278664,77.908376,30.197184,1
+retail_price,calibration,GREEN BEANS,Kurunegala,statistical_single,success,,52,34.329194,1.783006,42.460745,17.255908,1
+retail_price,calibration,GREEN BEANS,Mathara,naive,success,,52,24.473846,1.29223,39.334141,10.485672,1
+retail_price,calibration,GREEN BEANS,Mathara,pooled_lgbm,success,,52,25.558178,1.349484,38.736358,10.689014,1
+retail_price,calibration,GREEN BEANS,Mathara,seasonal_naive,success,,52,74.534038,3.935432,95.778318,34.919741,1
+retail_price,calibration,GREEN BEANS,Mathara,statistical_single,success,,52,24.539069,1.295674,39.44566,10.51755,1
+retail_price,calibration,GREEN BEANS,Meegoda,naive,success,,52,35.115385,1.406353,47.020863,17.262136,1
+retail_price,calibration,GREEN BEANS,Meegoda,pooled_lgbm,success,,52,35.457444,1.420052,49.031575,16.98632,1
+retail_price,calibration,GREEN BEANS,Meegoda,seasonal_naive,success,,52,80.173077,3.21089,97.201406,40.715126,1
+retail_price,calibration,GREEN BEANS,Meegoda,statistical_single,success,,52,37.236801,1.491315,48.229749,18.134433,1
+retail_price,calibration,GREEN BEANS,Nuwaraeliya,naive,success,,52,27.269231,1.308398,44.354342,15.120805,1
+retail_price,calibration,GREEN BEANS,Nuwaraeliya,pooled_lgbm,success,,52,28.136919,1.35003,42.430087,15.482079,1
+retail_price,calibration,GREEN BEANS,Nuwaraeliya,seasonal_naive,success,,52,68.028846,3.264074,88.404759,38.598971,1
+retail_price,calibration,GREEN BEANS,Nuwaraeliya,statistical_single,success,,52,28.477485,1.366371,44.487262,15.628166,1
+retail_price,calibration,GREEN BEANS,Puttalam,naive,success,,52,24.910385,1.184141,37.585729,11.960671,1
+retail_price,calibration,GREEN BEANS,Puttalam,pooled_lgbm,success,,52,24.635589,1.171078,35.719085,11.764449,1
+retail_price,calibration,GREEN BEANS,Puttalam,seasonal_naive,success,,52,59.140962,2.811326,69.438407,28.121256,1
+retail_price,calibration,GREEN BEANS,Puttalam,statistical_single,success,,52,25.097245,1.193023,37.830986,12.132851,1
+retail_price,calibration,GREEN BEANS,Thambuththegama,naive,success,,52,35.192308,1.857004,48.309773,16.975125,1
+retail_price,calibration,GREEN BEANS,Thambuththegama,pooled_lgbm,success,,52,36.235638,1.912058,50.57746,17.075085,1
+retail_price,calibration,GREEN BEANS,Thambuththegama,seasonal_naive,success,,52,72.759615,3.839331,91.410199,36.768187,1
+retail_price,calibration,GREEN BEANS,Thambuththegama,statistical_single,success,,52,35.821499,1.890205,48.497652,17.241445,1
+retail_price,calibration,GREEN CHILLIES,Anuradhapura,naive,success,,52,51.769231,0.939741,77.445763,14.505985,1
+retail_price,calibration,GREEN CHILLIES,Anuradhapura,pooled_lgbm,success,,52,47.409964,0.86061,65.095249,12.983509,1
+retail_price,calibration,GREEN CHILLIES,Anuradhapura,seasonal_naive,success,,52,203.282115,3.69008,233.873276,50.56188,1
+retail_price,calibration,GREEN CHILLIES,Anuradhapura,statistical_single,success,,52,54.04692,0.981087,79.991645,15.101412,1
+retail_price,calibration,GREEN CHILLIES,Badulla,naive,success,,52,56.910385,1.431882,111.751715,15.260514,1
+retail_price,calibration,GREEN CHILLIES,Badulla,pooled_lgbm,success,,52,59.971074,1.508889,101.541797,16.31732,1
+retail_price,calibration,GREEN CHILLIES,Badulla,seasonal_naive,success,,52,192.609038,4.846099,235.773644,48.981326,1
+retail_price,calibration,GREEN CHILLIES,Badulla,statistical_single,success,,52,56.910385,1.431882,111.751714,15.260514,1
+retail_price,calibration,GREEN CHILLIES,Colombo,naive,success,,52,45.498654,0.998615,71.086882,12.65499,1
+retail_price,calibration,GREEN CHILLIES,Colombo,pooled_lgbm,success,,52,40.140881,0.881021,63.038174,11.231171,1
+retail_price,calibration,GREEN CHILLIES,Colombo,seasonal_naive,success,,52,194.1225,4.260644,230.906772,50.415996,1
+retail_price,calibration,GREEN CHILLIES,Colombo,statistical_single,success,,52,45.498654,0.998615,71.086882,12.654991,1
+retail_price,calibration,GREEN CHILLIES,Dambulla,naive,success,,52,55.615385,1.010267,90.678426,16.415681,1
+retail_price,calibration,GREEN CHILLIES,Dambulla,pooled_lgbm,success,,52,59.784629,1.086002,86.515709,17.010839,1
+retail_price,calibration,GREEN CHILLIES,Dambulla,seasonal_naive,success,,52,203.576923,3.698024,232.571504,54.721572,1
+retail_price,calibration,GREEN CHILLIES,Dambulla,statistical_single,success,,52,55.975921,1.016816,91.077925,16.499824,1
+retail_price,calibration,GREEN CHILLIES,Embilipitiya,naive,success,,52,60.188654,1.06673,91.176814,17.866922,1
+retail_price,calibration,GREEN CHILLIES,Embilipitiya,pooled_lgbm,success,,52,60.13798,1.065832,88.242485,17.543055,1
+retail_price,calibration,GREEN CHILLIES,Embilipitiya,seasonal_naive,success,,52,161.816538,2.867892,205.16702,45.551695,1
+retail_price,calibration,GREEN CHILLIES,Embilipitiya,statistical_single,success,,52,62.546147,1.108512,94.433966,18.39642,1
+retail_price,calibration,GREEN CHILLIES,Hambanthota,naive,success,,52,55.948462,1.125414,89.134861,18.076474,1
+retail_price,calibration,GREEN CHILLIES,Hambanthota,pooled_lgbm,success,,52,56.928774,1.145133,86.176239,17.350787,1
+retail_price,calibration,GREEN CHILLIES,Hambanthota,seasonal_naive,success,,52,168.410577,3.387611,203.096153,47.55143,1
+retail_price,calibration,GREEN CHILLIES,Hambanthota,statistical_single,success,,52,55.948462,1.125414,89.134861,18.076474,1
+retail_price,calibration,GREEN CHILLIES,Kaluthara,naive,success,,52,61.576923,1.335302,88.091406,18.005533,1
+retail_price,calibration,GREEN CHILLIES,Kaluthara,pooled_lgbm,success,,52,58.689155,1.272681,80.094811,17.38991,1
+retail_price,calibration,GREEN CHILLIES,Kaluthara,seasonal_naive,success,,52,170.224981,3.691347,221.803188,42.199513,1
+retail_price,calibration,GREEN CHILLIES,Kaluthara,statistical_single,success,,52,61.576923,1.335302,88.091406,18.005533,1
+retail_price,calibration,GREEN CHILLIES,Kandy,naive,success,,52,64.461538,1.104933,113.904143,17.706552,1
+retail_price,calibration,GREEN CHILLIES,Kandy,pooled_lgbm,success,,52,75.61818,1.296169,109.170017,19.75532,1
+retail_price,calibration,GREEN CHILLIES,Kandy,seasonal_naive,success,,52,229.076923,3.9266,292.370418,50.325545,1
+retail_price,calibration,GREEN CHILLIES,Kandy,statistical_single,success,,52,64.461539,1.104933,113.904143,17.706552,1
+retail_price,calibration,GREEN CHILLIES,Kurunegala,naive,success,,52,70.82,1.522653,100.538305,21.092724,1
+retail_price,calibration,GREEN CHILLIES,Kurunegala,pooled_lgbm,success,,52,62.587306,1.345647,87.319463,18.817799,1
+retail_price,calibration,GREEN CHILLIES,Kurunegala,seasonal_naive,success,,52,208.567404,4.484267,266.452522,51.133088,1
+retail_price,calibration,GREEN CHILLIES,Kurunegala,statistical_single,success,,52,70.76717,1.521517,100.528764,21.072102,1
+retail_price,calibration,GREEN CHILLIES,Mathara,naive,success,,52,49.236923,1.010461,77.332973,14.213803,1
+retail_price,calibration,GREEN CHILLIES,Mathara,pooled_lgbm,success,,52,47.865998,0.982326,70.898597,14.087218,1
+retail_price,calibration,GREEN CHILLIES,Mathara,seasonal_naive,success,,52,142.998173,2.934669,181.040038,40.460556,1
+retail_price,calibration,GREEN CHILLIES,Mathara,statistical_single,success,,52,53.299515,1.093835,81.256362,15.35738,1
+retail_price,calibration,GREEN CHILLIES,Meegoda,naive,success,,52,57.0,1.062966,90.882162,15.556405,1
+retail_price,calibration,GREEN CHILLIES,Meegoda,pooled_lgbm,success,,52,50.066145,0.93366,77.532324,14.113764,1
+retail_price,calibration,GREEN CHILLIES,Meegoda,seasonal_naive,success,,52,188.221154,3.510046,228.548692,51.527849,1
+retail_price,calibration,GREEN CHILLIES,Meegoda,statistical_single,success,,52,57.0,1.062966,90.882162,15.556405,1
+retail_price,calibration,GREEN CHILLIES,Nuwaraeliya,naive,success,,52,43.461538,1.044787,80.719838,12.817911,1
+retail_price,calibration,GREEN CHILLIES,Nuwaraeliya,pooled_lgbm,success,,52,49.512068,1.190238,68.459123,14.415937,1
+retail_price,calibration,GREEN CHILLIES,Nuwaraeliya,seasonal_naive,success,,52,177.25,4.260975,208.264671,48.551354,1
+retail_price,calibration,GREEN CHILLIES,Nuwaraeliya,statistical_single,success,,52,43.461539,1.044787,80.719839,12.817912,1
+retail_price,calibration,GREEN CHILLIES,Puttalam,naive,success,,52,54.730769,0.97774,89.602112,17.038149,1
+retail_price,calibration,GREEN CHILLIES,Puttalam,pooled_lgbm,success,,52,45.536381,0.813486,74.593409,14.909982,1
+retail_price,calibration,GREEN CHILLIES,Puttalam,seasonal_naive,success,,52,222.057692,3.966957,255.664932,62.728027,1
+retail_price,calibration,GREEN CHILLIES,Puttalam,statistical_single,success,,52,56.066912,1.001609,91.821522,17.738105,1
+retail_price,calibration,GREEN CHILLIES,Thambuththegama,naive,success,,52,55.016154,1.16998,74.496725,20.178055,1
+retail_price,calibration,GREEN CHILLIES,Thambuththegama,pooled_lgbm,success,,52,52.520623,1.11691,66.131269,19.17494,1
+retail_price,calibration,GREEN CHILLIES,Thambuththegama,seasonal_naive,success,,52,136.818846,2.909605,167.066578,42.099386,1
+retail_price,calibration,GREEN CHILLIES,Thambuththegama,statistical_single,success,,52,55.111496,1.172007,74.557376,20.210218,1
+retail_price,calibration,LADIES FINGERS,Anuradhapura,naive,success,,52,12.307692,1.342752,18.076759,9.922271,1
+retail_price,calibration,LADIES FINGERS,Anuradhapura,pooled_lgbm,success,,52,12.455996,1.358931,17.690784,10.284337,1
+retail_price,calibration,LADIES FINGERS,Anuradhapura,seasonal_naive,success,,52,30.884615,3.369467,39.598951,25.937111,1
+retail_price,calibration,LADIES FINGERS,Anuradhapura,statistical_single,success,,52,12.440009,1.357187,18.192512,10.034491,1
+retail_price,calibration,LADIES FINGERS,Badulla,naive,success,,52,8.795,0.85039,14.550455,7.040136,1
+retail_price,calibration,LADIES FINGERS,Badulla,pooled_lgbm,success,,52,10.445871,1.010013,14.096309,8.21272,1
+retail_price,calibration,LADIES FINGERS,Badulla,seasonal_naive,success,,52,16.935962,1.63754,22.862099,12.741232,1
+retail_price,calibration,LADIES FINGERS,Badulla,statistical_single,success,,52,9.331143,0.902229,14.048167,7.490652,1
+retail_price,calibration,LADIES FINGERS,Colombo,naive,success,,52,9.253269,1.14751,11.919049,6.065951,1
+retail_price,calibration,LADIES FINGERS,Colombo,pooled_lgbm,success,,52,8.98756,1.114559,11.87199,5.848534,1
+retail_price,calibration,LADIES FINGERS,Colombo,seasonal_naive,success,,52,24.029038,2.979871,29.430439,16.514872,1
+retail_price,calibration,LADIES FINGERS,Colombo,statistical_single,success,,52,9.253269,1.14751,11.919049,6.065951,1
+retail_price,calibration,LADIES FINGERS,Dambulla,naive,success,,52,10.423077,0.891933,14.648444,9.915367,1
+retail_price,calibration,LADIES FINGERS,Dambulla,pooled_lgbm,success,,52,10.60847,0.907797,13.990999,9.866137,1
+retail_price,calibration,LADIES FINGERS,Dambulla,seasonal_naive,success,,52,26.109038,2.234226,31.920741,23.27672,1
+retail_price,calibration,LADIES FINGERS,Dambulla,statistical_single,success,,52,10.507164,0.899128,14.701012,10.002091,1
+retail_price,calibration,LADIES FINGERS,Embilipitiya,naive,success,,52,10.189038,1.00298,16.329474,8.421763,1
+retail_price,calibration,LADIES FINGERS,Embilipitiya,pooled_lgbm,success,,52,11.571067,1.139023,16.155288,9.620814,1
+retail_price,calibration,LADIES FINGERS,Embilipitiya,seasonal_naive,success,,52,29.490577,2.902969,36.934028,24.066876,1
+retail_price,calibration,LADIES FINGERS,Embilipitiya,statistical_single,success,,52,10.612969,1.044711,16.360599,8.791053,1
+retail_price,calibration,LADIES FINGERS,Hambanthota,naive,success,,52,9.794808,0.955681,15.693218,9.788257,1
+retail_price,calibration,LADIES FINGERS,Hambanthota,pooled_lgbm,success,,52,11.413456,1.113613,15.709531,11.364034,1
+retail_price,calibration,LADIES FINGERS,Hambanthota,seasonal_naive,success,,52,24.890962,2.428615,31.802397,24.357485,1
+retail_price,calibration,LADIES FINGERS,Hambanthota,statistical_single,success,,52,10.70146,1.044143,16.054862,10.616493,1
+retail_price,calibration,LADIES FINGERS,Kaluthara,naive,success,,52,13.141154,1.221955,17.422255,10.165507,1
+retail_price,calibration,LADIES FINGERS,Kaluthara,pooled_lgbm,success,,52,13.210944,1.228444,16.894293,10.138995,1
+retail_price,calibration,LADIES FINGERS,Kaluthara,seasonal_naive,success,,52,23.852692,2.217987,30.832565,18.656913,1
+retail_price,calibration,LADIES FINGERS,Kaluthara,statistical_single,success,,52,13.043054,1.212833,16.862361,10.096795,1
+retail_price,calibration,LADIES FINGERS,Kandy,naive,success,,52,8.692308,1.08864,15.058859,7.802579,1
+retail_price,calibration,LADIES FINGERS,Kandy,pooled_lgbm,success,,52,10.820449,1.355172,14.829014,9.670215,1
+retail_price,calibration,LADIES FINGERS,Kandy,seasonal_naive,success,,52,26.576923,3.328541,32.347869,23.88212,1
+retail_price,calibration,LADIES FINGERS,Kandy,statistical_single,success,,52,8.809171,1.103276,15.067699,7.923646,1
+retail_price,calibration,LADIES FINGERS,Kurunegala,naive,success,,52,13.474423,1.461428,19.65431,11.413668,1
+retail_price,calibration,LADIES FINGERS,Kurunegala,pooled_lgbm,success,,52,13.35562,1.448543,18.831367,11.492589,1
+retail_price,calibration,LADIES FINGERS,Kurunegala,seasonal_naive,success,,52,24.721083,2.681234,30.257798,20.853731,1
+retail_price,calibration,LADIES FINGERS,Kurunegala,statistical_single,success,,52,13.671885,1.482845,19.540499,11.561062,1
+retail_price,calibration,LADIES FINGERS,Mathara,naive,success,,52,8.769231,0.93142,13.512888,6.247811,1
+retail_price,calibration,LADIES FINGERS,Mathara,pooled_lgbm,success,,52,9.208949,0.978125,13.234701,6.594604,1
+retail_price,calibration,LADIES FINGERS,Mathara,seasonal_naive,success,,52,21.012692,2.231854,28.552707,15.88128,1
+retail_price,calibration,LADIES FINGERS,Mathara,statistical_single,success,,52,9.086066,0.965073,13.650926,6.443482,1
+retail_price,calibration,LADIES FINGERS,Meegoda,naive,success,,52,5.5,0.793593,8.313566,4.032376,1
+retail_price,calibration,LADIES FINGERS,Meegoda,pooled_lgbm,success,,52,6.425875,0.927188,8.36015,4.527082,1
+retail_price,calibration,LADIES FINGERS,Meegoda,seasonal_naive,success,,52,21.096154,3.043958,25.103248,15.461459,1
+retail_price,calibration,LADIES FINGERS,Meegoda,statistical_single,success,,52,5.5,0.793593,8.313566,4.032376,1
+retail_price,calibration,LADIES FINGERS,Nuwaraeliya,naive,success,,52,8.615385,1.408702,14.528487,8.197038,1
+retail_price,calibration,LADIES FINGERS,Nuwaraeliya,pooled_lgbm,success,,52,10.481829,1.713885,14.076243,9.582242,1
+retail_price,calibration,LADIES FINGERS,Nuwaraeliya,seasonal_naive,success,,52,29.990385,4.903731,35.805263,26.957907,1
+retail_price,calibration,LADIES FINGERS,Nuwaraeliya,statistical_single,success,,52,8.800312,1.43894,14.585017,8.32711,1
+retail_price,calibration,LADIES FINGERS,Puttalam,naive,success,,52,9.701923,0.965967,14.794993,8.240265,1
+retail_price,calibration,LADIES FINGERS,Puttalam,pooled_lgbm,success,,52,11.07987,1.103161,14.245069,9.467508,1
+retail_price,calibration,LADIES FINGERS,Puttalam,seasonal_naive,success,,52,23.307692,2.320618,29.03796,20.411217,1
+retail_price,calibration,LADIES FINGERS,Puttalam,statistical_single,success,,52,9.792855,0.97502,14.620581,8.318917,1
+retail_price,calibration,LADIES FINGERS,Thambuththegama,naive,success,,52,14.278846,1.837443,20.466318,13.896582,1
+retail_price,calibration,LADIES FINGERS,Thambuththegama,pooled_lgbm,success,,52,13.81932,1.77831,19.01745,13.283191,1
+retail_price,calibration,LADIES FINGERS,Thambuththegama,seasonal_naive,success,,52,37.908654,4.878194,48.486405,36.872001,1
+retail_price,calibration,LADIES FINGERS,Thambuththegama,statistical_single,success,,52,14.278846,1.837443,20.466318,13.896582,1
+retail_price,calibration,LEEKS,Anuradhapura,naive,success,,52,21.692308,1.672115,26.990027,10.067886,1
+retail_price,calibration,LEEKS,Anuradhapura,pooled_lgbm,success,,52,21.206859,1.634695,25.468828,9.850542,1
+retail_price,calibration,LEEKS,Anuradhapura,seasonal_naive,success,,52,87.384615,6.735897,101.896629,46.094855,1
+retail_price,calibration,LEEKS,Anuradhapura,statistical_single,success,,52,22.253864,1.715402,27.527086,10.282897,1
+retail_price,calibration,LEEKS,Badulla,naive,success,,52,17.487308,1.379176,30.638794,8.540499,1
+retail_price,calibration,LEEKS,Badulla,pooled_lgbm,success,,52,20.297213,1.600785,30.661018,9.97252,1
+retail_price,calibration,LEEKS,Badulla,seasonal_naive,success,,52,83.256346,6.566198,97.939959,48.530848,1
+retail_price,calibration,LEEKS,Badulla,statistical_single,success,,52,18.746011,1.478446,30.802644,9.220736,1
+retail_price,calibration,LEEKS,Colombo,naive,success,,52,15.046154,1.517234,21.473098,7.278848,1
+retail_price,calibration,LEEKS,Colombo,pooled_lgbm,success,,52,16.101494,1.623653,21.659381,7.61525,1
+retail_price,calibration,LEEKS,Colombo,seasonal_naive,success,,52,87.572115,8.830653,100.123155,49.28575,1
+retail_price,calibration,LEEKS,Colombo,statistical_single,success,,52,15.046154,1.517234,21.473098,7.278848,1
+retail_price,calibration,LEEKS,Dambulla,naive,success,,52,23.076923,1.601534,32.926492,11.679331,1
+retail_price,calibration,LEEKS,Dambulla,pooled_lgbm,success,,52,21.881119,1.518545,30.462261,11.105669,1
+retail_price,calibration,LEEKS,Dambulla,seasonal_naive,success,,52,87.0,6.037781,102.015082,52.814451,1
+retail_price,calibration,LEEKS,Dambulla,statistical_single,success,,52,23.241323,1.612943,32.821974,11.784661,1
+retail_price,calibration,LEEKS,Embilipitiya,naive,success,,52,17.394615,1.189861,26.406471,9.520864,1
+retail_price,calibration,LEEKS,Embilipitiya,pooled_lgbm,success,,52,19.174852,1.311636,26.714998,10.313241,1
+retail_price,calibration,LEEKS,Embilipitiya,seasonal_naive,success,,52,89.255096,6.105403,100.401543,54.297091,1
+retail_price,calibration,LEEKS,Embilipitiya,statistical_single,success,,52,18.063335,1.235604,26.819271,9.901867,1
+retail_price,calibration,LEEKS,Hambanthota,naive,success,,52,18.666538,1.274338,27.313949,10.29978,1
+retail_price,calibration,LEEKS,Hambanthota,pooled_lgbm,success,,52,19.794877,1.351368,26.590267,10.783656,1
+retail_price,calibration,LEEKS,Hambanthota,seasonal_naive,success,,52,88.923269,6.070664,102.947263,56.685766,1
+retail_price,calibration,LEEKS,Hambanthota,statistical_single,success,,52,18.719537,1.277956,27.320289,10.322753,1
+retail_price,calibration,LEEKS,Kaluthara,naive,success,,52,17.128077,1.379124,25.809277,9.283926,1
+retail_price,calibration,LEEKS,Kaluthara,pooled_lgbm,success,,52,17.018269,1.370282,24.67737,9.379253,1
+retail_price,calibration,LEEKS,Kaluthara,seasonal_naive,success,,52,76.929712,6.19425,90.735691,51.464572,1
+retail_price,calibration,LEEKS,Kaluthara,statistical_single,success,,52,17.332291,1.395567,25.787959,9.433254,1
+retail_price,calibration,LEEKS,Kandy,naive,success,,52,22.538462,1.941291,37.748153,11.355731,1
+retail_price,calibration,LEEKS,Kandy,pooled_lgbm,success,,52,23.671858,2.038913,36.083709,11.957642,1
+retail_price,calibration,LEEKS,Kandy,seasonal_naive,success,,52,112.423077,9.683265,130.102031,67.665978,1
+retail_price,calibration,LEEKS,Kandy,statistical_single,success,,52,22.984892,1.979743,37.237419,11.642761,1
+retail_price,calibration,LEEKS,Kurunegala,naive,success,,52,21.718269,1.86218,30.599657,11.422777,1
+retail_price,calibration,LEEKS,Kurunegala,pooled_lgbm,success,,52,22.729464,1.948883,28.918464,11.785866,1
+retail_price,calibration,LEEKS,Kurunegala,seasonal_naive,success,,52,84.358275,7.233095,98.554429,45.72742,1
+retail_price,calibration,LEEKS,Kurunegala,statistical_single,success,,52,23.923911,2.051298,31.4727,12.586586,1
+retail_price,calibration,LEEKS,Mathara,naive,success,,52,21.8975,1.704931,38.829194,10.006912,1
+retail_price,calibration,LEEKS,Mathara,pooled_lgbm,success,,52,26.145328,2.035665,44.448627,11.363762,1
+retail_price,calibration,LEEKS,Mathara,seasonal_naive,success,,52,91.247404,7.104487,112.97201,54.106437,1
+retail_price,calibration,LEEKS,Mathara,statistical_single,success,,52,24.046855,1.872279,39.701541,11.009512,1
+retail_price,calibration,LEEKS,Meegoda,naive,success,,52,17.5,1.521484,25.168662,8.336772,1
+retail_price,calibration,LEEKS,Meegoda,pooled_lgbm,success,,52,18.399386,1.599678,25.099365,8.707639,1
+retail_price,calibration,LEEKS,Meegoda,seasonal_naive,success,,52,89.971154,7.822265,101.646175,51.602284,1
+retail_price,calibration,LEEKS,Meegoda,statistical_single,success,,52,18.270421,1.588466,25.67356,8.703422,1
+retail_price,calibration,LEEKS,Nuwaraeliya,naive,success,,52,15.884615,1.968476,26.137212,9.80802,1
+retail_price,calibration,LEEKS,Nuwaraeliya,pooled_lgbm,success,,52,16.916185,2.096312,24.691561,10.370439,1
+retail_price,calibration,LEEKS,Nuwaraeliya,seasonal_naive,success,,52,79.740385,9.881703,93.226861,60.954615,1
+retail_price,calibration,LEEKS,Nuwaraeliya,statistical_single,success,,52,16.253188,2.014151,26.421612,9.979828,1
+retail_price,calibration,LEEKS,Puttalam,naive,success,,52,17.692308,1.32055,23.346059,9.095765,1
+retail_price,calibration,LEEKS,Puttalam,pooled_lgbm,success,,52,17.091457,1.275702,21.598133,8.960044,1
+retail_price,calibration,LEEKS,Puttalam,seasonal_naive,success,,52,71.884615,5.365451,82.932317,40.211197,1
+retail_price,calibration,LEEKS,Puttalam,statistical_single,success,,52,19.392261,1.447434,24.670561,9.998562,1
+retail_price,calibration,LEEKS,Thambuththegama,naive,success,,52,18.317308,2.027273,25.777571,9.021344,1
+retail_price,calibration,LEEKS,Thambuththegama,pooled_lgbm,success,,52,19.45126,2.152773,25.187548,9.576542,1
+retail_price,calibration,LEEKS,Thambuththegama,seasonal_naive,success,,52,106.987981,11.840921,124.887075,67.685908,1
+retail_price,calibration,LEEKS,Thambuththegama,statistical_single,success,,52,18.317308,2.027273,25.777571,9.021344,1
+retail_price,calibration,PUMPKIN,Anuradhapura,naive,success,,52,7.384615,0.94966,10.076629,7.978835,1
+retail_price,calibration,PUMPKIN,Anuradhapura,pooled_lgbm,success,,52,8.915565,1.14654,11.063047,9.538262,1
+retail_price,calibration,PUMPKIN,Anuradhapura,seasonal_naive,success,,52,29.153846,3.749179,35.989315,28.020061,1
+retail_price,calibration,PUMPKIN,Anuradhapura,statistical_single,success,,52,7.384615,0.94966,10.076629,7.978835,1
+retail_price,calibration,PUMPKIN,Badulla,naive,success,,52,7.423077,0.850954,13.238929,7.582911,1
+retail_price,calibration,PUMPKIN,Badulla,pooled_lgbm,success,,52,9.118496,1.04531,13.780244,9.439696,1
+retail_price,calibration,PUMPKIN,Badulla,seasonal_naive,success,,52,37.243462,4.269451,50.233305,31.414757,1
+retail_price,calibration,PUMPKIN,Badulla,statistical_single,success,,52,7.244796,0.830516,12.828545,7.407193,1
+retail_price,calibration,PUMPKIN,Colombo,naive,success,,52,4.8475,0.705703,6.421395,4.466735,1
+retail_price,calibration,PUMPKIN,Colombo,pooled_lgbm,success,,52,6.294981,0.916429,7.950148,5.851941,1
+retail_price,calibration,PUMPKIN,Colombo,seasonal_naive,success,,52,25.812308,3.757778,36.356806,21.037809,1
+retail_price,calibration,PUMPKIN,Colombo,statistical_single,success,,52,4.8475,0.705703,6.421395,4.466735,1
+retail_price,calibration,PUMPKIN,Dambulla,naive,success,,52,6.961538,0.924322,8.675784,9.240038,1
+retail_price,calibration,PUMPKIN,Dambulla,pooled_lgbm,success,,52,8.257382,1.096379,10.057247,11.055476,1
+retail_price,calibration,PUMPKIN,Dambulla,seasonal_naive,success,,52,27.448846,3.644536,37.357628,30.999629,1
+retail_price,calibration,PUMPKIN,Dambulla,statistical_single,success,,52,6.961027,0.924254,8.674592,9.239136,1
+retail_price,calibration,PUMPKIN,Embilipitiya,naive,success,,52,10.216731,1.09481,14.560493,11.343255,1
+retail_price,calibration,PUMPKIN,Embilipitiya,pooled_lgbm,success,,52,11.7789,1.262209,15.03526,12.812423,1
+retail_price,calibration,PUMPKIN,Embilipitiya,seasonal_naive,success,,52,35.968269,3.854307,44.686404,32.719355,1
+retail_price,calibration,PUMPKIN,Embilipitiya,statistical_single,success,,52,10.594197,1.135259,13.974687,11.724318,1
+retail_price,calibration,PUMPKIN,Hambanthota,naive,success,,52,9.489615,0.938812,13.198228,12.462556,1
+retail_price,calibration,PUMPKIN,Hambanthota,pooled_lgbm,success,,52,11.212834,1.109291,13.848964,14.871084,1
+retail_price,calibration,PUMPKIN,Hambanthota,seasonal_naive,success,,52,31.106923,3.077423,42.511274,33.860057,1
+retail_price,calibration,PUMPKIN,Hambanthota,statistical_single,success,,52,9.438671,0.933772,12.935127,12.520289,1
+retail_price,calibration,PUMPKIN,Kaluthara,naive,success,,52,14.089615,1.827657,20.569515,15.716707,1
+retail_price,calibration,PUMPKIN,Kaluthara,pooled_lgbm,success,,52,14.572062,1.890239,20.326259,15.93958,1
+retail_price,calibration,PUMPKIN,Kaluthara,seasonal_naive,success,,52,24.58625,3.189245,33.16813,25.371532,1
+retail_price,calibration,PUMPKIN,Kaluthara,statistical_single,success,,52,13.899845,1.803041,19.983961,15.509596,1
+retail_price,calibration,PUMPKIN,Kandy,naive,success,,52,6.230769,0.968649,10.954451,7.281951,1
+retail_price,calibration,PUMPKIN,Kandy,pooled_lgbm,success,,52,9.483256,1.474288,12.35378,11.476608,1
+retail_price,calibration,PUMPKIN,Kandy,seasonal_naive,success,,52,24.730769,3.844699,35.722219,26.405339,1
+retail_price,calibration,PUMPKIN,Kandy,statistical_single,success,,52,6.230769,0.968649,10.954451,7.281951,1
+retail_price,calibration,PUMPKIN,Kurunegala,naive,success,,52,11.070385,1.92606,14.998875,13.730105,1
+retail_price,calibration,PUMPKIN,Kurunegala,pooled_lgbm,success,,52,11.61874,2.021465,14.420879,14.370662,1
+retail_price,calibration,PUMPKIN,Kurunegala,seasonal_naive,success,,52,26.967909,4.691962,33.957116,28.323847,1
+retail_price,calibration,PUMPKIN,Kurunegala,statistical_single,success,,52,11.070385,1.92606,14.998875,13.730105,1
+retail_price,calibration,PUMPKIN,Mathara,naive,success,,52,10.448269,1.170474,18.627064,8.18579,1
+retail_price,calibration,PUMPKIN,Mathara,pooled_lgbm,success,,52,12.02232,1.346809,18.399082,9.187113,1
+retail_price,calibration,PUMPKIN,Mathara,seasonal_naive,success,,52,23.890801,2.676383,26.749678,17.833147,1
+retail_price,calibration,PUMPKIN,Mathara,statistical_single,success,,52,10.899436,1.221017,17.21982,8.367788,1
+retail_price,calibration,PUMPKIN,Meegoda,naive,success,,52,5.096154,0.919473,8.032386,4.78881,1
+retail_price,calibration,PUMPKIN,Meegoda,pooled_lgbm,success,,52,7.405875,1.336205,9.636154,7.11938,1
+retail_price,calibration,PUMPKIN,Meegoda,seasonal_naive,success,,52,23.153846,4.177531,32.17985,20.343809,1
+retail_price,calibration,PUMPKIN,Meegoda,statistical_single,success,,52,5.096154,0.919473,8.032386,4.78881,1
+retail_price,calibration,PUMPKIN,Nuwaraeliya,naive,success,,52,5.307692,1.311729,11.916375,4.762921,1
+retail_price,calibration,PUMPKIN,Nuwaraeliya,pooled_lgbm,success,,52,8.840473,2.184812,13.758405,8.066037,1
+retail_price,calibration,PUMPKIN,Nuwaraeliya,seasonal_naive,success,,52,26.019231,6.430325,32.354148,23.619235,1
+retail_price,calibration,PUMPKIN,Nuwaraeliya,statistical_single,success,,52,5.611462,1.386802,12.005837,5.041953,1
+retail_price,calibration,PUMPKIN,Puttalam,naive,success,,52,7.230769,0.962121,10.193009,8.54169,1
+retail_price,calibration,PUMPKIN,Puttalam,pooled_lgbm,success,,52,10.194437,1.356465,12.327546,12.483508,1
+retail_price,calibration,PUMPKIN,Puttalam,seasonal_naive,success,,52,38.384615,5.107431,50.209391,37.388461,1
+retail_price,calibration,PUMPKIN,Puttalam,statistical_single,success,,52,7.230769,0.962121,10.193009,8.54169,1
+retail_price,calibration,PUMPKIN,Thambuththegama,naive,success,,52,10.769231,1.998532,15.163373,14.522691,1
+retail_price,calibration,PUMPKIN,Thambuththegama,pooled_lgbm,success,,52,11.793372,2.18859,15.835938,15.737915,1
+retail_price,calibration,PUMPKIN,Thambuththegama,seasonal_naive,success,,52,24.966346,4.633203,32.833697,30.858791,1
+retail_price,calibration,PUMPKIN,Thambuththegama,statistical_single,success,,52,10.769231,1.998532,15.163373,14.522691,1
+retail_price,calibration,SNAKE GOURD,Anuradhapura,naive,success,,52,15.384615,1.565049,21.697217,10.89252,1
+retail_price,calibration,SNAKE GOURD,Anuradhapura,pooled_lgbm,success,,52,14.377503,1.462598,20.756521,10.07262,1
+retail_price,calibration,SNAKE GOURD,Anuradhapura,seasonal_naive,success,,52,30.923077,3.145749,40.168874,22.917774,1
+retail_price,calibration,SNAKE GOURD,Anuradhapura,statistical_single,success,,52,15.384615,1.565049,21.697217,10.89252,1
+retail_price,calibration,SNAKE GOURD,Badulla,naive,success,,52,13.0,1.355835,21.133277,8.216489,1
+retail_price,calibration,SNAKE GOURD,Badulla,pooled_lgbm,success,,52,13.955303,1.455469,20.41312,8.596653,1
+retail_price,calibration,SNAKE GOURD,Badulla,seasonal_naive,success,,52,30.25,3.154924,37.388891,18.335633,1
+retail_price,calibration,SNAKE GOURD,Badulla,statistical_single,success,,52,13.11776,1.368117,20.786118,8.261567,1
+retail_price,calibration,SNAKE GOURD,Colombo,naive,success,,52,9.561923,1.199693,12.359564,6.234505,1
+retail_price,calibration,SNAKE GOURD,Colombo,pooled_lgbm,success,,52,10.60252,1.330252,12.845397,6.641946,1
+retail_price,calibration,SNAKE GOURD,Colombo,seasonal_naive,success,,52,23.722115,2.976311,29.655549,15.449985,1
+retail_price,calibration,SNAKE GOURD,Colombo,statistical_single,success,,52,9.561923,1.199693,12.359564,6.234505,1
+retail_price,calibration,SNAKE GOURD,Dambulla,naive,success,,52,13.384615,1.155538,20.226601,11.313989,1
+retail_price,calibration,SNAKE GOURD,Dambulla,pooled_lgbm,success,,52,12.656487,1.092677,19.826052,10.411709,1
+retail_price,calibration,SNAKE GOURD,Dambulla,seasonal_naive,success,,52,25.923077,2.238026,29.975489,22.402091,1
+retail_price,calibration,SNAKE GOURD,Dambulla,statistical_single,success,,52,13.03006,1.124929,20.013125,11.038732,1
+retail_price,calibration,SNAKE GOURD,Embilipitiya,naive,success,,52,14.503462,1.580516,20.279853,11.235996,1
+retail_price,calibration,SNAKE GOURD,Embilipitiya,pooled_lgbm,success,,52,15.200627,1.65649,19.768925,11.498342,1
+retail_price,calibration,SNAKE GOURD,Embilipitiya,seasonal_naive,success,,52,27.949808,3.045833,35.905557,21.817145,1
+retail_price,calibration,SNAKE GOURD,Embilipitiya,statistical_single,success,,52,14.503462,1.580516,20.279853,11.235996,1
+retail_price,calibration,SNAKE GOURD,Hambanthota,naive,success,,52,11.384615,1.129089,19.858895,10.387903,1
+retail_price,calibration,SNAKE GOURD,Hambanthota,pooled_lgbm,success,,52,12.532152,1.242898,19.422338,11.706178,1
+retail_price,calibration,SNAKE GOURD,Hambanthota,seasonal_naive,success,,52,33.948654,3.366916,42.400782,31.400099,1
+retail_price,calibration,SNAKE GOURD,Hambanthota,statistical_single,success,,52,12.06627,1.196693,19.587511,11.050222,1
+retail_price,calibration,SNAKE GOURD,Kaluthara,naive,success,,52,9.371923,1.221002,13.374127,6.969791,1
+retail_price,calibration,SNAKE GOURD,Kaluthara,pooled_lgbm,success,,52,10.299997,1.341915,13.773669,7.670709,1
+retail_price,calibration,SNAKE GOURD,Kaluthara,seasonal_naive,success,,52,22.082885,2.877024,28.345314,17.239387,1
+retail_price,calibration,SNAKE GOURD,Kaluthara,statistical_single,success,,52,9.394571,1.223953,13.264615,7.007268,1
+retail_price,calibration,SNAKE GOURD,Kandy,naive,success,,52,8.538462,1.103524,15.462113,7.262385,1
+retail_price,calibration,SNAKE GOURD,Kandy,pooled_lgbm,success,,52,10.371316,1.340405,16.01168,8.690818,1
+retail_price,calibration,SNAKE GOURD,Kandy,seasonal_naive,success,,52,21.807692,2.818459,25.577935,19.876741,1
+retail_price,calibration,SNAKE GOURD,Kandy,statistical_single,success,,52,8.76636,1.132978,15.538081,7.461593,1
+retail_price,calibration,SNAKE GOURD,Kurunegala,naive,success,,52,16.231154,1.923087,26.054297,12.402949,1
+retail_price,calibration,SNAKE GOURD,Kurunegala,pooled_lgbm,success,,52,16.901876,2.002555,24.102666,13.090901,1
+retail_price,calibration,SNAKE GOURD,Kurunegala,seasonal_naive,success,,52,28.266752,3.34908,34.323942,22.354591,1
+retail_price,calibration,SNAKE GOURD,Kurunegala,statistical_single,success,,52,15.948276,1.889572,24.616044,12.36952,1
+retail_price,calibration,SNAKE GOURD,Mathara,naive,success,,52,5.942308,1.03201,12.209575,4.357491,1
+retail_price,calibration,SNAKE GOURD,Mathara,pooled_lgbm,success,,52,8.575626,1.489343,12.638853,6.460032,1
+retail_price,calibration,SNAKE GOURD,Mathara,seasonal_naive,success,,52,21.224423,3.686081,26.033,17.215775,1
+retail_price,calibration,SNAKE GOURD,Mathara,statistical_single,success,,52,5.96014,1.035107,12.212606,4.370916,1
+retail_price,calibration,SNAKE GOURD,Meegoda,naive,success,,52,9.461538,0.976053,14.694321,6.203968,1
+retail_price,calibration,SNAKE GOURD,Meegoda,pooled_lgbm,success,,52,11.49461,1.185785,15.145753,7.403335,1
+retail_price,calibration,SNAKE GOURD,Meegoda,seasonal_naive,success,,52,26.038462,2.686131,31.944329,17.052113,1
+retail_price,calibration,SNAKE GOURD,Meegoda,statistical_single,success,,52,9.461539,0.976053,14.694321,6.203968,1
+retail_price,calibration,SNAKE GOURD,Nuwaraeliya,naive,success,,52,9.923077,1.526174,16.792856,8.880858,1
+retail_price,calibration,SNAKE GOURD,Nuwaraeliya,pooled_lgbm,success,,52,11.752146,1.807486,16.911222,10.474788,1
+retail_price,calibration,SNAKE GOURD,Nuwaraeliya,seasonal_naive,success,,52,23.336538,3.589171,27.891574,21.300406,1
+retail_price,calibration,SNAKE GOURD,Nuwaraeliya,statistical_single,success,,52,10.378337,1.596193,16.988549,9.267946,1
+retail_price,calibration,SNAKE GOURD,Puttalam,naive,success,,52,11.192308,1.103748,17.013663,8.670865,1
+retail_price,calibration,SNAKE GOURD,Puttalam,pooled_lgbm,success,,52,12.162319,1.199408,16.65896,9.234641,1
+retail_price,calibration,SNAKE GOURD,Puttalam,seasonal_naive,success,,52,30.634615,3.021085,38.694819,23.210057,1
+retail_price,calibration,SNAKE GOURD,Puttalam,statistical_single,success,,52,11.539417,1.137979,17.195538,8.892977,1
+retail_price,calibration,SNAKE GOURD,Thambuththegama,naive,success,,52,19.278846,2.819723,25.590385,16.744121,1
+retail_price,calibration,SNAKE GOURD,Thambuththegama,pooled_lgbm,success,,52,18.600372,2.720489,24.568672,16.074988,1
+retail_price,calibration,SNAKE GOURD,Thambuththegama,seasonal_naive,success,,52,26.575385,3.886914,35.285076,23.900551,1
+retail_price,calibration,SNAKE GOURD,Thambuththegama,statistical_single,success,,52,19.278846,2.819723,25.590385,16.744121,1
+retail_price,calibration,TOMATOES,Anuradhapura,naive,success,,52,22.076923,1.298348,38.193838,13.37902,1
+retail_price,calibration,TOMATOES,Anuradhapura,pooled_lgbm,success,,52,25.290153,1.487318,39.346038,15.715767,1
+retail_price,calibration,TOMATOES,Anuradhapura,seasonal_naive,success,,52,68.615385,4.035283,87.990384,42.914152,1
+retail_price,calibration,TOMATOES,Anuradhapura,statistical_single,success,,52,22.332715,1.313391,38.335535,13.567196,1
+retail_price,calibration,TOMATOES,Badulla,naive,success,,52,23.820385,1.585984,33.291399,18.041785,1
+retail_price,calibration,TOMATOES,Badulla,pooled_lgbm,success,,52,24.911884,1.658658,33.918626,19.340529,1
+retail_price,calibration,TOMATOES,Badulla,seasonal_naive,success,,52,69.140962,4.603473,91.058621,49.398442,1
+retail_price,calibration,TOMATOES,Badulla,statistical_single,success,,52,24.312293,1.618736,33.780074,18.326266,1
+retail_price,calibration,TOMATOES,Colombo,naive,success,,52,25.448077,1.468876,40.538076,13.944755,1
+retail_price,calibration,TOMATOES,Colombo,pooled_lgbm,success,,52,29.100258,1.679682,45.858495,15.035946,1
+retail_price,calibration,TOMATOES,Colombo,seasonal_naive,success,,52,82.663462,4.771377,105.820865,47.061819,1
+retail_price,calibration,TOMATOES,Colombo,statistical_single,success,,52,25.467386,1.46999,40.577221,13.961694,1
+retail_price,calibration,TOMATOES,Dambulla,naive,success,,52,25.615385,1.416998,36.592218,18.783901,1
+retail_price,calibration,TOMATOES,Dambulla,pooled_lgbm,success,,52,27.601878,1.526887,37.632245,19.754772,1
+retail_price,calibration,TOMATOES,Dambulla,seasonal_naive,success,,52,75.778846,4.191952,96.142536,51.001891,1
+retail_price,calibration,TOMATOES,Dambulla,statistical_single,success,,52,27.275923,1.508856,37.664856,19.853416,1
+retail_price,calibration,TOMATOES,Embilipitiya,naive,success,,52,27.659423,1.550396,40.846788,17.719027,1
+retail_price,calibration,TOMATOES,Embilipitiya,pooled_lgbm,success,,52,28.698407,1.608634,40.494034,19.19187,1
+retail_price,calibration,TOMATOES,Embilipitiya,seasonal_naive,success,,52,73.45125,4.117169,85.87031,51.417433,1
+retail_price,calibration,TOMATOES,Embilipitiya,statistical_single,success,,52,27.671225,1.551057,40.669204,17.851992,1
+retail_price,calibration,TOMATOES,Hambanthota,naive,success,,52,24.615385,1.397804,38.144839,21.485973,1
+retail_price,calibration,TOMATOES,Hambanthota,pooled_lgbm,success,,52,26.792809,1.521451,37.754258,25.357813,1
+retail_price,calibration,TOMATOES,Hambanthota,seasonal_naive,success,,52,75.057885,4.262221,93.826471,60.683556,1
+retail_price,calibration,TOMATOES,Hambanthota,statistical_single,success,,52,25.227976,1.432591,38.357994,22.12649,1
+retail_price,calibration,TOMATOES,Kaluthara,naive,success,,52,30.781923,1.624935,43.590109,18.426738,1
+retail_price,calibration,TOMATOES,Kaluthara,pooled_lgbm,success,,52,32.411065,1.710936,47.391965,18.427505,1
+retail_price,calibration,TOMATOES,Kaluthara,seasonal_naive,success,,52,79.626763,4.203387,103.07567,44.890315,1
+retail_price,calibration,TOMATOES,Kaluthara,statistical_single,success,,52,30.955826,1.634116,43.663704,18.565431,1
+retail_price,calibration,TOMATOES,Kandy,naive,success,,52,33.230769,1.688926,50.590361,20.372294,1
+retail_price,calibration,TOMATOES,Kandy,pooled_lgbm,success,,52,38.263792,1.944726,60.486087,22.985992,1
+retail_price,calibration,TOMATOES,Kandy,seasonal_naive,success,,52,91.423077,4.646503,119.714725,58.834131,1
+retail_price,calibration,TOMATOES,Kandy,statistical_single,success,,52,35.062914,1.782044,51.339408,21.441038,1
+retail_price,calibration,TOMATOES,Kurunegala,naive,success,,52,25.346538,1.699239,37.501987,15.99882,1
+retail_price,calibration,TOMATOES,Kurunegala,pooled_lgbm,success,,52,25.155119,1.686406,35.854876,16.59791,1
+retail_price,calibration,TOMATOES,Kurunegala,seasonal_naive,success,,52,70.674603,4.738044,84.812318,45.864674,1
+retail_price,calibration,TOMATOES,Kurunegala,statistical_single,success,,52,26.115702,1.750804,37.493086,17.294239,1
+retail_price,calibration,TOMATOES,Mathara,naive,success,,52,19.525962,1.368856,35.806625,13.249667,1
+retail_price,calibration,TOMATOES,Mathara,pooled_lgbm,success,,52,21.607303,1.514767,35.906657,14.874832,1
+retail_price,calibration,TOMATOES,Mathara,seasonal_naive,success,,52,73.218429,5.132934,89.382601,50.153587,1
+retail_price,calibration,TOMATOES,Mathara,statistical_single,success,,52,20.852562,1.461856,36.835233,13.961184,1
+retail_price,calibration,TOMATOES,Meegoda,naive,success,,52,23.076923,1.500232,35.797642,12.686736,1
+retail_price,calibration,TOMATOES,Meegoda,pooled_lgbm,success,,52,24.335646,1.582061,36.275363,13.73623,1
+retail_price,calibration,TOMATOES,Meegoda,seasonal_naive,success,,52,66.586538,4.328794,81.378892,39.640245,1
+retail_price,calibration,TOMATOES,Meegoda,statistical_single,success,,52,23.795643,1.546956,35.854293,13.24579,1
+retail_price,calibration,TOMATOES,Nuwaraeliya,naive,success,,52,19.038462,1.545756,32.430992,16.23003,1
+retail_price,calibration,TOMATOES,Nuwaraeliya,pooled_lgbm,success,,52,22.016437,1.787541,32.159547,19.259973,1
+retail_price,calibration,TOMATOES,Nuwaraeliya,seasonal_naive,success,,52,70.759615,5.74506,89.253299,52.376159,1
+retail_price,calibration,TOMATOES,Nuwaraeliya,statistical_single,success,,52,19.038462,1.545756,32.430992,16.23003,1
+retail_price,calibration,TOMATOES,Puttalam,naive,success,,52,23.403846,1.353636,33.84481,16.117219,1
+retail_price,calibration,TOMATOES,Puttalam,pooled_lgbm,success,,52,25.792564,1.491795,35.182827,18.04479,1
+retail_price,calibration,TOMATOES,Puttalam,seasonal_naive,success,,52,69.528846,4.021423,86.971343,44.53954,1
+retail_price,calibration,TOMATOES,Puttalam,statistical_single,success,,52,25.483519,1.473921,35.528411,17.277673,1
+retail_price,calibration,TOMATOES,Thambuththegama,naive,success,,52,27.5,1.899739,39.677183,20.710429,1
+retail_price,calibration,TOMATOES,Thambuththegama,pooled_lgbm,success,,52,28.365381,1.95952,39.909106,22.081586,1
+retail_price,calibration,TOMATOES,Thambuththegama,seasonal_naive,success,,52,73.759615,5.095418,93.429992,55.696568,1
+retail_price,calibration,TOMATOES,Thambuththegama,statistical_single,success,,52,28.267684,1.952771,40.250304,21.348676,1
+retail_price,test,ASH PLANTAINS,Anuradhapura,naive,success,,52,7.692308,1.216305,10.847171,6.731835,1
+retail_price,test,ASH PLANTAINS,Anuradhapura,pooled_lgbm,success,,52,8.01663,1.267587,10.444602,6.933239,1
+retail_price,test,ASH PLANTAINS,Anuradhapura,seasonal_naive,success,,52,16.878269,2.668786,20.372554,14.780282,1
+retail_price,test,ASH PLANTAINS,Anuradhapura,statistical_single,success,,52,7.757033,1.226539,10.326101,6.74619,1
+retail_price,test,ASH PLANTAINS,Badulla,naive,success,,52,4.230769,0.587859,8.064426,3.131845,1
+retail_price,test,ASH PLANTAINS,Badulla,pooled_lgbm,success,,52,6.574201,0.913475,8.431292,4.794783,1
+retail_price,test,ASH PLANTAINS,Badulla,seasonal_naive,success,,52,9.823427,1.36495,15.137771,7.399601,1
+retail_price,test,ASH PLANTAINS,Badulla,statistical_single,success,,52,5.334313,0.741195,9.1042,3.94529,1
+retail_price,test,ASH PLANTAINS,Colombo,naive,success,,52,4.662692,0.949072,6.345525,3.368587,1
+retail_price,test,ASH PLANTAINS,Colombo,pooled_lgbm,success,,52,4.842112,0.985592,6.458816,3.551728,1
+retail_price,test,ASH PLANTAINS,Colombo,seasonal_naive,success,,52,10.691635,2.176239,13.753263,7.719151,1
+retail_price,test,ASH PLANTAINS,Colombo,statistical_single,success,,52,4.614971,0.939359,6.320816,3.326292,1
+retail_price,test,ASH PLANTAINS,Dambulla,naive,success,,52,4.653846,0.716334,6.244998,3.879106,1
+retail_price,test,ASH PLANTAINS,Dambulla,pooled_lgbm,success,,52,4.792923,0.737741,6.504387,3.943291,1
+retail_price,test,ASH PLANTAINS,Dambulla,seasonal_naive,success,,52,16.557692,2.548609,21.851333,13.753684,1
+retail_price,test,ASH PLANTAINS,Dambulla,statistical_single,success,,52,4.454107,0.685589,5.971605,3.706939,1
+retail_price,test,ASH PLANTAINS,Embilipitiya,naive,success,,52,3.800962,0.843572,6.108074,4.176893,1
+retail_price,test,ASH PLANTAINS,Embilipitiya,pooled_lgbm,success,,52,5.075854,1.126518,6.252125,5.628139,1
+retail_price,test,ASH PLANTAINS,Embilipitiya,seasonal_naive,success,,52,12.073462,2.679543,15.118763,12.906857,1
+retail_price,test,ASH PLANTAINS,Embilipitiya,statistical_single,success,,52,3.980519,0.883423,6.142259,4.376775,1
+retail_price,test,ASH PLANTAINS,Hambanthota,naive,success,,52,5.512692,0.756444,11.02844,6.081272,1
+retail_price,test,ASH PLANTAINS,Hambanthota,pooled_lgbm,success,,52,6.64473,0.91178,11.574612,7.32561,1
+retail_price,test,ASH PLANTAINS,Hambanthota,seasonal_naive,success,,52,16.070577,2.205181,21.940763,19.505434,1
+retail_price,test,ASH PLANTAINS,Hambanthota,statistical_single,success,,52,6.458744,0.88626,11.258909,7.18253,1
+retail_price,test,ASH PLANTAINS,Kaluthara,naive,success,,52,9.564231,1.746085,17.933256,7.249403,1
+retail_price,test,ASH PLANTAINS,Kaluthara,pooled_lgbm,success,,52,11.333987,2.069179,17.807892,8.853312,1
+retail_price,test,ASH PLANTAINS,Kaluthara,seasonal_naive,success,,52,15.257981,2.785559,21.533024,12.117891,1
+retail_price,test,ASH PLANTAINS,Kaluthara,statistical_single,success,,52,9.757051,1.781287,17.698087,7.373666,1
+retail_price,test,ASH PLANTAINS,Kandy,naive,success,,52,2.846154,0.652349,6.300183,2.21896,1
+retail_price,test,ASH PLANTAINS,Kandy,pooled_lgbm,success,,52,5.034944,1.154027,6.953302,3.905076,1
+retail_price,test,ASH PLANTAINS,Kandy,seasonal_naive,success,,52,17.846154,4.090402,23.922953,14.111388,1
+retail_price,test,ASH PLANTAINS,Kandy,statistical_single,success,,52,2.846154,0.652349,6.300183,2.21896,1
+retail_price,test,ASH PLANTAINS,Kurunegala,naive,success,,52,5.576923,0.961666,10.254213,4.603141,1
+retail_price,test,ASH PLANTAINS,Kurunegala,pooled_lgbm,success,,52,7.055077,1.216554,10.392964,5.889367,1
+retail_price,test,ASH PLANTAINS,Kurunegala,seasonal_naive,success,,52,14.589788,2.515816,19.673855,12.705022,1
+retail_price,test,ASH PLANTAINS,Kurunegala,statistical_single,success,,52,6.079559,1.048339,9.910524,5.114421,1
+retail_price,test,ASH PLANTAINS,Mathara,naive,success,,52,6.987308,1.426094,10.757928,7.150816,1
+retail_price,test,ASH PLANTAINS,Mathara,pooled_lgbm,success,,52,7.418294,1.514057,10.211748,7.35599,1
+retail_price,test,ASH PLANTAINS,Mathara,seasonal_naive,success,,52,24.136154,4.926134,28.426354,22.798628,1
+retail_price,test,ASH PLANTAINS,Mathara,statistical_single,success,,52,6.987308,1.426094,10.757928,7.150816,1
+retail_price,test,ASH PLANTAINS,Meegoda,naive,success,,52,2.807692,0.904131,5.132059,2.020307,1
+retail_price,test,ASH PLANTAINS,Meegoda,pooled_lgbm,success,,52,5.525518,1.779323,6.713917,3.84236,1
+retail_price,test,ASH PLANTAINS,Meegoda,seasonal_naive,success,,52,10.833269,3.48852,13.213025,7.754598,1
+retail_price,test,ASH PLANTAINS,Meegoda,statistical_single,success,,52,2.864898,0.922552,5.158267,2.062123,1
+retail_price,test,ASH PLANTAINS,Nuwaraeliya,naive,success,,52,2.769231,1.057862,6.089082,2.528519,1
+retail_price,test,ASH PLANTAINS,Nuwaraeliya,pooled_lgbm,success,,52,5.326363,2.034702,6.846258,4.876529,1
+retail_price,test,ASH PLANTAINS,Nuwaraeliya,seasonal_naive,success,,52,11.653846,4.451838,14.290933,10.593212,1
+retail_price,test,ASH PLANTAINS,Nuwaraeliya,statistical_single,success,,52,3.189349,1.21835,6.256972,2.909364,1
+retail_price,test,ASH PLANTAINS,Puttalam,naive,success,,52,4.576923,0.771258,9.26947,4.258118,1
+retail_price,test,ASH PLANTAINS,Puttalam,pooled_lgbm,success,,52,6.231141,1.05001,9.148934,5.65534,1
+retail_price,test,ASH PLANTAINS,Puttalam,seasonal_naive,success,,52,16.641026,2.804181,20.385285,15.859581,1
+retail_price,test,ASH PLANTAINS,Puttalam,statistical_single,success,,52,5.818388,0.980457,9.666437,5.305633,1
+retail_price,test,ASH PLANTAINS,Thambuththegama,naive,success,,52,5.208462,1.985329,7.583805,5.637924,1
+retail_price,test,ASH PLANTAINS,Thambuththegama,pooled_lgbm,success,,52,5.632711,2.147042,7.484782,6.142241,1
+retail_price,test,ASH PLANTAINS,Thambuththegama,seasonal_naive,success,,52,12.091346,4.608905,16.896528,13.577675,1
+retail_price,test,ASH PLANTAINS,Thambuththegama,statistical_single,success,,52,5.186534,1.976971,7.476129,5.617555,1
+retail_price,test,BEETROOT,Anuradhapura,naive,success,,52,22.615385,1.293209,31.263445,14.455789,1
+retail_price,test,BEETROOT,Anuradhapura,pooled_lgbm,success,,52,21.509566,1.229976,30.778041,13.288668,1
+retail_price,test,BEETROOT,Anuradhapura,seasonal_naive,success,,52,48.493462,2.772988,62.086558,30.085862,1
+retail_price,test,BEETROOT,Anuradhapura,statistical_single,success,,52,22.542254,1.289028,31.179171,14.386504,1
+retail_price,test,BEETROOT,Badulla,naive,success,,52,15.0,1.055322,28.724639,8.376453,1
+retail_price,test,BEETROOT,Badulla,pooled_lgbm,success,,52,15.497387,1.090316,26.266579,8.979851,1
+retail_price,test,BEETROOT,Badulla,seasonal_naive,success,,52,42.36014,2.98024,53.28463,26.245537,1
+retail_price,test,BEETROOT,Badulla,statistical_single,success,,52,15.47522,1.088756,28.705422,8.707774,1
+retail_price,test,BEETROOT,Colombo,naive,success,,52,12.649615,1.092262,20.295223,7.016164,1
+retail_price,test,BEETROOT,Colombo,pooled_lgbm,success,,52,12.852898,1.109815,19.319575,7.432086,1
+retail_price,test,BEETROOT,Colombo,seasonal_naive,success,,52,40.587019,3.504585,51.979608,24.20751,1
+retail_price,test,BEETROOT,Colombo,statistical_single,success,,52,12.649615,1.092262,20.295223,7.016164,1
+retail_price,test,BEETROOT,Dambulla,naive,success,,52,15.102115,1.06405,20.190567,10.604922,1
+retail_price,test,BEETROOT,Dambulla,pooled_lgbm,success,,52,14.806281,1.043206,19.226335,10.357352,1
+retail_price,test,BEETROOT,Dambulla,seasonal_naive,success,,52,44.530192,3.137465,53.466415,33.923571,1
+retail_price,test,BEETROOT,Dambulla,statistical_single,success,,52,15.093268,1.063427,20.189073,10.598761,1
+retail_price,test,BEETROOT,Embilipitiya,naive,success,,52,20.377885,1.539268,35.373501,11.156514,1
+retail_price,test,BEETROOT,Embilipitiya,pooled_lgbm,success,,52,20.505559,1.548912,33.90806,11.465212,1
+retail_price,test,BEETROOT,Embilipitiya,seasonal_naive,success,,52,57.673558,4.356441,76.721471,34.984379,1
+retail_price,test,BEETROOT,Embilipitiya,statistical_single,success,,52,20.377885,1.539268,35.373501,11.156514,1
+retail_price,test,BEETROOT,Hambanthota,naive,success,,52,16.0,0.995156,23.075932,11.389429,1
+retail_price,test,BEETROOT,Hambanthota,pooled_lgbm,success,,52,15.028078,0.934705,20.701283,10.89575,1
+retail_price,test,BEETROOT,Hambanthota,seasonal_naive,success,,52,38.305769,2.382514,47.21131,30.22448,1
+retail_price,test,BEETROOT,Hambanthota,statistical_single,success,,52,16.306588,1.014225,22.947418,11.648906,1
+retail_price,test,BEETROOT,Kaluthara,naive,success,,52,15.269231,1.223254,29.686147,9.979385,1
+retail_price,test,BEETROOT,Kaluthara,pooled_lgbm,success,,52,15.87229,1.271566,27.914829,10.39532,1
+retail_price,test,BEETROOT,Kaluthara,seasonal_naive,success,,52,39.306538,3.148939,52.748109,24.253215,1
+retail_price,test,BEETROOT,Kaluthara,statistical_single,success,,52,15.269231,1.223254,29.686147,9.979385,1
+retail_price,test,BEETROOT,Kandy,naive,success,,52,15.846154,1.433615,26.981475,11.357306,1
+retail_price,test,BEETROOT,Kandy,pooled_lgbm,success,,52,17.830157,1.61311,26.506347,13.048856,1
+retail_price,test,BEETROOT,Kandy,seasonal_naive,success,,52,44.346154,4.012035,53.207142,35.722042,1
+retail_price,test,BEETROOT,Kandy,statistical_single,success,,52,15.846154,1.433615,26.981475,11.357306,1
+retail_price,test,BEETROOT,Kurunegala,naive,success,,52,13.776923,1.03889,23.153342,8.385235,1
+retail_price,test,BEETROOT,Kurunegala,pooled_lgbm,success,,52,14.983775,1.129896,21.667703,9.238773,1
+retail_price,test,BEETROOT,Kurunegala,seasonal_naive,success,,52,53.752692,4.053382,62.176893,36.554056,1
+retail_price,test,BEETROOT,Kurunegala,statistical_single,success,,52,14.029716,1.057952,23.039971,8.497622,1
+retail_price,test,BEETROOT,Mathara,naive,success,,52,13.596154,1.215077,21.885829,9.440059,1
+retail_price,test,BEETROOT,Mathara,pooled_lgbm,success,,52,12.853083,1.14867,20.273884,8.838974,1
+retail_price,test,BEETROOT,Mathara,seasonal_naive,success,,52,36.30921,3.244925,45.588622,23.578465,1
+retail_price,test,BEETROOT,Mathara,statistical_single,success,,52,13.596154,1.215077,21.885829,9.440059,1
+retail_price,test,BEETROOT,Meegoda,naive,success,,52,15.461538,1.37755,27.925022,9.213861,1
+retail_price,test,BEETROOT,Meegoda,pooled_lgbm,success,,52,15.41402,1.373317,27.065466,9.405358,1
+retail_price,test,BEETROOT,Meegoda,seasonal_naive,success,,52,44.881346,3.998716,55.475743,30.369993,1
+retail_price,test,BEETROOT,Meegoda,statistical_single,success,,52,15.461538,1.37755,27.925022,9.213861,1
+retail_price,test,BEETROOT,Nuwaraeliya,naive,success,,52,10.615385,1.195031,16.997737,9.682337,1
+retail_price,test,BEETROOT,Nuwaraeliya,pooled_lgbm,success,,52,11.442539,1.288149,16.216374,10.375912,1
+retail_price,test,BEETROOT,Nuwaraeliya,seasonal_naive,success,,52,34.423077,3.875192,39.577577,31.066474,1
+retail_price,test,BEETROOT,Nuwaraeliya,statistical_single,success,,52,11.099948,1.249581,17.045835,10.176137,1
+retail_price,test,BEETROOT,Puttalam,naive,success,,52,14.211538,1.01567,22.760036,10.693034,1
+retail_price,test,BEETROOT,Puttalam,pooled_lgbm,success,,52,14.041818,1.003541,21.788028,10.75085,1
+retail_price,test,BEETROOT,Puttalam,seasonal_naive,success,,52,50.903846,3.637996,62.885274,40.937239,1
+retail_price,test,BEETROOT,Puttalam,statistical_single,success,,52,14.211539,1.01567,22.760036,10.693034,1
+retail_price,test,BEETROOT,Thambuththegama,naive,success,,52,17.384615,1.704787,25.261868,13.668709,1
+retail_price,test,BEETROOT,Thambuththegama,pooled_lgbm,success,,52,17.424099,1.708659,24.490805,13.783402,1
+retail_price,test,BEETROOT,Thambuththegama,seasonal_naive,success,,52,45.0,4.412834,59.749373,35.691641,1
+retail_price,test,BEETROOT,Thambuththegama,statistical_single,success,,52,17.384615,1.704787,25.261868,13.668709,1
+retail_price,test,BRINJALS,Anuradhapura,naive,success,,52,17.269231,1.205588,23.232313,13.45934,1
+retail_price,test,BRINJALS,Anuradhapura,pooled_lgbm,success,,52,17.785131,1.241603,22.730871,13.687405,1
+retail_price,test,BRINJALS,Anuradhapura,seasonal_naive,success,,52,35.298077,2.464205,49.679018,24.693167,1
+retail_price,test,BRINJALS,Anuradhapura,statistical_single,success,,52,17.269231,1.205588,23.232313,13.45934,1
+retail_price,test,BRINJALS,Badulla,naive,success,,52,17.692308,1.487762,32.14543,12.044307,1
+retail_price,test,BRINJALS,Badulla,pooled_lgbm,success,,52,19.428461,1.633757,32.144481,13.380022,1
+retail_price,test,BRINJALS,Badulla,seasonal_naive,success,,52,37.246503,3.132092,64.09705,24.314752,1
+retail_price,test,BRINJALS,Badulla,statistical_single,success,,52,17.692308,1.487762,32.14543,12.044307,1
+retail_price,test,BRINJALS,Colombo,naive,success,,52,15.814615,1.369084,24.333824,9.012511,1
+retail_price,test,BRINJALS,Colombo,pooled_lgbm,success,,52,16.177564,1.400505,23.522659,9.354284,1
+retail_price,test,BRINJALS,Colombo,seasonal_naive,success,,52,33.700288,2.917462,55.785624,18.39841,1
+retail_price,test,BRINJALS,Colombo,statistical_single,success,,52,15.814615,1.369084,24.333824,9.012511,1
+retail_price,test,BRINJALS,Dambulla,naive,success,,52,18.5,1.2943,27.680874,13.497632,1
+retail_price,test,BRINJALS,Dambulla,pooled_lgbm,success,,52,19.361188,1.354551,27.47761,14.140718,1
+retail_price,test,BRINJALS,Dambulla,seasonal_naive,success,,52,33.278846,2.328261,48.228074,23.212071,1
+retail_price,test,BRINJALS,Dambulla,statistical_single,success,,52,18.543471,1.297342,27.74853,13.518871,1
+retail_price,test,BRINJALS,Embilipitiya,naive,success,,52,20.3625,1.328787,26.950849,19.327914,1
+retail_price,test,BRINJALS,Embilipitiya,pooled_lgbm,success,,52,20.75279,1.354256,25.94667,19.081071,1
+retail_price,test,BRINJALS,Embilipitiya,seasonal_naive,success,,52,35.844904,2.339115,46.167563,28.186598,1
+retail_price,test,BRINJALS,Embilipitiya,statistical_single,success,,52,20.491758,1.337221,26.884411,19.378086,1
+retail_price,test,BRINJALS,Hambanthota,naive,success,,52,15.563846,1.250903,22.05554,14.288249,1
+retail_price,test,BRINJALS,Hambanthota,pooled_lgbm,success,,52,15.999454,1.285914,21.163063,14.809582,1
+retail_price,test,BRINJALS,Hambanthota,seasonal_naive,success,,52,27.033077,2.172713,44.157035,21.305573,1
+retail_price,test,BRINJALS,Hambanthota,statistical_single,success,,52,15.795198,1.269498,22.226879,14.470131,1
+retail_price,test,BRINJALS,Kaluthara,naive,success,,52,22.230769,1.666677,32.096939,16.229418,1
+retail_price,test,BRINJALS,Kaluthara,pooled_lgbm,success,,52,21.09405,1.581455,30.351824,15.085007,1
+retail_price,test,BRINJALS,Kaluthara,seasonal_naive,success,,52,37.426346,2.805914,56.355577,25.04219,1
+retail_price,test,BRINJALS,Kaluthara,statistical_single,success,,52,22.230769,1.666677,32.096939,16.229418,1
+retail_price,test,BRINJALS,Kandy,naive,success,,52,18.076923,1.349257,32.337166,13.509299,1
+retail_price,test,BRINJALS,Kandy,pooled_lgbm,success,,52,19.343944,1.443828,31.944896,14.395144,1
+retail_price,test,BRINJALS,Kandy,seasonal_naive,success,,52,33.769231,2.520528,52.302375,24.695268,1
+retail_price,test,BRINJALS,Kandy,statistical_single,success,,52,18.448308,1.376977,32.698672,14.114915,1
+retail_price,test,BRINJALS,Kurunegala,naive,success,,52,16.167308,1.5459,26.28954,12.189444,1
+retail_price,test,BRINJALS,Kurunegala,pooled_lgbm,success,,52,15.802168,1.510986,23.817509,11.904564,1
+retail_price,test,BRINJALS,Kurunegala,seasonal_naive,success,,52,27.254269,2.606023,41.398802,19.508561,1
+retail_price,test,BRINJALS,Kurunegala,statistical_single,success,,52,16.186743,1.547758,26.285888,12.203585,1
+retail_price,test,BRINJALS,Mathara,naive,success,,52,15.115385,1.574038,24.080176,12.09764,1
+retail_price,test,BRINJALS,Mathara,pooled_lgbm,success,,52,14.312084,1.490387,22.540975,11.147615,1
+retail_price,test,BRINJALS,Mathara,seasonal_naive,success,,52,34.066783,3.547539,45.106009,25.612116,1
+retail_price,test,BRINJALS,Mathara,statistical_single,success,,52,15.157442,1.578418,24.12626,12.100159,1
+retail_price,test,BRINJALS,Meegoda,naive,success,,52,17.795,1.566589,27.992539,11.521809,1
+retail_price,test,BRINJALS,Meegoda,pooled_lgbm,success,,52,17.535672,1.543759,26.757113,11.54933,1
+retail_price,test,BRINJALS,Meegoda,seasonal_naive,success,,52,30.637885,2.697217,56.185616,17.532476,1
+retail_price,test,BRINJALS,Meegoda,statistical_single,success,,52,17.795,1.566589,27.99254,11.521809,1
+retail_price,test,BRINJALS,Nuwaraeliya,naive,success,,52,16.576923,1.984022,25.70992,13.870198,1
+retail_price,test,BRINJALS,Nuwaraeliya,pooled_lgbm,success,,52,18.404994,2.202816,26.495311,15.237723,1
+retail_price,test,BRINJALS,Nuwaraeliya,seasonal_naive,success,,52,36.807692,4.405357,50.978879,28.121603,1
+retail_price,test,BRINJALS,Nuwaraeliya,statistical_single,success,,52,16.576923,1.984022,25.70992,13.870198,1
+retail_price,test,BRINJALS,Puttalam,naive,success,,52,18.423077,1.206977,31.496439,12.310303,1
+retail_price,test,BRINJALS,Puttalam,pooled_lgbm,success,,52,18.817925,1.232845,30.274028,12.684413,1
+retail_price,test,BRINJALS,Puttalam,seasonal_naive,success,,52,39.083333,2.560521,60.148374,25.886407,1
+retail_price,test,BRINJALS,Puttalam,statistical_single,success,,52,18.824605,1.233283,31.512911,12.539405,1
+retail_price,test,BRINJALS,Thambuththegama,naive,success,,52,15.903846,1.44962,24.798418,14.688501,1
+retail_price,test,BRINJALS,Thambuththegama,pooled_lgbm,success,,52,17.614903,1.605582,24.952833,15.971483,1
+retail_price,test,BRINJALS,Thambuththegama,seasonal_naive,success,,52,33.298077,3.035088,44.396325,26.810454,1
+retail_price,test,BRINJALS,Thambuththegama,statistical_single,success,,52,15.903846,1.44962,24.798418,14.688501,1
+retail_price,test,CABBAGE,Anuradhapura,naive,success,,52,12.730769,0.985436,18.450338,10.018663,1
+retail_price,test,CABBAGE,Anuradhapura,pooled_lgbm,success,,52,13.297899,1.029335,18.224866,10.438218,1
+retail_price,test,CABBAGE,Anuradhapura,seasonal_naive,success,,52,39.455192,3.054063,53.455871,27.728801,1
+retail_price,test,CABBAGE,Anuradhapura,statistical_single,success,,52,13.234571,1.024433,18.216807,10.489149,1
+retail_price,test,CABBAGE,Badulla,naive,success,,52,10.576923,1.04638,16.70413,9.388993,1
+retail_price,test,CABBAGE,Badulla,pooled_lgbm,success,,52,10.788675,1.067329,17.118582,9.581918,1
+retail_price,test,CABBAGE,Badulla,seasonal_naive,success,,52,39.368234,3.894718,50.000605,31.348404,1
+retail_price,test,CABBAGE,Badulla,statistical_single,success,,52,10.904951,1.078832,17.014176,9.70949,1
+retail_price,test,CABBAGE,Colombo,naive,success,,52,8.794423,0.95487,12.819771,6.530434,1
+retail_price,test,CABBAGE,Colombo,pooled_lgbm,success,,52,8.719281,0.946711,12.738683,6.428014,1
+retail_price,test,CABBAGE,Colombo,seasonal_naive,success,,52,40.194423,4.364179,55.63114,25.936017,1
+retail_price,test,CABBAGE,Colombo,statistical_single,success,,52,8.794423,0.95487,12.819771,6.530434,1
+retail_price,test,CABBAGE,Dambulla,naive,success,,52,11.846154,1.089543,16.019219,11.449338,1
+retail_price,test,CABBAGE,Dambulla,pooled_lgbm,success,,52,12.658976,1.164302,16.899736,11.950185,1
+retail_price,test,CABBAGE,Dambulla,seasonal_naive,success,,52,36.125,3.322576,50.012547,29.691518,1
+retail_price,test,CABBAGE,Dambulla,statistical_single,success,,52,11.859714,1.09079,16.140635,11.50623,1
+retail_price,test,CABBAGE,Embilipitiya,naive,success,,52,15.304231,1.66388,26.617694,10.164374,1
+retail_price,test,CABBAGE,Embilipitiya,pooled_lgbm,success,,52,16.396922,1.782678,27.040629,10.839955,1
+retail_price,test,CABBAGE,Embilipitiya,seasonal_naive,success,,52,41.771731,4.541435,54.462854,28.857214,1
+retail_price,test,CABBAGE,Embilipitiya,statistical_single,success,,52,15.59572,1.695571,26.651368,10.354471,1
+retail_price,test,CABBAGE,Hambanthota,naive,success,,52,12.974231,1.009004,19.06165,11.472174,1
+retail_price,test,CABBAGE,Hambanthota,pooled_lgbm,success,,52,13.527822,1.052057,18.246934,11.534132,1
+retail_price,test,CABBAGE,Hambanthota,seasonal_naive,success,,52,35.615385,2.769803,46.12849,27.589898,1
+retail_price,test,CABBAGE,Hambanthota,statistical_single,success,,52,13.188098,1.025636,18.812766,11.586929,1
+retail_price,test,CABBAGE,Kaluthara,naive,success,,52,13.846154,1.400108,22.443295,11.662088,1
+retail_price,test,CABBAGE,Kaluthara,pooled_lgbm,success,,52,12.889722,1.303395,20.407706,10.730014,1
+retail_price,test,CABBAGE,Kaluthara,seasonal_naive,success,,52,44.059615,4.455262,54.203733,33.615913,1
+retail_price,test,CABBAGE,Kaluthara,statistical_single,success,,52,13.817042,1.397165,22.294452,11.602587,1
+retail_price,test,CABBAGE,Kandy,naive,success,,52,9.923077,1.130698,15.694193,10.212097,1
+retail_price,test,CABBAGE,Kandy,pooled_lgbm,success,,52,11.783094,1.34264,16.225919,12.2301,1
+retail_price,test,CABBAGE,Kandy,seasonal_naive,success,,52,37.576923,4.281752,52.824091,34.135177,1
+retail_price,test,CABBAGE,Kandy,statistical_single,success,,52,9.923077,1.130698,15.694193,10.212097,1
+retail_price,test,CABBAGE,Kurunegala,naive,success,,52,9.839615,0.86233,13.940103,8.273732,1
+retail_price,test,CABBAGE,Kurunegala,pooled_lgbm,success,,52,10.303694,0.903001,13.837068,8.469745,1
+retail_price,test,CABBAGE,Kurunegala,seasonal_naive,success,,52,36.643442,3.211379,46.377932,28.090406,1
+retail_price,test,CABBAGE,Kurunegala,statistical_single,success,,52,10.807764,0.947177,13.86239,9.146518,1
+retail_price,test,CABBAGE,Mathara,naive,success,,52,11.230769,1.140609,16.422072,9.02391,1
+retail_price,test,CABBAGE,Mathara,pooled_lgbm,success,,52,11.493206,1.167262,16.038413,9.026835,1
+retail_price,test,CABBAGE,Mathara,seasonal_naive,success,,52,32.929423,3.344347,39.302622,26.192077,1
+retail_price,test,CABBAGE,Mathara,statistical_single,success,,52,11.656823,1.183879,16.420638,9.348371,1
+retail_price,test,CABBAGE,Meegoda,naive,success,,52,11.416538,1.139015,19.03629,7.617935,1
+retail_price,test,CABBAGE,Meegoda,pooled_lgbm,success,,52,11.455228,1.142875,18.02258,7.689484,1
+retail_price,test,CABBAGE,Meegoda,seasonal_naive,success,,52,32.967885,3.289169,45.143917,22.081743,1
+retail_price,test,CABBAGE,Meegoda,statistical_single,success,,52,11.910469,1.188294,18.320942,8.083366,1
+retail_price,test,CABBAGE,Nuwaraeliya,naive,success,,52,10.615385,1.431971,18.237746,12.068214,1
+retail_price,test,CABBAGE,Nuwaraeliya,pooled_lgbm,success,,52,12.077093,1.629149,18.258268,13.428655,1
+retail_price,test,CABBAGE,Nuwaraeliya,seasonal_naive,success,,52,38.615385,5.209054,54.700584,36.570957,1
+retail_price,test,CABBAGE,Nuwaraeliya,statistical_single,success,,52,10.615385,1.431971,18.237746,12.068214,1
+retail_price,test,CABBAGE,Puttalam,naive,success,,52,11.5,0.957409,18.841444,9.060442,1
+retail_price,test,CABBAGE,Puttalam,pooled_lgbm,success,,52,13.102971,1.090861,18.807397,10.465073,1
+retail_price,test,CABBAGE,Puttalam,seasonal_naive,success,,52,40.538462,3.374947,50.186958,33.738748,1
+retail_price,test,CABBAGE,Puttalam,statistical_single,success,,52,12.838086,1.068809,19.533855,10.136707,1
+retail_price,test,CABBAGE,Thambuththegama,naive,success,,52,11.096154,1.3555,14.596167,11.803015,1
+retail_price,test,CABBAGE,Thambuththegama,pooled_lgbm,success,,52,12.730845,1.555193,16.107227,13.042693,1
+retail_price,test,CABBAGE,Thambuththegama,seasonal_naive,success,,52,43.392692,5.300827,58.489809,36.375678,1
+retail_price,test,CABBAGE,Thambuththegama,statistical_single,success,,52,11.103505,1.356398,14.597214,11.805063,1
+retail_price,test,CARROT,Anuradhapura,naive,success,,52,25.230769,1.252351,36.124405,10.955953,1
+retail_price,test,CARROT,Anuradhapura,pooled_lgbm,success,,52,28.987629,1.438826,39.618467,12.017187,1
+retail_price,test,CARROT,Anuradhapura,seasonal_naive,success,,52,75.5,3.747509,99.822976,29.112849,1
+retail_price,test,CARROT,Anuradhapura,statistical_single,success,,52,24.896375,1.235753,35.856827,10.88475,1
+retail_price,test,CARROT,Badulla,naive,success,,52,24.948846,1.362089,47.108274,12.492069,1
+retail_price,test,CARROT,Badulla,pooled_lgbm,success,,52,25.808266,1.409009,48.61771,12.961291,1
+retail_price,test,CARROT,Badulla,seasonal_naive,success,,52,83.269231,4.546107,109.302783,38.837816,1
+retail_price,test,CARROT,Badulla,statistical_single,success,,52,25.51713,1.393115,45.052424,12.99508,1
+retail_price,test,CARROT,Colombo,naive,success,,52,17.223462,1.187411,29.726965,8.19561,1
+retail_price,test,CARROT,Colombo,pooled_lgbm,success,,52,16.956995,1.16904,28.681295,8.070794,1
+retail_price,test,CARROT,Colombo,seasonal_naive,success,,52,70.60375,4.867526,99.18513,30.811688,1
+retail_price,test,CARROT,Colombo,statistical_single,success,,52,17.223462,1.187411,29.726965,8.19561,1
+retail_price,test,CARROT,Dambulla,naive,success,,52,21.307692,1.060744,30.410019,10.950114,1
+retail_price,test,CARROT,Dambulla,pooled_lgbm,success,,52,20.583755,1.024705,29.292579,10.524692,1
+retail_price,test,CARROT,Dambulla,seasonal_naive,success,,52,68.8525,3.427631,95.988454,29.3523,1
+retail_price,test,CARROT,Dambulla,statistical_single,success,,52,20.806864,1.035812,30.358455,10.749786,1
+retail_price,test,CARROT,Embilipitiya,naive,success,,52,22.650577,1.184441,33.809915,12.422644,1
+retail_price,test,CARROT,Embilipitiya,pooled_lgbm,success,,52,21.91745,1.146104,31.566728,11.979589,1
+retail_price,test,CARROT,Embilipitiya,seasonal_naive,success,,52,83.511058,4.366948,116.44792,36.316601,1
+retail_price,test,CARROT,Embilipitiya,statistical_single,success,,52,22.838152,1.194249,33.624712,12.35065,1
+retail_price,test,CARROT,Hambanthota,naive,success,,52,15.428462,0.774061,27.800273,7.884051,1
+retail_price,test,CARROT,Hambanthota,pooled_lgbm,success,,52,18.042977,0.905233,27.484831,9.440371,1
+retail_price,test,CARROT,Hambanthota,seasonal_naive,success,,52,73.532885,3.689215,104.195871,32.836823,1
+retail_price,test,CARROT,Hambanthota,statistical_single,success,,52,16.156532,0.810589,28.426936,8.294522,1
+retail_price,test,CARROT,Kaluthara,naive,success,,52,23.295,1.44155,37.304485,12.653087,1
+retail_price,test,CARROT,Kaluthara,pooled_lgbm,success,,52,22.805761,1.411275,36.767522,11.79095,1
+retail_price,test,CARROT,Kaluthara,seasonal_naive,success,,52,70.666538,4.373013,93.628361,31.71126,1
+retail_price,test,CARROT,Kaluthara,statistical_single,success,,52,23.284443,1.440897,37.281935,12.64773,1
+retail_price,test,CARROT,Kandy,naive,success,,52,16.846154,1.035395,34.556531,7.723233,1
+retail_price,test,CARROT,Kandy,pooled_lgbm,success,,52,19.589975,1.204035,35.835689,9.068126,1
+retail_price,test,CARROT,Kandy,seasonal_naive,success,,52,77.923077,4.789292,107.39288,33.747007,1
+retail_price,test,CARROT,Kandy,statistical_single,success,,52,17.27021,1.061458,34.698251,8.013616,1
+retail_price,test,CARROT,Kurunegala,naive,success,,52,12.807885,0.876654,21.926171,6.818733,1
+retail_price,test,CARROT,Kurunegala,pooled_lgbm,success,,52,13.394406,0.9168,19.489596,7.267214,1
+retail_price,test,CARROT,Kurunegala,seasonal_naive,success,,52,68.495442,4.68827,84.02713,30.995303,1
+retail_price,test,CARROT,Kurunegala,statistical_single,success,,52,13.097387,0.89647,21.986379,6.960533,1
+retail_price,test,CARROT,Mathara,naive,success,,52,17.275769,0.945531,24.473798,9.37982,1
+retail_price,test,CARROT,Mathara,pooled_lgbm,success,,52,14.796999,0.809864,22.280782,7.799554,1
+retail_price,test,CARROT,Mathara,seasonal_naive,success,,52,68.502168,3.749236,94.149721,28.93658,1
+retail_price,test,CARROT,Mathara,statistical_single,success,,52,17.50695,0.958184,24.470052,9.465482,1
+retail_price,test,CARROT,Meegoda,naive,success,,52,22.339615,1.264414,39.331185,9.466824,1
+retail_price,test,CARROT,Meegoda,pooled_lgbm,success,,52,23.619545,1.336858,41.366368,9.802777,1
+retail_price,test,CARROT,Meegoda,seasonal_naive,success,,52,75.583269,4.277987,106.942964,30.746472,1
+retail_price,test,CARROT,Meegoda,statistical_single,success,,52,22.075867,1.249486,38.664258,9.457106,1
+retail_price,test,CARROT,Nuwaraeliya,naive,success,,52,19.653846,1.351659,31.207741,11.742974,1
+retail_price,test,CARROT,Nuwaraeliya,pooled_lgbm,success,,52,20.421165,1.40443,30.741688,12.179684,1
+retail_price,test,CARROT,Nuwaraeliya,seasonal_naive,success,,52,71.692308,4.930512,97.239,36.194906,1
+retail_price,test,CARROT,Nuwaraeliya,statistical_single,success,,52,19.656269,1.351825,30.761341,11.766651,1
+retail_price,test,CARROT,Puttalam,naive,success,,52,19.461538,1.17331,32.95218,10.252948,1
+retail_price,test,CARROT,Puttalam,pooled_lgbm,success,,52,21.659194,1.305803,32.790918,10.988314,1
+retail_price,test,CARROT,Puttalam,seasonal_naive,success,,52,68.403846,4.123975,89.406698,31.071976,1
+retail_price,test,CARROT,Puttalam,statistical_single,success,,52,19.57227,1.179986,32.97474,10.276086,1
+retail_price,test,CARROT,Thambuththegama,naive,success,,52,21.480769,1.299335,34.386834,11.353599,1
+retail_price,test,CARROT,Thambuththegama,pooled_lgbm,success,,52,23.343653,1.412018,34.274561,12.232374,1
+retail_price,test,CARROT,Thambuththegama,seasonal_naive,success,,52,81.894231,4.953643,110.086575,36.224017,1
+retail_price,test,CARROT,Thambuththegama,statistical_single,success,,52,21.480769,1.299335,34.386833,11.353599,1
+retail_price,test,GREEN BEANS,Anuradhapura,naive,success,,52,36.038462,1.617811,48.428498,14.686651,1
+retail_price,test,GREEN BEANS,Anuradhapura,pooled_lgbm,success,,52,37.630203,1.689266,51.753859,14.958443,1
+retail_price,test,GREEN BEANS,Anuradhapura,seasonal_naive,success,,52,94.698846,4.251148,110.669667,37.186761,1
+retail_price,test,GREEN BEANS,Anuradhapura,statistical_single,success,,52,35.923402,1.612646,48.386259,14.63476,1
+retail_price,test,GREEN BEANS,Badulla,naive,success,,52,21.269231,0.962617,36.293963,12.654173,1
+retail_price,test,GREEN BEANS,Badulla,pooled_lgbm,success,,52,24.951847,1.129287,37.9619,14.756446,1
+retail_price,test,GREEN BEANS,Badulla,seasonal_naive,success,,52,91.778619,4.153779,107.379534,49.835974,1
+retail_price,test,GREEN BEANS,Badulla,statistical_single,success,,52,24.849072,1.124636,39.779726,14.664598,1
+retail_price,test,GREEN BEANS,Colombo,naive,success,,52,23.671154,1.147214,34.7174,11.297123,1
+retail_price,test,GREEN BEANS,Colombo,pooled_lgbm,success,,52,25.529771,1.237292,36.603848,11.963876,1
+retail_price,test,GREEN BEANS,Colombo,seasonal_naive,success,,52,91.19375,4.419674,104.292603,41.791547,1
+retail_price,test,GREEN BEANS,Colombo,statistical_single,success,,52,24.370743,1.18112,36.47388,11.655047,1
+retail_price,test,GREEN BEANS,Dambulla,naive,success,,52,35.333462,1.685335,50.428417,17.088235,1
+retail_price,test,GREEN BEANS,Dambulla,pooled_lgbm,success,,52,35.752057,1.705301,51.493692,17.06248,1
+retail_price,test,GREEN BEANS,Dambulla,seasonal_naive,success,,52,95.484038,4.554395,108.520806,45.730263,1
+retail_price,test,GREEN BEANS,Dambulla,statistical_single,success,,52,35.333461,1.685335,50.428417,17.088235,1
+retail_price,test,GREEN BEANS,Embilipitiya,naive,success,,52,33.128846,1.384938,49.944938,17.141086,1
+retail_price,test,GREEN BEANS,Embilipitiya,pooled_lgbm,success,,52,35.155966,1.469681,49.763673,18.263962,1
+retail_price,test,GREEN BEANS,Embilipitiya,seasonal_naive,success,,52,96.874135,4.049785,113.507559,46.974874,1
+retail_price,test,GREEN BEANS,Embilipitiya,statistical_single,success,,52,36.593329,1.52977,52.708009,18.887536,1
+retail_price,test,GREEN BEANS,Hambanthota,naive,success,,52,30.923077,1.429171,45.424701,15.905545,1
+retail_price,test,GREEN BEANS,Hambanthota,pooled_lgbm,success,,52,36.52486,1.688069,49.515239,17.838366,1
+retail_price,test,GREEN BEANS,Hambanthota,seasonal_naive,success,,52,91.0825,4.209559,110.79037,43.555987,1
+retail_price,test,GREEN BEANS,Hambanthota,statistical_single,success,,52,32.12438,1.484692,46.992906,16.370884,1
+retail_price,test,GREEN BEANS,Kaluthara,naive,success,,52,31.653846,1.353309,47.238437,16.297072,1
+retail_price,test,GREEN BEANS,Kaluthara,pooled_lgbm,success,,52,34.567847,1.477892,48.335396,17.109702,1
+retail_price,test,GREEN BEANS,Kaluthara,seasonal_naive,success,,52,93.820385,4.011139,109.74066,43.730781,1
+retail_price,test,GREEN BEANS,Kaluthara,statistical_single,success,,52,34.732034,1.484912,48.601478,17.674001,1
+retail_price,test,GREEN BEANS,Kandy,naive,success,,52,27.615385,1.043839,45.919662,14.164088,1
+retail_price,test,GREEN BEANS,Kandy,pooled_lgbm,success,,52,31.103601,1.175691,47.612228,15.427265,1
+retail_price,test,GREEN BEANS,Kandy,seasonal_naive,success,,52,93.846154,3.547308,111.733199,45.980608,1
+retail_price,test,GREEN BEANS,Kandy,statistical_single,success,,52,30.589678,1.156265,48.587148,15.479719,1
+retail_price,test,GREEN BEANS,Kurunegala,naive,success,,52,28.070192,1.457923,50.124514,12.355247,1
+retail_price,test,GREEN BEANS,Kurunegala,pooled_lgbm,success,,52,31.603201,1.641422,52.760145,13.818802,1
+retail_price,test,GREEN BEANS,Kurunegala,seasonal_naive,success,,52,88.195173,4.580722,105.682337,41.194577,1
+retail_price,test,GREEN BEANS,Kurunegala,statistical_single,success,,52,29.781133,1.546786,50.153564,13.426619,1
+retail_price,test,GREEN BEANS,Mathara,naive,success,,52,30.576923,1.614476,44.692151,14.421228,1
+retail_price,test,GREEN BEANS,Mathara,pooled_lgbm,success,,52,30.917654,1.632466,46.221924,13.740263,1
+retail_price,test,GREEN BEANS,Mathara,seasonal_naive,success,,52,94.147316,4.971022,109.220644,40.138836,1
+retail_price,test,GREEN BEANS,Mathara,statistical_single,success,,52,30.577122,1.614486,45.223637,14.408976,1
+retail_price,test,GREEN BEANS,Meegoda,naive,success,,52,31.352692,1.255659,43.345701,16.152801,1
+retail_price,test,GREEN BEANS,Meegoda,pooled_lgbm,success,,52,33.634498,1.347044,45.411594,17.19747,1
+retail_price,test,GREEN BEANS,Meegoda,seasonal_naive,success,,52,100.545,4.026775,116.131215,47.743672,1
+retail_price,test,GREEN BEANS,Meegoda,statistical_single,success,,52,32.816225,1.314273,46.456136,17.083638,1
+retail_price,test,GREEN BEANS,Nuwaraeliya,naive,success,,52,31.115385,1.492939,46.567569,17.547041,1
+retail_price,test,GREEN BEANS,Nuwaraeliya,pooled_lgbm,success,,52,33.209548,1.593418,45.613093,19.01881,1
+retail_price,test,GREEN BEANS,Nuwaraeliya,seasonal_naive,success,,52,78.576923,3.770178,96.12772,41.325049,1
+retail_price,test,GREEN BEANS,Nuwaraeliya,statistical_single,success,,52,33.059773,1.586232,46.631812,18.99102,1
+retail_price,test,GREEN BEANS,Puttalam,naive,success,,52,33.461538,1.590628,49.626296,14.80416,1
+retail_price,test,GREEN BEANS,Puttalam,pooled_lgbm,success,,52,35.386983,1.682156,52.288312,15.598685,1
+retail_price,test,GREEN BEANS,Puttalam,seasonal_naive,success,,52,92.660192,4.404697,103.969657,42.629488,1
+retail_price,test,GREEN BEANS,Puttalam,statistical_single,success,,52,33.275006,1.581761,49.476188,14.885911,1
+retail_price,test,GREEN BEANS,Thambuththegama,naive,success,,52,39.173077,2.067059,52.903781,18.821112,1
+retail_price,test,GREEN BEANS,Thambuththegama,pooled_lgbm,success,,52,39.895477,2.105178,52.774117,19.435977,1
+retail_price,test,GREEN BEANS,Thambuththegama,seasonal_naive,success,,52,91.153846,4.809945,109.06991,42.136651,1
+retail_price,test,GREEN BEANS,Thambuththegama,statistical_single,success,,52,39.287539,2.073099,52.728219,19.028715,1
+retail_price,test,GREEN CHILLIES,Anuradhapura,naive,success,,52,60.897308,1.105439,85.929796,13.98667,1
+retail_price,test,GREEN CHILLIES,Anuradhapura,pooled_lgbm,success,,52,74.655338,1.355182,104.614861,16.915796,1
+retail_price,test,GREEN CHILLIES,Anuradhapura,seasonal_naive,success,,52,165.323846,3.001043,189.131539,45.173828,1
+retail_price,test,GREEN CHILLIES,Anuradhapura,statistical_single,success,,52,60.091891,1.090819,85.48934,13.780897,1
+retail_price,test,GREEN CHILLIES,Badulla,naive,success,,52,53.653846,1.349946,78.769869,13.168475,1
+retail_price,test,GREEN CHILLIES,Badulla,pooled_lgbm,success,,52,68.206784,1.716102,89.509553,16.107878,1
+retail_price,test,GREEN CHILLIES,Badulla,seasonal_naive,success,,52,156.916731,3.94807,190.282876,42.684177,1
+retail_price,test,GREEN CHILLIES,Badulla,statistical_single,success,,52,53.653846,1.349946,78.769869,13.168475,1
+retail_price,test,GREEN CHILLIES,Colombo,naive,success,,52,44.694808,0.980972,60.312772,11.319516,1
+retail_price,test,GREEN CHILLIES,Colombo,pooled_lgbm,success,,52,55.613186,1.220611,78.955109,13.443599,1
+retail_price,test,GREEN CHILLIES,Colombo,seasonal_naive,success,,52,130.152019,2.856605,151.349038,39.160794,1
+retail_price,test,GREEN CHILLIES,Colombo,statistical_single,success,,52,44.694808,0.980972,60.312772,11.319516,1
+retail_price,test,GREEN CHILLIES,Dambulla,naive,success,,52,50.75,0.921886,70.376802,12.681852,1
+retail_price,test,GREEN CHILLIES,Dambulla,pooled_lgbm,success,,52,53.788509,0.977081,69.341334,13.090625,1
+retail_price,test,GREEN CHILLIES,Dambulla,seasonal_naive,success,,52,158.028846,2.870632,175.912962,47.376851,1
+retail_price,test,GREEN CHILLIES,Dambulla,statistical_single,success,,52,50.475389,0.916898,70.067754,12.597577,1
+retail_price,test,GREEN CHILLIES,Embilipitiya,naive,success,,52,69.929231,1.239363,103.719906,16.761395,1
+retail_price,test,GREEN CHILLIES,Embilipitiya,pooled_lgbm,success,,52,77.695887,1.377013,109.713767,18.243469,1
+retail_price,test,GREEN CHILLIES,Embilipitiya,seasonal_naive,success,,52,171.703365,3.043117,199.805205,49.698392,1
+retail_price,test,GREEN CHILLIES,Embilipitiya,statistical_single,success,,52,72.011256,1.276263,102.956172,17.432812,1
+retail_price,test,GREEN CHILLIES,Hambanthota,naive,success,,52,50.882692,1.023515,70.721662,13.623168,1
+retail_price,test,GREEN CHILLIES,Hambanthota,pooled_lgbm,success,,52,65.456547,1.316671,83.850032,17.038211,1
+retail_price,test,GREEN CHILLIES,Hambanthota,seasonal_naive,success,,52,142.326154,2.862918,170.32803,43.80301,1
+retail_price,test,GREEN CHILLIES,Hambanthota,statistical_single,success,,52,50.882692,1.023515,70.721662,13.623168,1
+retail_price,test,GREEN CHILLIES,Kaluthara,naive,success,,52,61.763077,1.339339,86.687312,14.596168,1
+retail_price,test,GREEN CHILLIES,Kaluthara,pooled_lgbm,success,,52,72.519223,1.572587,98.298888,16.542164,1
+retail_price,test,GREEN CHILLIES,Kaluthara,seasonal_naive,success,,52,147.522692,3.199046,182.412618,39.916392,1
+retail_price,test,GREEN CHILLIES,Kaluthara,statistical_single,success,,52,61.763077,1.339339,86.687312,14.596168,1
+retail_price,test,GREEN CHILLIES,Kandy,naive,success,,52,85.384615,1.463575,129.04859,18.651867,1
+retail_price,test,GREEN CHILLIES,Kandy,pooled_lgbm,success,,52,94.801046,1.624982,126.822307,20.585976,1
+retail_price,test,GREEN CHILLIES,Kandy,seasonal_naive,success,,52,172.230769,2.952202,211.423745,44.030905,1
+retail_price,test,GREEN CHILLIES,Kandy,statistical_single,success,,52,85.384615,1.463575,129.048589,18.651867,1
+retail_price,test,GREEN CHILLIES,Kurunegala,naive,success,,52,49.551538,1.065374,72.091889,13.822085,1
+retail_price,test,GREEN CHILLIES,Kurunegala,pooled_lgbm,success,,52,60.705638,1.305191,81.273261,15.702706,1
+retail_price,test,GREEN CHILLIES,Kurunegala,seasonal_naive,success,,52,113.346635,2.436989,141.769918,34.580223,1
+retail_price,test,GREEN CHILLIES,Kurunegala,statistical_single,success,,52,49.548245,1.065303,71.991732,13.823728,1
+retail_price,test,GREEN CHILLIES,Mathara,naive,success,,52,49.631154,1.018552,65.758274,12.442777,1
+retail_price,test,GREEN CHILLIES,Mathara,pooled_lgbm,success,,52,58.022343,1.190759,77.416426,13.37516,1
+retail_price,test,GREEN CHILLIES,Mathara,seasonal_naive,success,,52,160.805865,3.300127,189.25216,44.773257,1
+retail_price,test,GREEN CHILLIES,Mathara,statistical_single,success,,52,51.061138,1.047898,67.052104,12.675628,1
+retail_price,test,GREEN CHILLIES,Meegoda,naive,success,,52,54.153846,1.009889,82.168059,13.944724,1
+retail_price,test,GREEN CHILLIES,Meegoda,pooled_lgbm,success,,52,63.993874,1.193391,92.103024,15.969711,1
+retail_price,test,GREEN CHILLIES,Meegoda,seasonal_naive,success,,52,145.381346,2.711147,166.824463,45.655596,1
+retail_price,test,GREEN CHILLIES,Meegoda,statistical_single,success,,52,54.153846,1.009889,82.168059,13.944724,1
+retail_price,test,GREEN CHILLIES,Nuwaraeliya,naive,success,,52,40.576923,0.975443,67.210919,10.780057,1
+retail_price,test,GREEN CHILLIES,Nuwaraeliya,pooled_lgbm,success,,52,53.909332,1.295946,74.329759,13.86639,1
+retail_price,test,GREEN CHILLIES,Nuwaraeliya,seasonal_naive,success,,52,140.538462,3.378454,163.166739,44.428958,1
+retail_price,test,GREEN CHILLIES,Nuwaraeliya,statistical_single,success,,52,40.576923,0.975443,67.210919,10.780057,1
+retail_price,test,GREEN CHILLIES,Puttalam,naive,success,,52,63.846154,1.140582,90.599057,18.320309,1
+retail_price,test,GREEN CHILLIES,Puttalam,pooled_lgbm,success,,52,82.008056,1.465036,105.324761,22.36124,1
+retail_price,test,GREEN CHILLIES,Puttalam,seasonal_naive,success,,52,154.586538,2.761616,184.494691,49.93188,1
+retail_price,test,GREEN CHILLIES,Puttalam,statistical_single,success,,52,64.491239,1.152106,89.732457,18.44741,1
+retail_price,test,GREEN CHILLIES,Thambuththegama,naive,success,,52,51.650577,1.098407,68.187795,16.005612,1
+retail_price,test,GREEN CHILLIES,Thambuththegama,pooled_lgbm,success,,52,56.574021,1.20311,75.441769,16.879445,1
+retail_price,test,GREEN CHILLIES,Thambuththegama,seasonal_naive,success,,52,156.580192,3.329852,184.253121,51.959755,1
+retail_price,test,GREEN CHILLIES,Thambuththegama,statistical_single,success,,52,51.530943,1.095863,68.041224,15.964368,1
+retail_price,test,LADIES FINGERS,Anuradhapura,naive,success,,52,11.282308,1.230884,18.7984,9.681404,1
+retail_price,test,LADIES FINGERS,Anuradhapura,pooled_lgbm,success,,52,12.04168,1.31373,18.308429,10.460698,1
+retail_price,test,LADIES FINGERS,Anuradhapura,seasonal_naive,success,,52,43.762981,4.774479,54.684993,35.460414,1
+retail_price,test,LADIES FINGERS,Anuradhapura,statistical_single,success,,52,11.34178,1.237372,18.820253,9.742932,1
+retail_price,test,LADIES FINGERS,Badulla,naive,success,,52,9.923077,0.959464,16.389383,7.119036,1
+retail_price,test,LADIES FINGERS,Badulla,pooled_lgbm,success,,52,10.1815,0.984451,15.556189,7.385043,1
+retail_price,test,LADIES FINGERS,Badulla,seasonal_naive,success,,52,27.039108,2.614415,34.685752,20.50367,1
+retail_price,test,LADIES FINGERS,Badulla,statistical_single,success,,52,11.143195,1.077437,17.405253,8.004032,1
+retail_price,test,LADIES FINGERS,Colombo,naive,success,,52,9.013269,1.117747,13.255792,6.09197,1
+retail_price,test,LADIES FINGERS,Colombo,pooled_lgbm,success,,52,9.655425,1.197381,12.983077,6.647724,1
+retail_price,test,LADIES FINGERS,Colombo,seasonal_naive,success,,52,30.370096,3.766234,39.471562,20.209665,1
+retail_price,test,LADIES FINGERS,Colombo,statistical_single,success,,52,9.013269,1.117747,13.255792,6.09197,1
+retail_price,test,LADIES FINGERS,Dambulla,naive,success,,52,10.230769,0.875476,14.956347,9.851305,1
+retail_price,test,LADIES FINGERS,Dambulla,pooled_lgbm,success,,52,10.089221,0.863364,14.935517,9.663763,1
+retail_price,test,LADIES FINGERS,Dambulla,seasonal_naive,success,,52,31.961538,2.735041,39.00641,28.727203,1
+retail_price,test,LADIES FINGERS,Dambulla,statistical_single,success,,52,10.263738,0.878298,15.233181,9.815145,1
+retail_price,test,LADIES FINGERS,Embilipitiya,naive,success,,52,15.145962,1.490926,21.079618,13.342679,1
+retail_price,test,LADIES FINGERS,Embilipitiya,pooled_lgbm,success,,52,16.297862,1.604315,21.493602,14.058349,1
+retail_price,test,LADIES FINGERS,Embilipitiya,seasonal_naive,success,,52,39.01125,3.840157,48.696362,32.103903,1
+retail_price,test,LADIES FINGERS,Embilipitiya,statistical_single,success,,52,15.419151,1.517818,21.021726,13.470507,1
+retail_price,test,LADIES FINGERS,Hambanthota,naive,success,,52,12.794808,1.248391,19.174788,11.259238,1
+retail_price,test,LADIES FINGERS,Hambanthota,pooled_lgbm,success,,52,13.274724,1.295217,18.586307,12.067645,1
+retail_price,test,LADIES FINGERS,Hambanthota,seasonal_naive,success,,52,37.640962,3.672635,49.650612,34.543189,1
+retail_price,test,LADIES FINGERS,Hambanthota,statistical_single,success,,52,12.91228,1.259853,18.66353,11.391311,1
+retail_price,test,LADIES FINGERS,Kaluthara,naive,success,,52,14.153846,1.316122,28.30445,9.691484,1
+retail_price,test,LADIES FINGERS,Kaluthara,pooled_lgbm,success,,52,15.105283,1.404593,27.061445,10.152969,1
+retail_price,test,LADIES FINGERS,Kaluthara,seasonal_naive,success,,52,33.121923,3.079903,48.86287,23.956754,1
+retail_price,test,LADIES FINGERS,Kaluthara,statistical_single,success,,52,14.552896,1.353228,27.835919,9.980695,1
+retail_price,test,LADIES FINGERS,Kandy,naive,success,,52,8.0,1.001934,14.884168,6.793077,1
+retail_price,test,LADIES FINGERS,Kandy,pooled_lgbm,success,,52,8.821174,1.104779,13.798341,7.736125,1
+retail_price,test,LADIES FINGERS,Kandy,seasonal_naive,success,,52,28.076923,3.516404,35.927277,24.87031,1
+retail_price,test,LADIES FINGERS,Kandy,statistical_single,success,,52,8.208288,1.028021,14.949324,6.986371,1
+retail_price,test,LADIES FINGERS,Kurunegala,naive,success,,52,10.609423,1.150692,16.545937,8.984173,1
+retail_price,test,LADIES FINGERS,Kurunegala,pooled_lgbm,success,,52,10.575416,1.147003,16.085375,8.888517,1
+retail_price,test,LADIES FINGERS,Kurunegala,seasonal_naive,success,,52,28.599288,3.101862,36.956399,24.150056,1
+retail_price,test,LADIES FINGERS,Kurunegala,statistical_single,success,,52,10.177103,1.103803,15.993262,8.649475,1
+retail_price,test,LADIES FINGERS,Mathara,naive,success,,52,12.115385,1.28683,17.594972,10.186813,1
+retail_price,test,LADIES FINGERS,Mathara,pooled_lgbm,success,,52,12.180769,1.293775,17.79931,10.250866,1
+retail_price,test,LADIES FINGERS,Mathara,seasonal_naive,success,,52,43.833846,4.655793,50.536129,34.095827,1
+retail_price,test,LADIES FINGERS,Mathara,statistical_single,success,,52,12.586129,1.33683,18.135737,10.499371,1
+retail_price,test,LADIES FINGERS,Meegoda,naive,success,,52,7.525769,1.085891,13.108725,5.122644,1
+retail_price,test,LADIES FINGERS,Meegoda,pooled_lgbm,success,,52,8.688275,1.253629,12.824621,6.091951,1
+retail_price,test,LADIES FINGERS,Meegoda,seasonal_naive,success,,52,27.185962,3.922654,32.04901,18.784979,1
+retail_price,test,LADIES FINGERS,Meegoda,statistical_single,success,,52,7.525769,1.085891,13.108725,5.122644,1
+retail_price,test,LADIES FINGERS,Nuwaraeliya,naive,success,,52,8.615385,1.408702,15.806523,8.519869,1
+retail_price,test,LADIES FINGERS,Nuwaraeliya,pooled_lgbm,success,,52,10.652463,1.741785,16.117401,10.729427,1
+retail_price,test,LADIES FINGERS,Nuwaraeliya,seasonal_naive,success,,52,33.269231,5.439855,43.436072,30.343523,1
+retail_price,test,LADIES FINGERS,Nuwaraeliya,statistical_single,success,,52,8.812389,1.440915,15.802295,8.736172,1
+retail_price,test,LADIES FINGERS,Puttalam,naive,success,,52,6.730769,0.670145,12.429287,5.455011,1
+retail_price,test,LADIES FINGERS,Puttalam,pooled_lgbm,success,,52,7.872276,0.783799,11.888854,6.524802,1
+retail_price,test,LADIES FINGERS,Puttalam,seasonal_naive,success,,52,23.456731,2.335457,28.029444,21.019443,1
+retail_price,test,LADIES FINGERS,Puttalam,statistical_single,success,,52,6.948107,0.691785,12.411265,5.668595,1
+retail_price,test,LADIES FINGERS,Thambuththegama,naive,success,,52,11.929615,1.535137,17.322851,12.883003,1
+retail_price,test,LADIES FINGERS,Thambuththegama,pooled_lgbm,success,,52,12.853578,1.654035,16.87353,13.676132,1
+retail_price,test,LADIES FINGERS,Thambuththegama,seasonal_naive,success,,52,36.774904,4.7323,48.494995,34.763207,1
+retail_price,test,LADIES FINGERS,Thambuththegama,statistical_single,success,,52,11.929615,1.535137,17.322851,12.883003,1
+retail_price,test,LEEKS,Anuradhapura,naive,success,,52,23.743462,1.830225,33.726125,11.685216,1
+retail_price,test,LEEKS,Anuradhapura,pooled_lgbm,success,,52,24.841143,1.914838,37.795193,11.619837,1
+retail_price,test,LEEKS,Anuradhapura,seasonal_naive,success,,52,84.195577,6.490076,104.044571,38.564676,1
+retail_price,test,LEEKS,Anuradhapura,statistical_single,success,,52,23.372605,1.801638,33.323968,11.599743,1
+retail_price,test,LEEKS,Badulla,naive,success,,52,15.807692,1.246709,30.999323,8.536034,1
+retail_price,test,LEEKS,Badulla,pooled_lgbm,success,,52,19.965001,1.574584,35.834356,9.740644,1
+retail_price,test,LEEKS,Badulla,seasonal_naive,success,,52,90.368234,7.127093,111.232037,46.765716,1
+retail_price,test,LEEKS,Badulla,statistical_single,success,,52,16.471629,1.299072,31.864053,8.921702,1
+retail_price,test,LEEKS,Colombo,naive,success,,52,13.282885,1.339428,21.380025,6.957793,1
+retail_price,test,LEEKS,Colombo,pooled_lgbm,success,,52,13.901626,1.401821,21.762322,7.458027,1
+retail_price,test,LEEKS,Colombo,seasonal_naive,success,,52,84.191058,8.489711,101.048459,42.239927,1
+retail_price,test,LEEKS,Colombo,statistical_single,success,,52,13.282885,1.339428,21.380025,6.957793,1
+retail_price,test,LEEKS,Dambulla,naive,success,,52,20.153846,1.398673,32.358568,11.443144,1
+retail_price,test,LEEKS,Dambulla,pooled_lgbm,success,,52,23.156308,1.607043,36.581167,12.799307,1
+retail_price,test,LEEKS,Dambulla,seasonal_naive,success,,52,83.961538,5.826913,103.50288,45.081006,1
+retail_price,test,LEEKS,Dambulla,statistical_single,success,,52,20.173228,1.400018,32.523104,11.501957,1
+retail_price,test,LEEKS,Embilipitiya,naive,success,,52,15.334038,1.048909,26.788427,9.657509,1
+retail_price,test,LEEKS,Embilipitiya,pooled_lgbm,success,,52,15.221008,1.041177,23.556558,9.84507,1
+retail_price,test,LEEKS,Embilipitiya,seasonal_naive,success,,52,86.350865,5.906742,103.266287,47.235914,1
+retail_price,test,LEEKS,Embilipitiya,statistical_single,success,,52,16.355768,1.118799,27.562664,10.186523,1
+retail_price,test,LEEKS,Hambanthota,naive,success,,52,17.480769,1.193387,30.849666,9.450466,1
+retail_price,test,LEEKS,Hambanthota,pooled_lgbm,success,,52,17.136123,1.169858,29.915442,9.621054,1
+retail_price,test,LEEKS,Hambanthota,seasonal_naive,success,,52,83.740577,5.716849,100.587738,44.280848,1
+retail_price,test,LEEKS,Hambanthota,statistical_single,success,,52,17.511792,1.195505,30.78225,9.478347,1
+retail_price,test,LEEKS,Kaluthara,naive,success,,52,22.846154,1.839534,37.656239,14.016084,1
+retail_price,test,LEEKS,Kaluthara,pooled_lgbm,success,,52,28.414632,2.287898,42.409045,15.495237,1
+retail_price,test,LEEKS,Kaluthara,seasonal_naive,success,,52,77.070577,6.205592,92.132378,40.724887,1
+retail_price,test,LEEKS,Kaluthara,statistical_single,success,,52,23.177393,1.866204,37.039928,14.15144,1
+retail_price,test,LEEKS,Kandy,naive,success,,52,13.615385,1.172725,27.044123,7.403612,1
+retail_price,test,LEEKS,Kandy,pooled_lgbm,success,,52,16.604199,1.430159,27.053739,9.774244,1
+retail_price,test,LEEKS,Kandy,seasonal_naive,success,,52,110.0,9.474559,130.00355,57.979379,1
+retail_price,test,LEEKS,Kandy,statistical_single,success,,52,13.898048,1.197072,26.716213,7.63472,1
+retail_price,test,LEEKS,Kurunegala,naive,success,,52,17.801154,1.526317,26.895237,10.523452,1
+retail_price,test,LEEKS,Kurunegala,pooled_lgbm,success,,52,17.435147,1.494934,25.555526,10.425329,1
+retail_price,test,LEEKS,Kurunegala,seasonal_naive,success,,52,84.208077,7.220217,102.647514,44.845203,1
+retail_price,test,LEEKS,Kurunegala,statistical_single,success,,52,18.03367,1.546253,26.691211,10.829745,1
+retail_price,test,LEEKS,Mathara,naive,success,,52,16.320577,1.270714,26.676114,9.384377,1
+retail_price,test,LEEKS,Mathara,pooled_lgbm,success,,52,18.069187,1.40686,27.738454,9.795642,1
+retail_price,test,LEEKS,Mathara,seasonal_naive,success,,52,75.299362,5.862779,98.893101,36.07033,1
+retail_price,test,LEEKS,Mathara,statistical_single,success,,52,16.846193,1.311638,26.587778,9.644266,1
+retail_price,test,LEEKS,Meegoda,naive,success,,52,17.711538,1.539875,28.546128,8.605825,1
+retail_price,test,LEEKS,Meegoda,pooled_lgbm,success,,52,18.212644,1.583442,29.354921,8.784061,1
+retail_price,test,LEEKS,Meegoda,seasonal_naive,success,,52,88.451923,7.690181,105.951804,44.24118,1
+retail_price,test,LEEKS,Meegoda,statistical_single,success,,52,17.798216,1.547411,28.538729,8.798228,1
+retail_price,test,LEEKS,Nuwaraeliya,naive,success,,52,16.153846,2.00184,26.89009,10.886394,1
+retail_price,test,LEEKS,Nuwaraeliya,pooled_lgbm,success,,52,17.996356,2.23017,26.525703,13.162215,1
+retail_price,test,LEEKS,Nuwaraeliya,seasonal_naive,success,,52,78.230769,9.694626,93.728741,52.842533,1
+retail_price,test,LEEKS,Nuwaraeliya,statistical_single,success,,52,16.260854,2.015101,26.763357,11.056028,1
+retail_price,test,LEEKS,Puttalam,naive,success,,52,20.153846,1.504278,30.97559,11.902956,1
+retail_price,test,LEEKS,Puttalam,pooled_lgbm,success,,52,20.674674,1.543153,33.213844,11.774876,1
+retail_price,test,LEEKS,Puttalam,seasonal_naive,success,,52,82.307692,6.143427,95.898673,44.571984,1
+retail_price,test,LEEKS,Puttalam,statistical_single,success,,52,20.174008,1.505783,30.753752,11.969396,1
+retail_price,test,LEEKS,Thambuththegama,naive,success,,52,17.5,1.936817,27.29755,10.235783,1
+retail_price,test,LEEKS,Thambuththegama,pooled_lgbm,success,,52,18.477854,2.045041,27.307252,11.136867,1
+retail_price,test,LEEKS,Thambuththegama,seasonal_naive,success,,52,94.298077,10.436463,110.143405,51.957396,1
+retail_price,test,LEEKS,Thambuththegama,statistical_single,success,,52,17.5,1.936817,27.29755,10.235783,1
+retail_price,test,PUMPKIN,Anuradhapura,naive,success,,52,10.256538,1.318989,16.886714,9.752763,1
+retail_price,test,PUMPKIN,Anuradhapura,pooled_lgbm,success,,52,11.085883,1.425642,16.315274,10.641933,1
+retail_price,test,PUMPKIN,Anuradhapura,seasonal_naive,success,,52,35.185962,4.524908,43.543128,34.500358,1
+retail_price,test,PUMPKIN,Anuradhapura,statistical_single,success,,52,10.256538,1.318989,16.886714,9.752763,1
+retail_price,test,PUMPKIN,Badulla,naive,success,,52,9.679615,1.109635,15.344147,9.080494,1
+retail_price,test,PUMPKIN,Badulla,pooled_lgbm,success,,52,10.69739,1.226309,14.75131,9.921896,1
+retail_price,test,PUMPKIN,Badulla,seasonal_naive,success,,52,30.072325,3.447379,40.429004,28.688816,1
+retail_price,test,PUMPKIN,Badulla,statistical_single,success,,52,9.782933,1.121479,15.420616,9.104606,1
+retail_price,test,PUMPKIN,Colombo,naive,success,,52,6.799423,0.989866,9.764582,5.608393,1
+retail_price,test,PUMPKIN,Colombo,pooled_lgbm,success,,52,7.512883,1.093732,10.554141,6.192402,1
+retail_price,test,PUMPKIN,Colombo,seasonal_naive,success,,52,27.815577,4.049416,37.323182,24.154337,1
+retail_price,test,PUMPKIN,Colombo,statistical_single,success,,52,6.799423,0.989866,9.764582,5.608393,1
+retail_price,test,PUMPKIN,Dambulla,naive,success,,52,9.538462,1.266475,14.15301,10.615875,1
+retail_price,test,PUMPKIN,Dambulla,pooled_lgbm,success,,52,9.948755,1.320952,13.571698,11.524235,1
+retail_price,test,PUMPKIN,Dambulla,seasonal_naive,success,,52,33.711538,4.476069,43.659742,40.4015,1
+retail_price,test,PUMPKIN,Dambulla,statistical_single,success,,52,9.539233,1.266577,14.153845,10.616111,1
+retail_price,test,PUMPKIN,Embilipitiya,naive,success,,52,11.002308,1.178991,15.327213,10.562097,1
+retail_price,test,PUMPKIN,Embilipitiya,pooled_lgbm,success,,52,11.186118,1.198688,14.516746,10.470533,1
+retail_price,test,PUMPKIN,Embilipitiya,seasonal_naive,success,,52,36.623365,3.924506,46.693051,35.223041,1
+retail_price,test,PUMPKIN,Embilipitiya,statistical_single,success,,52,12.708821,1.361858,16.6514,11.831951,1
+retail_price,test,PUMPKIN,Hambanthota,naive,success,,52,14.005769,1.385597,20.766805,16.240535,1
+retail_price,test,PUMPKIN,Hambanthota,pooled_lgbm,success,,52,14.277974,1.412527,20.356631,15.972202,1
+retail_price,test,PUMPKIN,Hambanthota,seasonal_naive,success,,52,26.211808,2.593147,39.058248,29.65317,1
+retail_price,test,PUMPKIN,Hambanthota,statistical_single,success,,52,13.912393,1.37636,21.308535,15.668004,1
+retail_price,test,PUMPKIN,Kaluthara,naive,success,,52,10.743462,1.393606,15.877026,8.779665,1
+retail_price,test,PUMPKIN,Kaluthara,pooled_lgbm,success,,52,11.235675,1.457454,15.474118,9.763007,1
+retail_price,test,PUMPKIN,Kaluthara,seasonal_naive,success,,52,44.73,5.802225,55.013635,43.792208,1
+retail_price,test,PUMPKIN,Kaluthara,statistical_single,success,,52,11.037999,1.431812,16.056223,9.074413,1
+retail_price,test,PUMPKIN,Kandy,naive,success,,52,5.307692,0.825145,9.012811,5.988782,1
+retail_price,test,PUMPKIN,Kandy,pooled_lgbm,success,,52,7.120765,1.10701,9.363113,8.146675,1
+retail_price,test,PUMPKIN,Kandy,seasonal_naive,success,,52,29.461538,4.580155,38.438762,32.922646,1
+retail_price,test,PUMPKIN,Kandy,statistical_single,success,,52,5.307692,0.825145,9.012811,5.988782,1
+retail_price,test,PUMPKIN,Kurunegala,naive,success,,52,11.089231,1.929339,16.091445,12.384159,1
+retail_price,test,PUMPKIN,Kurunegala,pooled_lgbm,success,,52,11.621221,2.021896,15.520065,12.984941,1
+retail_price,test,PUMPKIN,Kurunegala,seasonal_naive,success,,52,35.195827,6.12348,43.456865,38.864709,1
+retail_price,test,PUMPKIN,Kurunegala,statistical_single,success,,52,11.089231,1.929339,16.091445,12.384159,1
+retail_price,test,PUMPKIN,Mathara,naive,success,,52,9.897308,1.108753,13.486424,9.519544,1
+retail_price,test,PUMPKIN,Mathara,pooled_lgbm,success,,52,10.348214,1.159266,12.892391,9.923696,1
+retail_price,test,PUMPKIN,Mathara,seasonal_naive,success,,52,35.275385,3.951749,44.693925,30.595359,1
+retail_price,test,PUMPKIN,Mathara,statistical_single,success,,52,11.178132,1.252238,14.539703,10.483312,1
+retail_price,test,PUMPKIN,Meegoda,naive,success,,52,7.115385,1.283793,12.317117,5.718325,1
+retail_price,test,PUMPKIN,Meegoda,pooled_lgbm,success,,52,8.448185,1.524263,12.082006,7.018599,1
+retail_price,test,PUMPKIN,Meegoda,seasonal_naive,success,,52,33.493654,6.04309,44.654185,29.816502,1
+retail_price,test,PUMPKIN,Meegoda,statistical_single,success,,52,7.115385,1.283793,12.317117,5.718325,1
+retail_price,test,PUMPKIN,Nuwaraeliya,naive,success,,52,6.923077,1.710951,12.44681,6.146637,1
+retail_price,test,PUMPKIN,Nuwaraeliya,pooled_lgbm,success,,52,8.573428,2.118815,12.711494,7.682615,1
+retail_price,test,PUMPKIN,Nuwaraeliya,seasonal_naive,success,,52,27.153846,6.710731,35.546286,24.443637,1
+retail_price,test,PUMPKIN,Nuwaraeliya,statistical_single,success,,52,7.220355,1.78442,12.566253,6.421537,1
+retail_price,test,PUMPKIN,Puttalam,naive,success,,52,14.115385,1.878184,20.494527,14.103514,1
+retail_price,test,PUMPKIN,Puttalam,pooled_lgbm,success,,52,14.83792,1.974324,19.712425,15.579134,1
+retail_price,test,PUMPKIN,Puttalam,seasonal_naive,success,,52,35.576923,4.733842,45.062777,40.35881,1
+retail_price,test,PUMPKIN,Puttalam,statistical_single,success,,52,14.115385,1.878184,20.494527,14.103514,1
+retail_price,test,PUMPKIN,Thambuththegama,naive,success,,52,6.375,1.183059,9.753873,8.502447,1
+retail_price,test,PUMPKIN,Thambuththegama,pooled_lgbm,success,,52,6.883448,1.277416,10.163447,9.220715,1
+retail_price,test,PUMPKIN,Thambuththegama,seasonal_naive,success,,52,31.654712,5.874416,38.435679,40.279471,1
+retail_price,test,PUMPKIN,Thambuththegama,statistical_single,success,,52,6.375,1.183059,9.753873,8.502447,1
+retail_price,test,SNAKE GOURD,Anuradhapura,naive,success,,52,14.192308,1.443758,22.087099,10.005578,1
+retail_price,test,SNAKE GOURD,Anuradhapura,pooled_lgbm,success,,52,15.88538,1.615991,22.356092,10.799625,1
+retail_price,test,SNAKE GOURD,Anuradhapura,seasonal_naive,success,,52,36.493654,3.712434,48.990542,24.805191,1
+retail_price,test,SNAKE GOURD,Anuradhapura,statistical_single,success,,52,14.192308,1.443758,22.087099,10.005578,1
+retail_price,test,SNAKE GOURD,Badulla,naive,success,,52,15.961538,1.664709,23.197465,9.754491,1
+retail_price,test,SNAKE GOURD,Badulla,pooled_lgbm,success,,52,17.141603,1.787784,22.586838,10.355817,1
+retail_price,test,SNAKE GOURD,Badulla,seasonal_naive,success,,52,35.756993,3.729276,42.407015,21.624054,1
+retail_price,test,SNAKE GOURD,Badulla,statistical_single,success,,52,15.6911,1.636504,22.356245,9.585359,1
+retail_price,test,SNAKE GOURD,Colombo,naive,success,,52,9.260192,1.161836,12.833555,5.781381,1
+retail_price,test,SNAKE GOURD,Colombo,pooled_lgbm,success,,52,11.282929,1.41562,14.19533,6.849301,1
+retail_price,test,SNAKE GOURD,Colombo,seasonal_naive,success,,52,31.880288,3.999881,37.600956,19.942486,1
+retail_price,test,SNAKE GOURD,Colombo,statistical_single,success,,52,9.260192,1.161836,12.833555,5.781381,1
+retail_price,test,SNAKE GOURD,Dambulla,naive,success,,52,10.192308,0.879936,14.599789,7.877636,1
+retail_price,test,SNAKE GOURD,Dambulla,pooled_lgbm,success,,52,11.74672,1.014134,15.310252,8.98791,1
+retail_price,test,SNAKE GOURD,Dambulla,seasonal_naive,success,,52,27.557692,2.379147,38.332804,21.089514,1
+retail_price,test,SNAKE GOURD,Dambulla,statistical_single,success,,52,10.531789,0.909244,14.979766,8.069262,1
+retail_price,test,SNAKE GOURD,Embilipitiya,naive,success,,52,11.490577,1.252187,18.27482,9.030878,1
+retail_price,test,SNAKE GOURD,Embilipitiya,pooled_lgbm,success,,52,13.579499,1.479827,19.312997,10.419686,1
+retail_price,test,SNAKE GOURD,Embilipitiya,seasonal_naive,success,,52,35.787981,3.899998,42.064712,26.536305,1
+retail_price,test,SNAKE GOURD,Embilipitiya,statistical_single,success,,52,11.490577,1.252187,18.27482,9.030878,1
+retail_price,test,SNAKE GOURD,Hambanthota,naive,success,,52,9.846154,0.976509,18.252924,8.633859,1
+retail_price,test,SNAKE GOURD,Hambanthota,pooled_lgbm,success,,52,12.572344,1.246884,19.341277,10.591588,1
+retail_price,test,SNAKE GOURD,Hambanthota,seasonal_naive,success,,52,37.139808,3.683404,46.402049,31.793146,1
+retail_price,test,SNAKE GOURD,Hambanthota,statistical_single,success,,52,11.856235,1.175863,19.686839,10.193728,1
+retail_price,test,SNAKE GOURD,Kaluthara,naive,success,,52,14.807692,1.929191,24.515144,9.83242,1
+retail_price,test,SNAKE GOURD,Kaluthara,pooled_lgbm,success,,52,13.877189,1.807962,22.386414,9.198159,1
+retail_price,test,SNAKE GOURD,Kaluthara,seasonal_naive,success,,52,30.621731,3.989491,38.891809,21.176354,1
+retail_price,test,SNAKE GOURD,Kaluthara,statistical_single,success,,52,14.674856,1.911884,23.666644,9.725426,1
+retail_price,test,SNAKE GOURD,Kandy,naive,success,,52,8.384615,1.08364,14.06578,6.438231,1
+retail_price,test,SNAKE GOURD,Kandy,pooled_lgbm,success,,52,11.956758,1.54531,16.594869,9.117487,1
+retail_price,test,SNAKE GOURD,Kandy,seasonal_naive,success,,52,31.923077,4.125787,39.022676,25.955802,1
+retail_price,test,SNAKE GOURD,Kandy,statistical_single,success,,52,8.662598,1.119567,14.213041,6.656667,1
+retail_price,test,SNAKE GOURD,Kurunegala,naive,success,,52,11.012885,1.30482,15.756824,8.761902,1
+retail_price,test,SNAKE GOURD,Kurunegala,pooled_lgbm,success,,52,11.65341,1.380711,15.679613,8.959435,1
+retail_price,test,SNAKE GOURD,Kurunegala,seasonal_naive,success,,52,29.8715,3.539212,39.821303,23.187809,1
+retail_price,test,SNAKE GOURD,Kurunegala,statistical_single,success,,52,11.152109,1.321316,15.918121,8.854742,1
+retail_price,test,SNAKE GOURD,Mathara,naive,success,,52,10.865385,1.887009,18.65525,8.140942,1
+retail_price,test,SNAKE GOURD,Mathara,pooled_lgbm,success,,52,12.196367,2.118163,18.682286,8.853544,1
+retail_price,test,SNAKE GOURD,Mathara,seasonal_naive,success,,52,26.604895,4.620516,33.144373,19.269402,1
+retail_price,test,SNAKE GOURD,Mathara,statistical_single,success,,52,10.87651,1.888941,18.65209,8.147261,1
+retail_price,test,SNAKE GOURD,Meegoda,naive,success,,52,7.730769,0.797507,13.72486,4.884409,1
+retail_price,test,SNAKE GOURD,Meegoda,pooled_lgbm,success,,52,9.714319,1.00213,14.052469,6.003171,1
+retail_price,test,SNAKE GOURD,Meegoda,seasonal_naive,success,,52,26.423077,2.725808,32.705236,16.501215,1
+retail_price,test,SNAKE GOURD,Meegoda,statistical_single,success,,52,7.730769,0.797507,13.72486,4.884409,1
+retail_price,test,SNAKE GOURD,Nuwaraeliya,naive,success,,52,13.615385,2.094053,21.089553,11.232617,1
+retail_price,test,SNAKE GOURD,Nuwaraeliya,pooled_lgbm,success,,52,15.784469,2.427659,22.103894,12.765526,1
+retail_price,test,SNAKE GOURD,Nuwaraeliya,seasonal_naive,success,,52,37.0,5.690618,44.561108,31.016178,1
+retail_price,test,SNAKE GOURD,Nuwaraeliya,statistical_single,success,,52,13.982133,2.150459,21.233489,11.525664,1
+retail_price,test,SNAKE GOURD,Puttalam,naive,success,,52,13.769231,1.357876,20.485142,9.88036,1
+retail_price,test,SNAKE GOURD,Puttalam,pooled_lgbm,success,,52,13.937198,1.37444,19.119313,10.183628,1
+retail_price,test,SNAKE GOURD,Puttalam,seasonal_naive,success,,52,39.185897,3.864384,45.110104,29.972216,1
+retail_price,test,SNAKE GOURD,Puttalam,statistical_single,success,,52,14.094886,1.389991,19.967628,10.206011,1
+retail_price,test,SNAKE GOURD,Thambuththegama,naive,success,,52,11.996923,1.754669,17.190397,11.097212,1
+retail_price,test,SNAKE GOURD,Thambuththegama,pooled_lgbm,success,,52,13.500177,1.974535,17.742548,12.091455,1
+retail_price,test,SNAKE GOURD,Thambuththegama,seasonal_naive,success,,52,37.873462,5.53937,45.566024,32.417366,1
+retail_price,test,SNAKE GOURD,Thambuththegama,statistical_single,success,,52,11.996923,1.754669,17.190397,11.097212,1
+retail_price,test,TOMATOES,Anuradhapura,naive,success,,52,19.5,1.146798,38.465988,11.861947,1
+retail_price,test,TOMATOES,Anuradhapura,pooled_lgbm,success,,52,21.656606,1.273629,41.098201,13.123987,1
+retail_price,test,TOMATOES,Anuradhapura,seasonal_naive,success,,52,68.756346,4.043573,92.880611,43.121828,1
+retail_price,test,TOMATOES,Anuradhapura,statistical_single,success,,52,19.518908,1.14791,38.389518,11.899048,1
+retail_price,test,TOMATOES,Badulla,naive,success,,52,13.346154,0.8886,24.137572,12.673152,1
+retail_price,test,TOMATOES,Badulla,pooled_lgbm,success,,52,15.705977,1.045719,26.851235,14.860481,1
+retail_price,test,TOMATOES,Badulla,seasonal_naive,success,,52,65.504598,4.36136,87.534216,50.717614,1
+retail_price,test,TOMATOES,Badulla,statistical_single,success,,52,13.653919,0.909091,24.767628,13.010676,1
+retail_price,test,TOMATOES,Colombo,naive,success,,52,17.266923,0.996656,26.111908,11.639489,1
+retail_price,test,TOMATOES,Colombo,pooled_lgbm,success,,52,19.11664,1.103422,28.731452,12.589023,1
+retail_price,test,TOMATOES,Colombo,seasonal_naive,success,,52,70.858846,4.090009,99.400068,41.34304,1
+retail_price,test,TOMATOES,Colombo,statistical_single,success,,52,17.273426,0.997031,26.165235,11.644314,1
+retail_price,test,TOMATOES,Dambulla,naive,success,,52,18.076923,0.999984,27.279183,14.730047,1
+retail_price,test,TOMATOES,Dambulla,pooled_lgbm,success,,52,18.66953,1.032766,28.17088,15.176283,1
+retail_price,test,TOMATOES,Dambulla,seasonal_naive,success,,52,75.278846,4.164293,95.528817,52.643483,1
+retail_price,test,TOMATOES,Dambulla,statistical_single,success,,52,18.241698,1.009099,28.017514,14.825474,1
+retail_price,test,TOMATOES,Embilipitiya,naive,success,,52,19.175577,1.07485,27.299003,15.985024,1
+retail_price,test,TOMATOES,Embilipitiya,pooled_lgbm,success,,52,21.448393,1.202249,29.419555,17.451386,1
+retail_price,test,TOMATOES,Embilipitiya,seasonal_naive,success,,52,67.281346,3.771327,84.782302,48.616462,1
+retail_price,test,TOMATOES,Embilipitiya,statistical_single,success,,52,19.286663,1.081077,27.54715,16.034456,1
+retail_price,test,TOMATOES,Hambanthota,naive,success,,52,21.807692,1.238367,36.506243,21.0983,1
+retail_price,test,TOMATOES,Hambanthota,pooled_lgbm,success,,52,22.975775,1.304698,36.271246,21.65394,1
+retail_price,test,TOMATOES,Hambanthota,seasonal_naive,success,,52,65.144423,3.699278,91.007569,54.330692,1
+retail_price,test,TOMATOES,Hambanthota,statistical_single,success,,52,22.028639,1.250914,36.338651,21.266129,1
+retail_price,test,TOMATOES,Kaluthara,naive,success,,52,21.307692,1.124804,40.214712,12.361108,1
+retail_price,test,TOMATOES,Kaluthara,pooled_lgbm,success,,52,21.65139,1.142947,36.433594,12.629375,1
+retail_price,test,TOMATOES,Kaluthara,seasonal_naive,success,,52,68.662692,3.624609,94.044578,39.046314,1
+retail_price,test,TOMATOES,Kaluthara,statistical_single,success,,52,21.33948,1.126482,40.076416,12.371511,1
+retail_price,test,TOMATOES,Kandy,naive,success,,52,19.076923,0.969569,35.74267,15.260488,1
+retail_price,test,TOMATOES,Kandy,pooled_lgbm,success,,52,21.519745,1.093723,36.870149,17.504474,1
+retail_price,test,TOMATOES,Kandy,seasonal_naive,success,,52,80.076923,4.069844,114.363792,53.765611,1
+retail_price,test,TOMATOES,Kandy,statistical_single,success,,52,20.082787,1.020691,36.738593,16.323957,1
+retail_price,test,TOMATOES,Kurunegala,naive,success,,52,14.68,0.984151,27.108882,11.561485,1
+retail_price,test,TOMATOES,Kurunegala,pooled_lgbm,success,,52,16.86191,1.130427,28.786164,12.929541,1
+retail_price,test,TOMATOES,Kurunegala,seasonal_naive,success,,52,68.117788,4.566634,86.032428,46.7844,1
+retail_price,test,TOMATOES,Kurunegala,statistical_single,success,,52,15.483176,1.037996,27.842851,12.093535,1
+retail_price,test,TOMATOES,Mathara,naive,success,,52,21.326923,1.495111,34.411209,17.27421,1
+retail_price,test,TOMATOES,Mathara,pooled_lgbm,success,,52,21.290638,1.492567,33.195339,17.082622,1
+retail_price,test,TOMATOES,Mathara,seasonal_naive,success,,52,68.325927,4.789948,91.631782,47.852834,1
+retail_price,test,TOMATOES,Mathara,statistical_single,success,,52,21.367134,1.49793,33.576532,17.32154,1
+retail_price,test,TOMATOES,Meegoda,naive,success,,52,15.269231,0.992653,24.734487,10.191656,1
+retail_price,test,TOMATOES,Meegoda,pooled_lgbm,success,,52,17.653238,1.147638,26.55136,11.64051,1
+retail_price,test,TOMATOES,Meegoda,seasonal_naive,success,,52,60.932692,3.961237,80.04848,36.40599,1
+retail_price,test,TOMATOES,Meegoda,statistical_single,success,,52,15.821252,1.02854,25.128305,10.587737,1
+retail_price,test,TOMATOES,Nuwaraeliya,naive,success,,52,16.5,1.339655,35.767949,13.927576,1
+retail_price,test,TOMATOES,Nuwaraeliya,pooled_lgbm,success,,52,18.346944,1.489611,36.984386,15.593424,1
+retail_price,test,TOMATOES,Nuwaraeliya,seasonal_naive,success,,52,68.365385,5.550669,87.601919,51.959603,1
+retail_price,test,TOMATOES,Nuwaraeliya,statistical_single,success,,52,16.5,1.339655,35.767949,13.927576,1
+retail_price,test,TOMATOES,Puttalam,naive,success,,52,17.346154,1.00327,29.741191,12.599327,1
+retail_price,test,TOMATOES,Puttalam,pooled_lgbm,success,,52,20.264038,1.172035,29.003333,14.672629,1
+retail_price,test,TOMATOES,Puttalam,seasonal_naive,success,,52,65.596154,3.793963,84.590274,44.545319,1
+retail_price,test,TOMATOES,Puttalam,statistical_single,success,,52,18.668764,1.079768,29.847844,13.528338,1
+retail_price,test,TOMATOES,Thambuththegama,naive,success,,52,18.692308,1.291291,28.324739,16.428445,1
+retail_price,test,TOMATOES,Thambuththegama,pooled_lgbm,success,,52,19.582899,1.352814,28.779025,16.738694,1
+retail_price,test,TOMATOES,Thambuththegama,seasonal_naive,success,,52,66.0625,4.56369,90.896146,49.316337,1
+retail_price,test,TOMATOES,Thambuththegama,statistical_single,success,,52,18.860989,1.302944,28.733453,16.591425,1

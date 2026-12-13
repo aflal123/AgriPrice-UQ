@@ -1,0 +1,25 @@
+experiment_id: lower_bound_sensitivity
+nominal_coverage: 0.90
+alpha: 0.10
+
+# Calibration window controls (matched 52w baseline):
+calibration_budget: 52
+calibration_selection_mode: latest_chronological
+
+# Directed primary conformal forecaster (OPEN); comparators also evaluated cleanly:
+primary_base_model: pooled_lgbm
+evaluate_all_models: true
+
+# Documented D-06 comparison policies (raw symmetric baseline kept default elsewhere):
+policies:
+  - preserve_and_count
+  - zero_clipped
+
+regime_config:
+  target_column: retail_price
+  weeks_per_year: 52
+  window_returns: 13
+  ddof: 1
+  train_start_seq_idx: 0
+  train_end_seq_idx: 259
+  include_exploratory_intersections: true

@@ -1,0 +1,45 @@
+experiment_id: dev_entity_feature_sensitivity
+primary_target: retail_price
+split_approved: false
+split_status: PROPOSED
+weeks_per_year: 52
+horizon: 1
+origin_step: 1
+train_start_seq_idx: 0
+train_end_seq_idx: 259
+dev_validation_folds: 26
+mase_scaling_lag: 1
+random_seed: 42
+lags:
+- 1
+- 2
+- 4
+- 13
+- 52
+rolling_windows:
+- 4
+- 13
+n_jobs: 1
+candidate_params:
+- n_estimators: 150
+  learning_rate: 0.05
+  num_leaves: 15
+  min_child_samples: 20
+  subsample: 0.8
+  colsample_bytree: 0.8
+- n_estimators: 250
+  learning_rate: 0.05
+  num_leaves: 31
+  min_child_samples: 20
+  subsample: 0.8
+  colsample_bytree: 0.8
+- n_estimators: 200
+  learning_rate: 0.03
+  num_leaves: 31
+  min_child_samples: 30
+  subsample: 0.9
+  colsample_bytree: 0.9
+conditions:
+- false
+- true
+include_entity_features: false

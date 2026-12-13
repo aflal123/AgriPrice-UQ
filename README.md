@@ -12,7 +12,7 @@
 | Panel Completeness (Increment 2) | `src/agriprice_uq/data/panel.py`, `experiments/run_panel_analysis.py` | **VERIFIED** | Confirms `168` continuous series (`12` vegetables × `14` markets), `0` duplicate keys, `100%` `retail_price` availability, and `2` completely missing + `3` highly incomplete `mean_farmer_price` series. |
 | Exploratory Data Analysis (EDA) | `src/agriprice_uq/data/eda.py`, `experiments/run_eda.py` | **VERIFIED** | Computes grouped distributions, trends, seasonality, separated within-series vs cross-market volatility, farmer–retail spreads/correlations, Tukey IQR flags (`0` deleted), and 300-DPI figures. |
 | Chronological Split Protocol | `configs/e1_point_baselines.yaml` | **OPEN (PROPOSED)** | Proposed 260 / 52 (`2018`) / 52 (`2019`) split on `sequential_index`, `horizon=1`, `origin_step=1`; gated (`split_approved: false`) pending supervisor confirmation. |
-| Baseline Forecasting (E1) | `src/agriprice_uq/forecasting/`, `experiments/run_baseline_forecasting.py` | **VERIFIED (DIAGNOSTIC) / OPEN (APPROVAL)** | Executes 1-week-ahead Naive, Seasonal Naive, single dev-selected ARIMA/ETS (`ets_ses`), and Pooled LightGBM across `168` series (`8,736` test predictions/model) under `PROPOSED PROTOCOL — DIAGNOSTIC RESEARCH RESULTS`. |
+| Baseline Forecasting (E1) | `src/agriprice_uq/forecasting/`, `experiments/run_baseline_forecasting.py` | **VERIFIED (DIAGNOSTIC) / OPEN (APPROVAL)** | Executes 1-week-ahead Naive, Seasonal Naive, single dev-selected ARIMA/ETS (`ets_ses`), and Pooled LightGBM (`pooled_lgbm_model.txt` persisted with `1e-10` round-trip check & `output_files_sha256`) across `168` series (`8,736` test predictions/model) plus pre-test D-03 entity sensitivity. |
 | Static Conformal Prediction & Metrics | `src/agriprice_uq/uncertainty/static_conformal.py`, `metrics.py`, `experiments/run_static_conformal.py` | **VERIFIED (DIAGNOSTIC)** | Series-specific exact conformal rank (`k=48` for `n=52, alpha=0.10`), unmodified symmetric intervals (`preserve_and_count`), empirical coverage, width, and Winkler interval score across `168` series. |
 | Market-Regime Evaluation | `src/agriprice_uq/regimes/`, `experiments/run_regime_evaluation.py` | **VERIFIED (DIAGNOSTIC)** | Maha/Yala seasonal labels and past-only 13-return log-volatility (`14` prior prices, frozen training median threshold) joined strictly to static intervals for G01 evaluation. |
 | Calibration-History Sensitivity (G02) | `src/agriprice_uq/uncertainty/history_comparison.py`, `experiments/run_calibration_history_comparison.py` | **VERIFIED (DIAGNOSTIC) / OPEN (APPROVAL)** | Controlled `52`-week (`k=48`) vs latest `26`-week (`k=25`) conformal comparison across `34,944` matched intervals (`8,736`/model) and regimes (`delta = 26w - 52w`); seasonal window imbalance documented. |
@@ -118,6 +118,19 @@ python experiments/run_calibration_history_comparison.py \
   --allow-proposed-split
 ```
 Outputs in `results/uncertainty/calibration_history/runs/<run_id>/`: `prediction_intervals_52w.csv`, `prediction_intervals_26w.csv`, `calibration_quantiles_52w.csv`, `calibration_quantiles_26w.csv`, `comparative_overall_metrics.csv`, `comparative_regime_metrics.csv`, `paired_series_comparison.csv`, `paired_quantile_differences.csv`, `exclusions.json`, `calibration_history_summary.md`, comparison PNG figures, `run_metadata.json`.
+
+### Pre-Test D-03 & D-06 Sensitivity Runners (`PROPOSED PROTOCOL`)
+```bash
+python experiments/run_dev_entity_feature_sensitivity.py \
+  --config configs/dev_entity_feature_sensitivity.yaml \
+  --allow-proposed-split
+
+python experiments/run_lower_bound_sensitivity.py \
+  --config configs/lower_bound_sensitivity.yaml \
+  --predictions-csv results/forecasting/e1/runs/<e1_run_id>/forecast_predictions.csv \
+  --source-metadata results/forecasting/e1/runs/<e1_run_id>/run_metadata.json \
+  --allow-proposed-split
+```
 
 **E1 Methodology & Open Gates:**
 - **Approved E1 Models (`horizon = 1`, `retail_price` only):** `naive`, `seasonal_naive` (`m=52`), ONE statistical model (`arima` vs `ets` selected strictly inside the training window via development rolling origins), and `pooled_lgbm` (CPU-only, fixed `random_seed=42`, strictly pre-origin lagged/rolling/calendar features).

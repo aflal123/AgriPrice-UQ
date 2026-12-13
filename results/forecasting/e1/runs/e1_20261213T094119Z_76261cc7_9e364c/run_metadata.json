@@ -1,0 +1,101 @@
+{
+  "run_id": "e1_20261213T094119Z_76261cc7_9e364c",
+  "e1_pipeline_version": "2.0.0-e1-point",
+  "generated_at_utc": "2026-12-13T09:42:13.535331+00:00",
+  "python_version": "3.12.16",
+  "platform": "macOS-26.2-arm64-arm-64bit",
+  "package_versions": {
+    "pandas": "2.3.3",
+    "numpy": "2.5.5",
+    "statsmodels": "0.15.0",
+    "lightgbm": "4.7.0",
+    "pyyaml": "6.0.4",
+    "matplotlib": "3.11.2"
+  },
+  "random_seed": 42,
+  "git_commit": "9d5792dfa5ba84f27dc20a6b503ae27c0d21d569",
+  "git_dirty": true,
+  "dataset": {
+    "path": "data/processed/agricultural_prices_cleaned.csv",
+    "sha256_before": "c10d95dc8dabb6092383020ad7ab1a5e675112d1eb7058d4de7d4c338ffbab91",
+    "sha256_after": "c10d95dc8dabb6092383020ad7ab1a5e675112d1eb7058d4de7d4c338ffbab91",
+    "source_unmodified": true
+  },
+  "split_manifest": {
+    "split_approved": false,
+    "split_status": "PROPOSED",
+    "weeks_per_year": 52,
+    "seasonal_period": 52,
+    "horizon": 1,
+    "origin_step": 1,
+    "evaluation_mode": "fixed_fit_one_step_rolling_inputs",
+    "train_range": {
+      "start": 0,
+      "end": 259,
+      "length": 260
+    },
+    "calibration_range": {
+      "start": 260,
+      "end": 311,
+      "length": 52
+    },
+    "test_range": {
+      "start": 312,
+      "end": 363,
+      "length": 52
+    },
+    "dev_origin_count": 26,
+    "calibration_origin_count": 52,
+    "test_origin_count": 52,
+    "disjointness_verified": true
+  },
+  "runtime_seconds": 54.2363,
+  "warnings_captured": [],
+  "protocol_label": "PROPOSED PROTOCOL \u2014 DIAGNOSTIC RESEARCH RESULTS",
+  "open_decisions": {
+    "split_approved": false,
+    "split_status": "PROPOSED",
+    "allow_proposed_split_override": true,
+    "mase_scaling_lag": 1,
+    "lgbm_include_entity_features": false
+  },
+  "output_files_sha256": {
+    "model_evaluation_csv": "f78291d87375950a00f21aca112b455cd3de6e83ddb14ccf99651162a5f1ca8f",
+    "series_level_metrics_csv": "2e989cbf4894a42cafba7437370d80eec0c0697c89e5f783c21f56defcf13c4a",
+    "forecast_predictions_csv": "48a23d07ca1823ebcd389f32b3114ca83d2db60dbe221676f5092cd36ef1b986",
+    "pooled_lgbm_model_txt": "ba54b1b0a624a5c0202607a236275518191912ebabc7a1a6e2dc2ae75833cf68",
+    "pooled_lgbm_artifact_json": "c8cba6642b6d45ad4a666ece729b3bb6ebd02fae73f14118c000213e36251295"
+  },
+  "model_artifacts": {
+    "pooled_lgbm": {
+      "model_file": "pooled_lgbm_model.txt",
+      "model_path": "results/forecasting/e1/runs/e1_20261213T094119Z_76261cc7_9e364c/pooled_lgbm_model.txt",
+      "model_sha256": "ba54b1b0a624a5c0202607a236275518191912ebabc7a1a6e2dc2ae75833cf68",
+      "artifact_metadata_file": "pooled_lgbm_artifact.json",
+      "artifact_metadata_path": "results/forecasting/e1/runs/e1_20261213T094119Z_76261cc7_9e364c/pooled_lgbm_artifact.json",
+      "artifact_metadata_sha256": "c8cba6642b6d45ad4a666ece729b3bb6ebd02fae73f14118c000213e36251295",
+      "feature_columns": [
+        "lag_1",
+        "lag_2",
+        "lag_4",
+        "lag_13",
+        "lag_52",
+        "diff_1",
+        "roll_mean_4",
+        "roll_std_4",
+        "roll_mean_13",
+        "roll_std_13",
+        "target_week_number",
+        "target_week_sin",
+        "target_week_cos"
+      ],
+      "num_trees": 150,
+      "roundtrip_verification": {
+        "num_predictions_verified": 17472,
+        "max_abs_diff": 0.0,
+        "tolerance": 1e-10,
+        "verified": true
+      }
+    }
+  }
+}

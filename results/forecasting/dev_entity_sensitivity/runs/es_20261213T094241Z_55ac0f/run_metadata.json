@@ -1,0 +1,189 @@
+{
+  "run_id": "es_20261213T094241Z_55ac0f",
+  "pipeline_version": "1.0.0-dev-entity-sensitivity",
+  "generated_at_utc": "2026-12-13T09:42:41.972037+00:00",
+  "protocol_label": "PROPOSED PROTOCOL \u2014 DIAGNOSTIC RESEARCH RESULTS",
+  "split_approved": false,
+  "test_period_touched": false,
+  "max_seq_idx_accessed": 259,
+  "dataset_csv": "data/processed/agricultural_prices_cleaned.csv",
+  "dataset_sha256": "c10d95dc8dabb6092383020ad7ab1a5e675112d1eb7058d4de7d4c338ffbab91",
+  "dataset_unmodified": true,
+  "train_start_seq_idx": 0,
+  "train_end_seq_idx": 259,
+  "dev_fit_end_seq_idx": 233,
+  "dev_target_range": [
+    234,
+    259
+  ],
+  "num_eligible_series": 168,
+  "num_excluded_series": 0,
+  "common_dev_pairs": 4368,
+  "condition_entity_false": {
+    "include_entity_features": false,
+    "selected_params": {
+      "n_estimators": 150,
+      "learning_rate": 0.05,
+      "num_leaves": 15,
+      "min_child_samples": 20,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8
+    },
+    "fitted_metadata": {
+      "model_name": "pooled_lgbm",
+      "include_entity_features": false,
+      "lags": [
+        1,
+        2,
+        4,
+        13,
+        52
+      ],
+      "rolling_windows": [
+        4,
+        13
+      ],
+      "weeks_per_year": 52,
+      "random_seed": 42,
+      "lgbm_params": {
+        "n_estimators": 150,
+        "learning_rate": 0.05,
+        "num_leaves": 15,
+        "min_child_samples": 20,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      "feature_columns": [
+        "lag_1",
+        "lag_2",
+        "lag_4",
+        "lag_13",
+        "lag_52",
+        "diff_1",
+        "roll_mean_4",
+        "roll_std_4",
+        "roll_mean_13",
+        "roll_std_13",
+        "target_week_number",
+        "target_week_sin",
+        "target_week_cos"
+      ],
+      "train_row_count": 30576,
+      "training_boundary": {
+        "train_start_seq_idx": 0,
+        "train_end_seq_idx": 233,
+        "history_access_start_seq_idx": 0,
+        "allow_pre_window_warmup": false,
+        "feature_warmup_length": 52,
+        "warmup_seq_range": [
+          0,
+          51
+        ],
+        "nominal_history_length": 234,
+        "first_supervised_target_seq_idx": 52,
+        "last_supervised_target_seq_idx": 233,
+        "effective_supervised_targets_per_series": 182,
+        "num_series": 168,
+        "train_row_count": 30576
+      }
+    },
+    "dev_fit_end_seq_idx": 233,
+    "num_dev_predictions": 4368,
+    "num_series": 168
+  },
+  "condition_entity_true": {
+    "include_entity_features": true,
+    "selected_params": {
+      "n_estimators": 150,
+      "learning_rate": 0.05,
+      "num_leaves": 15,
+      "min_child_samples": 20,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8
+    },
+    "fitted_metadata": {
+      "model_name": "pooled_lgbm",
+      "include_entity_features": true,
+      "lags": [
+        1,
+        2,
+        4,
+        13,
+        52
+      ],
+      "rolling_windows": [
+        4,
+        13
+      ],
+      "weeks_per_year": 52,
+      "random_seed": 42,
+      "lgbm_params": {
+        "n_estimators": 150,
+        "learning_rate": 0.05,
+        "num_leaves": 15,
+        "min_child_samples": 20,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      "feature_columns": [
+        "lag_1",
+        "lag_2",
+        "lag_4",
+        "lag_13",
+        "lag_52",
+        "diff_1",
+        "roll_mean_4",
+        "roll_std_4",
+        "roll_mean_13",
+        "roll_std_13",
+        "target_week_number",
+        "target_week_sin",
+        "target_week_cos",
+        "vegetable_code",
+        "market_code"
+      ],
+      "train_row_count": 30576,
+      "training_boundary": {
+        "train_start_seq_idx": 0,
+        "train_end_seq_idx": 233,
+        "history_access_start_seq_idx": 0,
+        "allow_pre_window_warmup": false,
+        "feature_warmup_length": 52,
+        "warmup_seq_range": [
+          0,
+          51
+        ],
+        "nominal_history_length": 234,
+        "first_supervised_target_seq_idx": 52,
+        "last_supervised_target_seq_idx": 233,
+        "effective_supervised_targets_per_series": 182,
+        "num_series": 168,
+        "train_row_count": 30576
+      }
+    },
+    "dev_fit_end_seq_idx": 233,
+    "num_dev_predictions": 4368,
+    "num_series": 168
+  },
+  "series_mae_improved_with_entity": 104,
+  "series_mae_worsened_with_entity": 64,
+  "runtime_seconds": 19.8846,
+  "python_version": "3.12.16",
+  "platform": "macOS-26.2-arm64-arm-64bit",
+  "package_versions": {
+    "pandas": "2.3.3",
+    "numpy": "2.5.5",
+    "lightgbm": "4.7.0",
+    "pyyaml": "6.0.4"
+  },
+  "git_commit": "9d5792dfa5ba84f27dc20a6b503ae27c0d21d569",
+  "git_dirty": true,
+  "output_files_sha256": {
+    "dev_selection_entity_false_csv": "0aeeb7e396bfba901a6d8819255ea3a18a44b4b88674dd49fdbf2c0e0e288ebd",
+    "dev_selection_entity_true_csv": "a2288b2b143a925be5bc747f106d900eca97c8752799916d2dc51c720896b985",
+    "dev_predictions_entity_false_csv": "d0f28a5109e2de436e8a2d3577919f52c47d70709eaa7f7b1b1b7a7fe489ce81",
+    "dev_predictions_entity_true_csv": "361f886c6bc050cfb0fbc12fbf305f18a839484e57e9e8d34ffcbce3ad835b94",
+    "entity_sensitivity_overall_csv": "3b74612ed6f192b180941b0be538780b20d96d08eeff951424650f5bc53e7a91",
+    "entity_sensitivity_series_csv": "4944efe88bd2bcaafdace827c68bcd393c862441f5167d0141c3eae4716e4cde"
+  }
+}

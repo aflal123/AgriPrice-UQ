@@ -8,6 +8,11 @@ from agriprice_uq.forecasting.base import (
     validate_horizon,
     validate_training_series,
 )
+from agriprice_uq.forecasting.entity_sensitivity import (
+    ENTITY_SENSITIVITY_VERSION,
+    load_entity_sensitivity_config,
+    run_dev_entity_feature_sensitivity,
+)
 from agriprice_uq.forecasting.evaluation import (
     aggregate_series_metrics,
     compute_forecast_metrics,
@@ -32,6 +37,7 @@ from agriprice_uq.forecasting.pooled_lgbm import (
     PooledFeatureSpec,
     PooledLightGBMForecaster,
     compute_pre_origin_feature_row,
+    verify_booster_predictions_match,
 )
 from agriprice_uq.forecasting.seasonal_naive import SeasonalNaiveForecaster
 from agriprice_uq.forecasting.validation import (
@@ -50,6 +56,7 @@ __all__ = [
     "ARIMAForecaster",
     "BaseForecaster",
     "E1_PIPELINE_VERSION",
+    "ENTITY_SENSITIVITY_VERSION",
     "ForecastResult",
     "ForecastingError",
     "HoltExponentialSmoothingForecaster",
@@ -75,10 +82,13 @@ __all__ = [
     "generate_dev_origins",
     "generate_expanding_origins",
     "load_e1_config",
+    "load_entity_sensitivity_config",
     "prepare_sequential_panel",
     "run_adf_stationarity_check",
+    "run_dev_entity_feature_sensitivity",
     "run_e1_baseline_pipeline",
     "split_config_from_dict",
     "validate_horizon",
     "validate_training_series",
+    "verify_booster_predictions_match",
 ]

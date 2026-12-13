@@ -49,6 +49,24 @@ def parse_strict_positive_int(value: Any, field_name: str) -> int:
     return int_val
 
 
+def parse_strict_non_negative_int(value: Any, field_name: str) -> int:
+    """Validate a strict non-negative integer before any numeric cast.
+
+    Rejects booleans, floats (including ``0.0`` or ``1.5``), strings, ``None``, and negatives.
+    """
+    if isinstance(value, (bool, np.bool_)) or not isinstance(value, (int, np.integer)):
+        raise ValueError(
+            f"Field '{field_name}' must be a strict integer >= 0, "
+            f"got {value!r} ({type(value).__name__})."
+        )
+    int_val = int(value)
+    if int_val < 0:
+        raise ValueError(
+            f"Field '{field_name}' must be >= 0, got {int_val!r}."
+        )
+    return int_val
+
+
 def parse_strict_bool_series(series: pd.Series, column_name: str) -> np.ndarray:
     """Validate and convert a DataFrame column containing strictly boolean values.
 

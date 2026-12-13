@@ -1,0 +1,7 @@
+{
+  "raw_calibration_exclusions": [],
+  "zero_clipped_calibration_exclusions": [],
+  "volatility_threshold_exclusions": [],
+  "join_exclusions_raw": [],
+  "join_exclusions_zero_clipped": []
+}

@@ -1,0 +1,96 @@
+experiment_id: E1_point_baselines
+primary_target: retail_price
+evaluate_secondary_target: false
+random_seed: 42
+split_approved: false
+split_status: PROPOSED
+mase_scaling_lag: 1
+temporal_design:
+  weeks_per_year: 52
+  seasonal_period: 52
+  train_start_seq_idx: 0
+  train_end_seq_idx: 259
+  calibration_start_seq_idx: 260
+  calibration_end_seq_idx: 311
+  test_start_seq_idx: 312
+  test_end_seq_idx: 363
+  horizon: 1
+  origin_step: 1
+  evaluation_mode: fixed_fit_one_step_rolling_inputs
+  dev_validation_folds: 26
+models:
+  naive:
+    enabled: true
+  seasonal_naive:
+    enabled: true
+    seasonal_period: 52
+  statistical_single:
+    enabled: true
+    selection_criterion: mean_mae_on_dev_training_origins
+    candidate_specs:
+    - family: arima
+      order:
+      - 1
+      - 0
+      - 0
+    - family: arima
+      order:
+      - 1
+      - 1
+      - 0
+    - family: arima
+      order:
+      - 1
+      - 1
+      - 1
+    - family: arima
+      order:
+      - 0
+      - 1
+      - 1
+    - family: ets
+      variant: ses
+    - family: ets
+      variant: holt_linear
+      damped_trend: false
+    - family: ets
+      variant: holt_linear
+      damped_trend: true
+    - family: ets
+      variant: holt_winters
+      seasonal_period: 52
+      trend: add
+      seasonal: add
+      damped_trend: false
+  pooled_lgbm:
+    enabled: true
+    include_entity_features: false
+    lags:
+    - 1
+    - 2
+    - 4
+    - 13
+    - 52
+    rolling_windows:
+    - 4
+    - 13
+    n_jobs: 1
+    candidate_params:
+    - n_estimators: 150
+      learning_rate: 0.05
+      num_leaves: 15
+      min_child_samples: 20
+      subsample: 0.8
+      colsample_bytree: 0.8
+    - n_estimators: 250
+      learning_rate: 0.05
+      num_leaves: 31
+      min_child_samples: 20
+      subsample: 0.8
+      colsample_bytree: 0.8
+    - n_estimators: 200
+      learning_rate: 0.03
+      num_leaves: 31
+      min_child_samples: 30
+      subsample: 0.9
+      colsample_bytree: 0.9

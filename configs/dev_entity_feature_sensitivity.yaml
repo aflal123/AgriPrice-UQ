@@ -1,0 +1,44 @@
+experiment_id: dev_entity_feature_sensitivity
+primary_target: retail_price
+random_seed: 42
+split_approved: false
+split_status: PROPOSED
+mase_scaling_lag: 1
+
+# Strictly pre-test development window (indices 0..259 = 2013..2017 ONLY).
+# Observations at sequential_index >= 260 are excluded from memory prior to modelling.
+weeks_per_year: 52
+horizon: 1
+origin_step: 1
+train_start_seq_idx: 0
+train_end_seq_idx: 259
+dev_validation_folds: 26
+
+conditions:
+  - false
+  - true
+
+lags: [1, 2, 4, 13, 52]
+rolling_windows: [4, 13]
+n_jobs: 1
+
+# Exact same candidate grid as configs/e1_point_baselines.yaml for fair D-03 sensitivity:
+candidate_params:
+  - n_estimators: 150
+    learning_rate: 0.05
+    num_leaves: 15
+    min_child_samples: 20
+    subsample: 0.8
+    colsample_bytree: 0.8
+  - n_estimators: 250
+    learning_rate: 0.05
+    num_leaves: 31
+    min_child_samples: 20
+    subsample: 0.8
+    colsample_bytree: 0.8
+  - n_estimators: 200
+    learning_rate: 0.03
+    num_leaves: 31
+    min_child_samples: 30
+    subsample: 0.9
+    colsample_bytree: 0.9

@@ -1,0 +1,109 @@
+{
+  "model_name": "pooled_lgbm",
+  "booster_file": "pooled_lgbm_model.txt",
+  "booster_sha256": "ba54b1b0a624a5c0202607a236275518191912ebabc7a1a6e2dc2ae75833cf68",
+  "feature_columns": [
+    "lag_1",
+    "lag_2",
+    "lag_4",
+    "lag_13",
+    "lag_52",
+    "diff_1",
+    "roll_mean_4",
+    "roll_std_4",
+    "roll_mean_13",
+    "roll_std_13",
+    "target_week_number",
+    "target_week_sin",
+    "target_week_cos"
+  ],
+  "booster_feature_names": [
+    "lag_1",
+    "lag_2",
+    "lag_4",
+    "lag_13",
+    "lag_52",
+    "diff_1",
+    "roll_mean_4",
+    "roll_std_4",
+    "roll_mean_13",
+    "roll_std_13",
+    "target_week_number",
+    "target_week_sin",
+    "target_week_cos"
+  ],
+  "spec": {
+    "lags": [
+      1,
+      2,
+      4,
+      13,
+      52
+    ],
+    "rolling_windows": [
+      4,
+      13
+    ],
+    "weeks_per_year": 52,
+    "include_entity_features": false
+  },
+  "vegetable_mapping": {
+    "ASH PLANTAINS": 0,
+    "BEETROOT": 1,
+    "BRINJALS": 2,
+    "CABBAGE": 3,
+    "CARROT": 4,
+    "GREEN BEANS": 5,
+    "GREEN CHILLIES": 6,
+    "LADIES FINGERS": 7,
+    "LEEKS": 8,
+    "PUMPKIN": 9,
+    "SNAKE GOURD": 10,
+    "TOMATOES": 11
+  },
+  "market_mapping": {
+    "Anuradhapura": 0,
+    "Badulla": 1,
+    "Colombo": 2,
+    "Dambulla": 3,
+    "Embilipitiya": 4,
+    "Hambanthota": 5,
+    "Kaluthara": 6,
+    "Kandy": 7,
+    "Kurunegala": 8,
+    "Mathara": 9,
+    "Meegoda": 10,
+    "Nuwaraeliya": 11,
+    "Puttalam": 12,
+    "Thambuththegama": 13
+  },
+  "random_seed": 42,
+  "n_jobs": 1,
+  "lgbm_params": {
+    "n_estimators": 150,
+    "learning_rate": 0.05,
+    "num_leaves": 15,
+    "min_child_samples": 20,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8
+  },
+  "training_boundary": {
+    "train_start_seq_idx": 0,
+    "train_end_seq_idx": 259,
+    "history_access_start_seq_idx": 0,
+    "allow_pre_window_warmup": false,
+    "feature_warmup_length": 52,
+    "warmup_seq_range": [
+      0,
+      51
+    ],
+    "nominal_history_length": 260,
+    "first_supervised_target_seq_idx": 52,
+    "last_supervised_target_seq_idx": 259,
+    "effective_supervised_targets_per_series": 208,
+    "num_series": 168,
+    "train_row_count": 34944
+  },
+  "train_row_count": 34944,
+  "num_trees": 150
+}

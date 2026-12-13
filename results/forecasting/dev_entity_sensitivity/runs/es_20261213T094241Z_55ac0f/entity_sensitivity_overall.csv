@@ -1,0 +1,4 @@
+condition,include_entity_features,num_series,num_predictions,mean_mae,median_mae,mean_mase,median_mase,mean_rmse,median_rmse,mean_smape,median_smape
+entity_false,False,168,4368,20.013604,14.677155,1.376562,1.252025,27.019764,20.89591,10.191305,9.778218
+entity_true,True,168,4368,19.917918,14.467492,1.359983,1.244508,26.766093,20.130291,10.149277,9.895378
+delta_true_minus_false,,168,4368,-0.095686,-0.209663,-0.016579,-0.007517,-0.253671,-0.765619,-0.042028,0.11716
