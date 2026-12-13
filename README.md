@@ -85,7 +85,7 @@ flowchart TD
     E2["5. Static Split Conformal Prediction (E2 + D-06)<br/>Series-specific finite-sample quantiles (k=48 for n=52, alpha=0.10)"]:::diagnostic
     E3["6. Market-Regime Evaluation (E3 / G01)<br/>Maha/Yala seasonality and past-only 13-return frozen volatility"]:::diagnostic
     E4B["7. Calibration-History Comparison (E4B / G02)<br/>52w (k=48) vs latest 26w (k=25) with seasonal composition audit"]:::diagnostic
-    E5["8. Adaptive Conformal Inference (E5 / FR06)<br/>Core per-series update module tested; pipeline eval pending"]:::partial
+    E5["8. Adaptive Conformal Inference (E5 / FR06)<br/>Pre-260 dev gamma=0.02, Static vs per-series ACI (8,736 intervals)"]:::diagnostic
     P1["9. Explainability (TreeSHAP), Training Scarcity (E4A) and Block Bootstrap<br/>FR07 training budgets, FR09 statistical inference, FR10 E6"]:::planned
 
     D --> DP --> EDA --> E1 --> E2
@@ -103,7 +103,7 @@ flowchart TD
     classDef planned fill:#F3F4F6,stroke:#6B7280,color:#374151,stroke-width:1.5px,stroke-dasharray: 4 3;
 ```
 
-*Status legend: **Green** = `VERIFIED` deterministic data pipeline · **Amber** = `VERIFIED (DIAGNOSTIC)` executed under `PROPOSED PROTOCOL` (`split_approved: false`) · **Blue** = `VERIFIED (SW CORE)` awaiting `OPEN` scope & E5 evaluation · **Dashed Grey** = `NOT DONE`.*
+*Status legend: **Green** = `VERIFIED` deterministic data pipeline · **Amber** = `VERIFIED (DIAGNOSTIC)` executed under `PROPOSED PROTOCOL` (`split_approved: false`) · **Dashed Grey** = `NOT DONE`.*
 
 ---
 
@@ -123,7 +123,7 @@ Formal governance status, open methodological decisions, and provenance disclosu
 | **Static Conformal Prediction (E2 & D-06)** | `src/agriprice_uq/uncertainty/static_conformal.py`<br/>`experiments/run_static_conformal.py`<br/>`experiments/run_conformal_lower_bound_sensitivity.py` | **VERIFIED (DIAGNOSTIC) · OPEN** | Computes series-specific exact rank quantiles (`k = 48` for `n = 52`, `alpha = 0.10`), unmodified symmetric intervals (`preserve_and_count`), Winkler interval scores, and controlled `preserve_and_count` vs `zero_clipped` comparison (`D-06`). |
 | **Market-Regime Evaluation (E3 / G01)** | `src/agriprice_uq/regimes/`<br/>`experiments/run_regime_evaluation.py` | **VERIFIED (DIAGNOSTIC)** | Joins preserved Maha/Yala labels and past-only 13-return log-volatility (`14` prior prices, frozen `0..259` median thresholds) to static conformal intervals (`34,944` matched intervals). |
 | **Calibration-History Sensitivity (E4B / G02)** | `src/agriprice_uq/uncertainty/calibration_history_comparison.py`<br/>`experiments/run_calibration_history_comparison.py` | **VERIFIED (DIAGNOSTIC) · OPEN** | Compares `52`-week (`k = 48`, `31 Maha / 21 Yala`) vs latest `26`-week (`k = 25`, `18 Maha / 8 Yala`) windows across `34,944` identical test pairs (`delta = 26w - 52w`). |
-| **Adaptive Conformal Inference (E5)** | `src/agriprice_uq/uncertainty/aci.py` | **VERIFIED (SW CORE) · OPEN** | Causal online rule (`alpha_next = alpha_curr + gamma*(0.10 - err)`), `[1, n]` rank clipping, and dev gamma selector unit-tested; CLI pipeline execution & per-series vs global decision remain **OPEN / NOT DONE**. |
+| **Adaptive Conformal Inference (E5)** | `src/agriprice_uq/uncertainty/aci.py`<br/>`src/agriprice_uq/uncertainty/adaptive_conformal_evaluation.py`<br/>`experiments/run_adaptive_conformal.py` | **VERIFIED (DIAGNOSTIC) · OPEN** | Pre-260 dev gamma selection (`0..155 / 156..207 / 208..259` -> `gamma = 0.02`) and Static vs per-series ACI executed (`8,736` matched `pooled_lgbm` intervals); `[1, n]` clipped-pool caveat & `per_series` vs global `OPEN` status preserved (`D-08`). |
 | **Limited Training History, Statistical Bootstrap & Explainability** | `explainability/` (stub)<br/>`docs/statistical_comparison_protocol.md` | **NOT DONE** | FR07 training-history experiments (`52/104/208` weeks), FR09 paired calendar-week block bootstrap CIs, TreeSHAP (`E6`), and E7 multi-config orchestration are not yet implemented. |
 
 ---
@@ -285,6 +285,16 @@ python experiments/run_calibration_history_comparison.py \
   --allow-proposed-split
 ```
 Outputs in `results/uncertainty/calibration_history/runs/<run_id>/`: `prediction_intervals_52w.csv`, `prediction_intervals_26w.csv`, `calibration_quantiles_52w.csv`, `calibration_quantiles_26w.csv`, `comparative_overall_metrics.csv`, `comparative_regime_metrics.csv`, `paired_series_comparison.csv`, `paired_quantile_differences.csv`, `exclusions.json`, `calibration_history_summary.md`, comparison PNG figures, `run_metadata.json`.
+
+#### Stage 10: Adaptive Conformal Inference (`E5 / FR06`)
+```bash
+python experiments/run_adaptive_conformal.py \
+  --config configs/e5_adaptive_conformal.yaml \
+  --predictions-csv results/forecasting/e1/runs/<e1_run_id>/forecast_predictions.csv \
+  --source-metadata results/forecasting/e1/runs/<e1_run_id>/run_metadata.json \
+  --allow-proposed-split
+```
+Outputs in `results/uncertainty/adaptive_conformal/runs/<run_id>/`: `gamma_selection_results.csv`, `development_calibration_residuals.csv`, `development_gamma_validation.csv`, `static_prediction_intervals.csv`, `adaptive_prediction_intervals.csv`, `comparative_overall_metrics.csv`, `comparative_regime_metrics.csv`, `adaptive_state_traces.csv`, `saturation_diagnostics.json`, `exclusions.json`, `config_snapshot.yaml`, `run_metadata.json`, `e5_experiment_summary.md`.
 
 </details>
 

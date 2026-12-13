@@ -1,0 +1,5 @@
+gamma,gamma_selection_scope,alpha_state_scope,scope_decision_status,nominal_coverage,empirical_coverage,signed_coverage_error,absolute_coverage_error,mean_interval_width,median_interval_width,mean_interval_score,median_interval_score,negative_lower_bound_count,negative_lower_bound_rate,num_forecasts,num_series,mean_alpha_state,min_alpha_state,max_alpha_state,lower_rank_saturation_count,upper_rank_saturation_count,alpha_outside_unit_interval_count
+0.02,global_pooled_dev,per_series,OPEN_PROVISIONAL_PER_SERIES,0.9,0.907624,0.007624,0.007624,97.5089,71.751,131.3856,76.1564,34,0.003892,8736,168,0.116632,0.02,0.202,0,37,0
+0.05,global_pooled_dev,per_series,OPEN_PROVISIONAL_PER_SERIES,0.9,0.896978,-0.003022,0.003022,94.725,68.7835,132.0073,73.2612,35,0.004006,8736,168,0.131999,-0.055,0.32,0,236,38
+0.01,global_pooled_dev,per_series,OPEN_PROVISIONAL_PER_SERIES,0.9,0.912431,0.012431,0.012431,100.9206,73.516,132.504,78.5386,48,0.005495,8736,168,0.109036,0.031,0.151,0,3,0
+0.005,global_pooled_dev,per_series,OPEN_PROVISIONAL_PER_SERIES,0.9,0.915064,0.015064,0.015064,102.9643,74.432,133.3902,79.6773,39,0.004464,8736,168,0.104636,0.0655,0.1255,0,0,0

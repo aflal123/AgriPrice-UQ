@@ -1,0 +1,7 @@
+{
+  "development_excluded_series": [],
+  "evaluation_calibration_exclusions": [],
+  "volatility_threshold_exclusions": [],
+  "join_exclusions_static": [],
+  "join_exclusions_adaptive": []
+}

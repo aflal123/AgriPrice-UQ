@@ -8,6 +8,11 @@ from agriprice_uq.uncertainty.aci import (
     select_aci_gamma_dev,
     summarize_aci_diagnostics,
 )
+from agriprice_uq.uncertainty.adaptive_conformal_evaluation import (
+    ADAPTIVE_CONFORMAL_EVAL_VERSION,
+    load_adaptive_conformal_config,
+    run_adaptive_conformal_evaluation,
+)
 from agriprice_uq.uncertainty.calibration_history_comparison import (
     CALIBRATION_HISTORY_VERSION,
     load_calibration_history_config,
@@ -42,6 +47,7 @@ from agriprice_uq.uncertainty.static_conformal import (
 )
 
 __all__ = [
+    "ADAPTIVE_CONFORMAL_EVAL_VERSION",
     "CALIBRATION_HISTORY_VERSION",
     "CANDIDATE_GAMMAS",
     "LOWER_BOUND_SENSITIVITY_VERSION",
@@ -59,9 +65,11 @@ __all__ = [
     "compute_series_conformal_quantile",
     "compute_signed_coverage_error",
     "evaluate_uncertainty_intervals",
+    "load_adaptive_conformal_config",
     "load_calibration_history_config",
     "load_lower_bound_sensitivity_config",
     "load_static_conformal_config",
+    "run_adaptive_conformal_evaluation",
     "run_calibration_history_comparison",
     "run_lower_bound_sensitivity",
     "run_series_aci",

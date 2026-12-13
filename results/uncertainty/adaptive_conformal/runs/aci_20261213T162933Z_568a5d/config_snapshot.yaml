@@ -1,0 +1,72 @@
+experiment_id: e5_adaptive_conformal
+nominal_coverage: 0.9
+alpha: 0.1
+alpha_init: 0.1
+split_approved: false
+split_status: PROPOSED
+primary_base_model: pooled_lgbm
+evaluate_all_models: false
+models: null
+calibration_budget: 52
+calibration_selection_mode: latest_chronological
+negative_bound_policy: preserve_and_count
+gamma_selection_scope: global_pooled_dev
+alpha_state_scope: per_series
+development_gamma_selection:
+  target_column: retail_price
+  weeks_per_year: 52
+  horizon: 1
+  origin_step: 1
+  mase_scaling_lag: 1
+  random_seed: 42
+  train_start_seq_idx: 0
+  train_end_seq_idx: 155
+  inner_dev_validation_folds: 26
+  calibration_start_seq_idx: 156
+  calibration_end_seq_idx: 207
+  validation_start_seq_idx: 208
+  validation_end_seq_idx: 259
+  candidate_gammas:
+  - 0.005
+  - 0.01
+  - 0.02
+  - 0.05
+  lgbm_config:
+    include_entity_features: false
+    lags:
+    - 1
+    - 2
+    - 4
+    - 13
+    - 52
+    rolling_windows:
+    - 4
+    - 13
+    n_jobs: 1
+    candidate_params:
+    - n_estimators: 150
+      learning_rate: 0.05
+      num_leaves: 15
+      min_child_samples: 20
+      subsample: 0.8
+      colsample_bytree: 0.8
+    - n_estimators: 250
+      learning_rate: 0.05
+      num_leaves: 31
+      min_child_samples: 20
+      subsample: 0.8
+      colsample_bytree: 0.8
+    - n_estimators: 200
+      learning_rate: 0.03
+      num_leaves: 31
+      min_child_samples: 30
+      subsample: 0.9
+      colsample_bytree: 0.9
+regime_config:
+  target_column: retail_price
+  weeks_per_year: 52
+  window_returns: 13
+  ddof: 1
+  train_start_seq_idx: 0
+  train_end_seq_idx: 259
+  include_exploratory_intersections: true
