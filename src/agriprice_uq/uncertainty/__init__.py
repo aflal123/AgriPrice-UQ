@@ -3,8 +3,10 @@
 from agriprice_uq.uncertainty.aci import (
     CANDIDATE_GAMMAS,
     compute_clipped_conformal_rank,
+    compute_unclipped_conformal_rank,
     run_series_aci,
     select_aci_gamma_dev,
+    summarize_aci_diagnostics,
 )
 from agriprice_uq.uncertainty.calibration_history_comparison import (
     CALIBRATION_HISTORY_VERSION,
@@ -51,6 +53,7 @@ __all__ = [
     "compute_conformal_rank",
     "compute_empirical_coverage",
     "compute_interval_scores",
+    "compute_unclipped_conformal_rank",
     "compute_mean_interval_score",
     "compute_mean_interval_width",
     "compute_series_conformal_quantile",
@@ -64,6 +67,7 @@ __all__ = [
     "run_series_aci",
     "run_static_conformal_pipeline",
     "select_aci_gamma_dev",
+    "summarize_aci_diagnostics",
     "summarize_interval_slice",
     "validate_interval_arrays",
 ]
